@@ -1,0 +1,32 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [
+      "Code.md"
+    ],
+    "order": [
+      "Home.md",
+      "Introduction.md",
+      "Introduction_x_Process Flow.md",
+      "Introdction_x_Design Goals.md",
+      "Hardware.md",
+      "Hardware_x_Parts Selection.md",
+      "Hardware_x_Design Consideration.md",
+      "Hardware_x_Schematic.md",
+      "Hardware_x_Board Layout.md",
+      "Construction.md",
+      "Construction_x_Breadboard Tests.md",
+      "Wrap-up_x_Credits.md",
+      "Wrap-up_x_Improvement Opportunities.md"
+    ]
+  },
+  "separator": "_x_",
+  "linkTemplate": "./%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}
