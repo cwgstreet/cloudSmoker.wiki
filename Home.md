@@ -3,7 +3,8 @@
 *This project exists as a hands-on opportunity to learn more about electronics, IoT, Arduino / ESP8266 programming and GitHub*
 
 
-<img style="float: centre;" src="https://raw.githubusercontent.com/cwgstreet/cloudsSmoker/master/Images/CloudSmoker%20Icon%20colour.jpg" width="400"/><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/UnderConstruction.svg"  width="200">
+
+<img style="float: centre;" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/master/Images/CloudSmoker%20Icon%20colour.jpg" width="400"/><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/UnderConstruction.svg"  width="200">
 
 <br>  
   
