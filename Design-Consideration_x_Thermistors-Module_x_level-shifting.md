@@ -18,7 +18,7 @@ Examples of OpAmp level shifting circuits are found [here](https://internetofhom
 As OpAmps are new to me, I spent some time learning about them and seeking to verify my design using LTSpice - see simulation results below.   [Non-Inverting Op-Amp Resistor Calculator ](http://www.daycounter.com/Calculators/Op-Amp/NonInverting-Op-Amp-Resistor-Calculator.phtml) was also a useful resource.
 
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/non-inverting%20opamp%20level%20shifter.jpg?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/non-inverting%20opamp%20level%20shifter.jpg?raw=true">
 
 *Image: LTSpice Simulation of OpAmp Level Shifter / Buffer circuit (Blue line = Input voltage, Green Line = Level shifted Output Voltage)*
 
