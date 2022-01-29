@@ -14,8 +14,8 @@
 <br><br>
 
 ***
-
-[<img align="left"  src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/button-previous.jpg" width="125">](https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/wiki) [<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/button-home.jpg" width="125" >](https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/wiki) [<img align="right" src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/button-next.jpg" width="125">](http://google.com.au/)
+                         
+[<img align="left"  src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/button-previous.jpg" width="125">](https://github.com/cwgstreet/cloudSmoker/wiki) [<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/button-home.jpg" width="125" >](https://github.com/cwgstreet/cloudSmoker/wiki) [<img align="right" src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/button-next.jpg" width="125">](http://google.com.au/)
 
 
 
