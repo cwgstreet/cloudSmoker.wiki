@@ -1,4 +1,4 @@
-![CloudSmoker](https://github.com/cwgstreet/Cloud-Smoker/blob/master/Images/CloudSmoker%20Icon%20with%20multicolour%20text-noBG.png)
+![CloudSmoker](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker%20Icon%20with%20multicolour%20text-noBG%20copy.bmp)
 
 
   * [**Home**](./Home)
