@@ -1,4 +1,5 @@
-![CloudSmoker](https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/CloudSmoker%20Icon%20with%20multicolour%20text-noBG.png)
+![CloudSmoker](https://github.com/cwgstreet/Cloud-Smoker/blob/master/Images/CloudSmoker%20Icon%20with%20multicolour%20text-noBG.png)
+
 
   * [**Home**](./Home)
   * [**1. Introduction**](./Introduction)
