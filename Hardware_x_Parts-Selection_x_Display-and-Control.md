@@ -3,7 +3,7 @@
 #### 4.6.1 LCD Display
 
 A 16 character by 2-row (1602) backlit LCD is used to display temperatures values or setup menu entry parameters.  The LCD unit is configured for I2C serial bus communications to minimise required pin connections.  
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/lcd_1602.jpg?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lcd_1602.jpg?raw=true">
 
 _Features_ <br>
 * Backlight (White character on Blue background) <br>
@@ -25,7 +25,7 @@ The major issue with using the LCD display shown above is that it requires 5V wh
 
 Although unclear, it appears unlikely the ESP8266 pins are 5V tolerant.  Therefore, to ensure that the serial interface signals do not cause issues, a low cost bidirectional level shifter module is used on the SCA and SCL lines of the I2C bus.
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/2-CH%20Logic%20Level%20Converter.jpg?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/2-CH%20Logic%20Level%20Converter.jpg?raw=true">
 
 
 
