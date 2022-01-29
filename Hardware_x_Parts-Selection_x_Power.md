@@ -3,7 +3,7 @@
 #### 2.3.1 Battery
 I plan to use a Jackery Giant+ 5V battery bank that I already own and have successfully used for other projects such as powering a dew heater for Milky Way star photography.  The (nominal) 1200 mA-hr Jackary Giant+ has both 5V 1A and 2.1A USB jack outputs.  I previously built a power cable that I will reuse which has a male USB power jack on one end, a 2A inline fuse and a male DC power jack on the other end.
 
-The Jackery Giant+ has a power-off feature designed to conserve the battery life.  Given this project does not require a constant power draw, if left as-is, this feature would make this battery unsuitable as the battery would power off between temperqture measurements.  However, I have built a low-duty cycle oscillator designed to plug into one of the USB ports and defeat the battery's auto-off circuitry.  See [Low Duty Cycle 555 Oscillator](https://github.com/cwgstreet/Low-duty-cycle-555-oscillator) for details. 
+The Jackery Giant+ has an auto power-off feature designed to conserve the battery life.  Given this project does not require a constant power draw, if left as-is, this feature would make this battery unsuitable as the battery would power off between temperqture measurements.  However, I have built a low-duty cycle oscillator designed to plug into one of the USB ports and defeat the battery's auto-off circuitry.  See [Low Duty Cycle 555 Oscillator](https://github.com/cwgstreet/Low-duty-cycle-555-oscillator) for details. 
 
 <img src="https://i2.wp.com/gearguide.info/wp-content/uploads/2014/10/Jackery-Giant-Port.jpg?ssl=1" width="400">
 
