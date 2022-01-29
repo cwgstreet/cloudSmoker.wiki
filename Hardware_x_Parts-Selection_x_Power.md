@@ -16,7 +16,7 @@ The step-down module is based on a low dropout regulator (LDO) approach using an
 
 The schematic below shows the configuration of this module except the module I have does not have separate input and output headers.
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/AMS1117%20Step%20down%20module%20schematic2.png?raw=true" width="500">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/AMS1117%20Step%20down%20module%20schematic2.png?raw=true" width="500">
 
 
 
