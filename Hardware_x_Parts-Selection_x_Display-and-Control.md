@@ -1,6 +1,6 @@
-### 4.6 Display and Control
+### 2.7 Display and Control
 
-#### 4.6.1 LCD Display
+#### 2.7.1 LCD Display
 
 A 16 character by 2-row (1602) backlit LCD is used to display temperatures values or setup menu entry parameters.  The LCD unit is configured for I2C serial bus communications to minimise required pin connections.  
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lcd_1602.jpg?raw=true">
@@ -20,7 +20,7 @@ Employing an I2C compatible LCD device makes a handy solution to minimise pin re
 
 
 
-#### 4.6.2 Bidirectional 3.3V <-> 5V level shifter
+#### 2.7.2 Bidirectional 3.3V <-> 5V level shifter
 The major issue with using the LCD display shown above is that it requires 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
 
 Although unclear, it appears unlikely the ESP8266 pins are 5V tolerant.  Therefore, to ensure that the serial interface signals do not cause issues, a low cost bidirectional level shifter module is used on the SCA and SCL lines of the I2C bus.
