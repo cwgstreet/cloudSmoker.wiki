@@ -10,7 +10,7 @@ The Jackery Giant+ has an auto power-off feature designed to conserve the batter
 #### 2.3.2 Step-down power conversion ####
 Although the adaptor plate has pads to solder on a simple AMS voltage regulator, I chose to purchase a  [step-down converter](http://www.ebay.com.au/itm/301980725005?_trksid=p2057872.m2749.l2649&ssPageName=STRK%3AMEBIDX%3AIT) module that will take my 5V battery down to the 3.3V required by the ESP8266.  
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/AMS1117%20Step%20down%20module%20front-back.jpg?raw=true" width="400">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/AMS1117%20Step%20down%20module%20front-back.jpg?raw=true" width="400">
 
 The step-down module is based on a low dropout regulator (LDO) approach using an AMS1117-3.3 LDO Chinese clone.  As such, it is not as efficient as a true buck module where power is stored in an Inductor.  Nevertheless, given the the small required voltage drop (5V -> 3.3V), the wasted energy as heat will be small.  This step-down module has power filtering capacitors built in as well as a power-on LED.
 
