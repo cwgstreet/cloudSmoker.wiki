@@ -6,7 +6,7 @@ A typical low temperature measurement practice in setting up the thermistor volt
 
 Given the more linear behaviour occurs across a narrow ~80 deg C temperature range, the temperature probe sensitivity must be optimised to shift the near-linear section across the desired measurement range through careful selection of the voltage divider bias resistor. 
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/Thermistor%20voltage%20divider.jpg?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Thermistor%20voltage%20divider.jpg?raw=true">
 
 *Image: Thermistor Voltage Divider - note presence and placement of the Bias Resistor*
 
@@ -17,7 +17,7 @@ The following details this optimisation process.
 #### Maverick Probe Characterisation
 In order to optimise the thermistor, one must first characterise the temperature probe thermistor resistance response over a wide temperature range or, even better, have the manufacturer's datasheet which typically provides the necessary information.  
 
-No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick!
+No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick!
 
 From the datasheet, we learn that Maverick uses a Semitek Ishizuka Electronics Corporation model GT-2 thermistor in these probes.  There are a couple items of note to be found in the datasheet
 
@@ -29,7 +29,7 @@ Both of these are correlated as the higher R25 value thermistor reduces self-hea
 Following is a plot of resistance vs temperature for the Maverick (Semitek) thermistors.
 
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/Semitek%20GT-2%20thermistor%20res%20vs%20temp.jpg?raw=true" >
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Semitek%20GT-2%20thermistor%20res%20vs%20temp.jpg?raw=true" >
 
 *Image: Thermistor Resistance vs Temperature (per datasheet)*
 
@@ -42,7 +42,7 @@ I chose to use my 3.3V power rail for the thermistor module as the lower voltage
 
 Building on Jason Sach's fantastic article [Thermistor signal conditioning: Dos and Don'ts, Tips and Tricks](https://www.embeddedrelated.com/showarticle/91.php), I calculated the voltage divider output voltage for a range of resistor values and plotted this versus temperature.
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/Maverick%20probes%20volt%20div%20output.png?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Maverick%20probes%20volt%20div%20output.png?raw=true">
 
 *Image: Voltage Divider Output vs Temperature for Range of Bias Resistors*
 
@@ -52,7 +52,7 @@ As Sach points out, the thermistor sensitivity can be calculated simply by plott
 
 The next plot shows the thermistor sensitivity for various resistor values.  From this, it can be seen that greater resistor values shift the sensitivity out to higher temperature ranges, but at the trade-off of reduced peak resolution (which is not a concern for this project where greater resolution is not required).
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/Maverick%20probes%20volt%20div%20sensitivity%20unoptimised.png?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Maverick%20probes%20volt%20div%20sensitivity%20unoptimised.png?raw=true">
 
 *Image: Unoptimised Thermistor Sensitivity vs Temp for Range of Bias Resistors*
 
@@ -73,7 +73,7 @@ The following plot shows the optimised sensitivity curves for each probe.  Stand
 * PitProbe:  75.0 k ohms / 1%
 
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/Maverick%20probes%20volt%20div%20sensitivity%20optimised.png?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Maverick%20probes%20volt%20div%20sensitivity%20optimised.png?raw=true">
 
 *Image: Optimised Temperature Sensitivity following Bias Resistor Selection*
 
