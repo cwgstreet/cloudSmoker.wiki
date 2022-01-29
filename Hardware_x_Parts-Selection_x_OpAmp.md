@@ -6,7 +6,7 @@ I learnt I could use an OpAmp subcircuit to shift the thermistor voltage into th
 
 Many OpAmps would be suitable for my objectives, particularly newer generation rail-to-rail OpAmps, but I chose the old classic LM348 dual OpAmp as it can be driven close to ground when powered as a single source, low cost plus I already had it around in my components stashe.  
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/lm358_opamp_smd.jpg?raw=true">
+<img src="https://github.com/cwgstreet/cloudsmoker/blob/main/Images/lm358_opamp_smd.jpg?raw=true">
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/lm358_opamp_pinout.jpg?raw=true">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lm358_opamp_pinout.jpg?raw=true">
 
