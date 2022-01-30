@@ -1,4 +1,9 @@
-### 2.5 Multiplexer Switch
+# Appendix - Depreciated Design Work
+
+
+*Note:  The decision to move to an external I2C ADS1015 ADC module with four analog pins (internally multiplexed) meant that I no longer was analog pin limited on the ESP8266*
+
+## A2 - Multiplexer Switch
 One issue with the ESP8266 is that it only has a single 10-bit ADC pin, yet my project design requires two or three analog temperature sensors as discussed in the previous section.  At first I thought this might force me back to the Arduino solution (which has multiple analog pins) when I stumbled across multiplexing as a solution.  Multiplexing allows me to combine multiple analog signals into a single signal.
 
 There are a number of multiplexer chips available.  I ended up buying TI's CMOS 4066B Quad Bilateral Switch which can also be configured for mux / demux applications for up to four different analog signals [(datasheet info)](http://www.ti.com/product/CD4066B/description). The 4066B uses a digital control pin to "turn on/off" a switch across two analog input/output pins as shown in the diagram.  In retrospect, I'm not completely sure that this chip was the best choice for multiplexing.  On the positive side, switching between analog signals is easy by using software to instruct the ESP8266 to pull the respective 4066B control pin high to turn on the analog pin.  On the negative side, the lower the voltage, the higher the pin impedance becomes.  For my case using 3.3V, the datasheet indicates impedance could be as high as 250 ohms.  I'll investigate whether that causes me any issues but was encouraged after seeing online reports suggesting it works at 3.3V.  ***Alternatively, power at 5V (5V rail)?

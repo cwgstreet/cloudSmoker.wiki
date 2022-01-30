@@ -14,7 +14,7 @@ Although the adaptor plate has pads to solder on a simple AMS voltage regulator,
 
 The step-down module is based on a low dropout regulator (LDO) approach using an AMS1117-3.3 LDO Chinese clone.  As such, it is not as efficient as a true buck module where power is stored in an Inductor.  Nevertheless, given the the small required voltage drop (5V -> 3.3V), the wasted energy as heat will be small.  This step-down module has power filtering capacitors built in as well as a power-on LED.
 
-The schematic below shows the configuration of this module except the module I have does not have separate input and output headers.
+The schematic below shows the basic configuration of this module except the module I have does not have separate input and output headers.  If necessary, the LED and associated current limiting resistor (marke R1 = 1k ohm) can be removed to further power drain on the battery.
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/AMS1117%20Step%20down%20module%20schematic2.png?raw=true" width="500">
 

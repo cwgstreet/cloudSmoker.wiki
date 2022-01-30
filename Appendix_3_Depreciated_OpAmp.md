@@ -1,4 +1,9 @@
-### 2.6 OpAmp
+# Appendix - Depreciated Design Work
+
+
+*Note:  The decision to move to an external I2C ADS1015 ADC module meant I no longer had to level shift voltages to meet the ESP8266's 0-1V ADC requirement*
+
+## A3 - OpAmp
 
 Despite operating at 3.3V, the ESP8266's internal ADC basically has a lower 0-1 V range requirement.  
 
@@ -9,4 +14,3 @@ Many OpAmps would be suitable for my objectives, particularly newer generation r
 <img src="https://github.com/cwgstreet/cloudsmoker/blob/main/Images/lm358_opamp_smd.jpg?raw=true">
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lm358_opamp_pinout.jpg?raw=true">
-
