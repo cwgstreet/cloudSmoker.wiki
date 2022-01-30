@@ -12,7 +12,7 @@
     * [2.4 Temperature Probes](Hardware_x_Parts-Selection_x_Temp-Probes)
     * [2.5 Display & Control](Hardware_x_Parts-Selection_x_Display%20and%20Control)
   * [**3. Design Considerations**](./Design%20Consideration)
-    * [3.1 ESP8266-07](./Design-Consideration_x_ESP8266-07%20Microcontroller)
+    * [3.1 ESP8266](./Design-Consideration_x_ESP8266-07%20Microcontroller)
        * [_Pin-Out Table_](Design-Consideration_x_ESP8266-07%20Microcontroller_x_Pin-out)
        * [_Too few pins!_](Design-Consideration_x_ESP8266-07%20Microcontroller_x_few-pins)
     * [3.2 Power](./Design-Consideration_x_Power)
