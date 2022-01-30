@@ -27,11 +27,11 @@ A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rota
 
 
 #### 2.7.3 Bidirectional 3.3V <-> 5V level shifter
-The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are better powered by 5V.  For example, the LCD display shown above is that it requires 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
+The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are better powered by 5V.  For example, the LCD display shown above is better powered by 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
 
-From statements made by the head of Espressif, maker of the ESP8266, it appears unlikely the ESP8266 pins are 5V tolerant although this is not explicitly stated on the datasheet.  Therefore, to ensure that the serial interface signals do not cause issues, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus.
+From statements made by Espressif, maker of the ESP8266, it appears that the ESP8266 pins are 5V tolerant although this is not explicitly documented on the datasheet.  If necessary, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus to ensure that the serial interface signals do not cause issues,.
 
-Note although the level shifting approach is certainly the safest from a reliability standpoint, I ran into no issues during breadboard testing having the 5V powered LCD or ADS1015 ADC directly connected to the 3.3V ESP8266 pins.  Consequently, I decided to drop the level shifter from the final design.
+Although level shifting is certainly the safest approach from a reliability standpoint, I ran into no issues during breadboard testing without the level shifter, having the 5V powered LCD or ADS1015 ADC directly connected to the 3.3V ESP8266 pins.  Consequently, I decided to drop the level shifter from the final design.
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/2-CH%20Logic%20Level%20Converter.jpg?raw=true">
 

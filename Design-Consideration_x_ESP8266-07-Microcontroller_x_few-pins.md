@@ -1,8 +1,8 @@
 ### 3.1.2 Running out of ESP8266 Pins!
 
-One of the many ESP8266 challenges are the limited number of pins,  including a single ADC pin and only six available GPIO pins (for ESP-07/12 modules; less pins on other modules).  In general, the other pins are used for start-up or IC operations. 
+One of the many ESP8266 challenges are the limited number of pins,  including a single ADC pin and only six available GPIO pins (for ESP-07/12 modules; there are even less pins on other modules).  In general, the other pins are used for start-up or IC operations. 
 
-GPIO pins 6 to 11 are used to connect to flash memory and therefore not available for use, leaving nine remaining GPIO pins on the ESP-07 module. However, three of these pins are needed for start-up / reset functions as shown in the table below:
+GPIO pins 6 to 11 are used to connect to flash memory and therefore not available for use, leaving nine remaining GPIO pins on the ESP-07/12 modules. However, three of these pins are needed for start-up / reset functions as shown in the table below:
 
 <img src="http://www.forward.com.au/pfod/ESP8266/GPIOpins/ESP8266BootOptions.jpg" width="800">
 

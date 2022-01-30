@@ -1,6 +1,8 @@
 ### 3.1.1 Pin-out
 
-The table below lists the ESP8266-07 pin-out:
+***NOTE:  Review pinout after final design***
+
+The table below lists the ESP8266 pin-out:
 
 |**Pin** |**Function**|**Connection** | **I/O (project)** |**Comment**|
 |--------|-------|---------------|-----------|----|
@@ -20,4 +22,4 @@ The table below lists the ESP8266-07 pin-out:
 |GPIO13|Rotary Encoder switch|SW|Input|Push switch on rotary encoder
 |GPIO14|CTL-A 4066B quad switch|CTL-A/3.3k pull-down|Switch-A control|Turn Switch A on/off for multiplexing
 |GPIO15|Start-up|GND/10k pull-down||Must be driven low for normal start-up;  High startup boot from SD card
-|GPIO16|Deep Sleep low power enable|REST/Schottky diode (cathode towards GPIO16)|Output|GPIO16 is ony pin belonging to RTC (real time clock) module.  During deep sleep, GPIO16 pin is high.  When RTC triggers wake-up, it drives GPIO16 pin low, which also drives REST pin low, tirggering reset.  Diode between RST to GPIO16 blocks High, allowing wake-up
+|GPIO16|Deep Sleep low power enable|REST/Schottky diode (cathode towards GPIO16)|Output|GPIO16 is the only pin belonging to RTC (real time clock) module.  During deep sleep, GPIO16 pin is high.  When RTC triggers wake-up, it drives GPIO16 pin low, which also drives REST pin low, tirggering a reset.  Placing a diode between REST to GPIO16 blocks the High signal, allowing the device to wake-up

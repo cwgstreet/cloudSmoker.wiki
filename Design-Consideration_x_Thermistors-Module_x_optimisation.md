@@ -17,7 +17,7 @@ The following details this optimisation process.
 #### Maverick Probe Characterisation
 In order to optimise the thermistor, one must first characterise the temperature probe thermistor resistance response over a wide temperature range or, even better, have the manufacturer's datasheet which typically provides the necessary information.  
 
-No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick!
+No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick! :clap: :thumbsup:
 
 From the datasheet, we learn that Maverick uses a Semitek Ishizuka Electronics Corporation model GT-2 thermistor in these probes.  There are a couple items of note to be found in the datasheet
 
@@ -38,7 +38,7 @@ Following is a plot of resistance vs temperature for the Maverick (Semitek) ther
 #### Semitek Thermistor Sensitivity
 As detailed above, the temperature probe sensitivity can be optimised over the target temperature range through careful selection of the voltage divider resistor.
 
-I chose to use my 3.3V power rail for the thermistor module as the lower voltage will increase the voltage sensitivity measurement in the 10-bit ADC.  ***Additionally, using the same reference voltage as the ADC... (finish)*** 
+I chose to use my 3.3V power rail for the thermistor module as the lower voltage will increase the voltage resolution for the ADC.  ***Additionally, using the same reference voltage as the ADC... (finish)*** 
 
 Building on Jason Sach's fantastic article [Thermistor signal conditioning: Dos and Don'ts, Tips and Tricks](https://www.embeddedrelated.com/showarticle/91.php), I calculated the voltage divider output voltage for a range of resistor values and plotted this versus temperature.
 
