@@ -9,7 +9,7 @@
     * [2.1 Part List](./Hardware_x_Parts-Selection)
     * [2.2 Microcontroller](Hardware_x_Parts-Selection_x_Microcontroller)
     * [2.3 Power](Hardware_x_Parts-Selection_x_Power)
-    * [2.4 Temp Probes](Hardware_x_Parts-Selection_x_Temp-Probes)
+    * [2.4 Temperature Probes](Hardware_x_Parts-Selection_x_Temp-Probes)
     * [2.5 Multiplexer - Switch](Hardware_x_Parts-Selection_x_Multiplexer)
     * [2.6 OpAmp](Hardware_x_Parts-Selection_x_OpAmp)
     * [2.7 Display & Control_](Hardware_x_Parts-Selection_x_Display%20and%20Control)
