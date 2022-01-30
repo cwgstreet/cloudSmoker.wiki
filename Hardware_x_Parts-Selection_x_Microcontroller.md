@@ -19,6 +19,7 @@ The ESP-12 module has a reasonably large number of pins exposed and has 4 MB Fla
 
 <img src="https://www.waveshare.com/w/thumb.php?f=Esp-12f-2.jpg&width=300" width="300" height="300"> <img src="https://imgaz.staticbg.com/images/oaupload/banggood/images/8E/CC/dce8d555-8b86-48f2-aa81-7453569a67dd.jpg" width="300" height="300">
 
+
 Limitations of the ESP-12 module (but not unique to this module) is that 
 
 1. module pin spacing is not breadboard friendly, 
