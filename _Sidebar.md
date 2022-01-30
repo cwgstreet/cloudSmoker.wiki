@@ -21,8 +21,7 @@
        * [_Optimisation_](Design-Consideration_x_Thermistors-Module_x_optimisation)
        * [_Level Shifting & Buffering_](Design-Consideration_x_Thermistors-Module_x_level-shifting)
        * [_Multiplexing Switch_](Design-Consideration_x_Thermistors-Module_x_mux)
-    * [3.4 Display & Control](./Hardware_x_Parts-Selection_x_Display-and-Control)
-       
+    * [3.4 Display & Control](./Hardware_x_Parts-Selection_x_Display-and-Control) 
     * [3.5 Schematic](./Hardware_x_Schematic)
     * [3.6 Board Layout](./Hardware_x_Board%20Layout)
     * [3.7 BOM](zzzz_x_BOM)
