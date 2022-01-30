@@ -30,12 +30,12 @@
     * [3.6 Board Layout](./Hardware_x_Board%20Layout)
     * [3.7 BOM](zzzz_x_BOM)
  * [**4. Construction**](./Construction)
-    * [4.1 Breadboard Tests](./Construction_x_Breadboard Tests)
+    * [4.1 Breadboard Tests](./Breadboard_Tests)
  * [**5. Wrap up**](./Wrapup)
     * [5.1 Credits](./Wrap-up_x_Credits)
     * [5.2 Improvement Opportunities](./Wrap-up_x_Improvement%20Opportunities)
-
- * [**6. Appendices - Depreciated Work**] 
+-----
+ * [**6. Appendices - Depreciated Work**](./Appendix_Depreciated_Work)
     * [A1 Microcontroller Selection](./Appendix-Depreciated-Microcontroller-Selection)
 
 
