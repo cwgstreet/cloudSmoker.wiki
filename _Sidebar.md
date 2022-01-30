@@ -35,7 +35,7 @@
     * [5.1 Credits](./Wrap-up_x_Credits)
     * [5.2 Improvement Opportunities](./Wrap-up_x_Improvement%20Opportunities)
 
- * [**6. Appendices - Depreciated Work**]
+ * [**6. Appendices - Depreciated Work**] (./Appendices%20Depreciated%20Work)
     * [A1 Microcontroller Selection](./Appendix-Depreciated-Microcontroller-Selection)
 
 
