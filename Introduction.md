@@ -10,7 +10,7 @@ I'm taking the time to thoroughly document my work as I find it helps me retain 
 The downside is that being inexperienced means that “*you don’t know what you don’t know*”.  These "unknown unknowns" are a major obstacle and it is quite likely that better solutions may be available that I am simply not yet aware of.  I also make lots of mistakes although arguably this is the best way to learn!  However, a long journey starts with a single step, so let's get after it!   
 
 ----
-Postscript: I started this project way back in 2016, at a time when it was overly ambitious for my skill levels, worked intermittently on it over the years and I am now only finishing it in 2022! Sorry, life got in the way!  
+Postscript: I started this project way back in 2016, at a time when it was overly ambitious for my skill levels.  I worked intermittently on it over the years and I am now only finishing it in 2022! Sorry, life got in the way!  :smiley:
 
 As such, many things changed over this time period, both in my technical understanding and also with some of the underlying technologies.  As I went along developing this project and testing ou the design, I revised some of the technical design choices that I made earlier.
 
