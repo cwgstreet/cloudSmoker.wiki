@@ -32,4 +32,19 @@ The advantage of using the NodeMCU development board for prototying (V1.0 is bas
 2. NodeMCU has suitable onboard power regulation and allows board to be powered by 5V sources
 3. FTDI or similar programmer built-into the development board.
 
+#### 2.2.2. External Antenna ####
+Given the CloudSmoker will be used outside my house, I purchased an external 2.4 GHz 3 DBI antenna in the event I need to improve WiFi reception.  
+
+* Form Color: Black + Gold
+* Material: Alloy + Plastic
+* Interface: PR-SMA
+* Frequency Range: 2.3G - 2.5GHz
+* Gain: 3 
+* Size: 11cm/4.3in, extension about 9cm/3.5in
+
+![External Antenna](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/external_antenna.png?raw=true) 
+
+ESP-12K has antenna mount
+
+Note that the ESP-07 contains a zero-ohm smd resistor to the on-module ceramic antenna that must be removed if the external antenna is to be use. Leaving both antennas functioning will result in poor impedance matching.   
 

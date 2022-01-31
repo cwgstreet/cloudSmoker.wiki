@@ -27,13 +27,18 @@ A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rota
 
 
 #### 2.7.3 Bidirectional 3.3V <-> 5V level shifter
-The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are better powered by 5V.  For example, the LCD display shown above is better powered by 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
+The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are powered by 5V.  For example, the LCD display shown above is better powered by 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
 
-From statements made by Espressif, maker of the ESP8266, it appears that the ESP8266 pins are 5V tolerant although this is not explicitly documented on the datasheet.  If necessary, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus to ensure that the serial interface signals do not cause issues,.
+From statements made by Espressif, maker of the ESP8266, it appears that some ESP8266 pins may be 5V tolerant[^1] although this is not explicitly documented on the datasheet.  If necessary, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus to ensure that the serial interface signals do not cause issues,.
 
 Although level shifting is certainly the safest approach from a reliability standpoint, I ran into no issues during breadboard testing without the level shifter, having the 5V powered LCD or ADS1015 ADC directly connected to the 3.3V ESP8266 pins.  Consequently, I decided to drop the level shifter from the final design.
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/2-CH%20Logic%20Level%20Converter.jpg?raw=true">
+
+
+
+
+[^1]: *"Just a bit of follow-up documentation: here's the article from Hackaday where they opened the question of 5V tolerance of the GPIOs, and the CEO of Espressif responded with a Facebook update that said yes, the GPIO pins are 5V tolerant: [reference](https://hackaday.com/2016/07/28/ask-hackaday-is-the-esp8266-5v-tolerant/#comment-3122361) The Facebook comment from Teo Swee Ann was “I can reply officially here: it is 5V tolerant at the IO. while the supply voltage is at 3.3V.” The test done by ba0sh1 (above) is also linked in the Hackaday article. The module power is NOT 5V tolerant, as the flash chip may die with 5V on it's power pin. That suggests that GPIO6-11 on ESP-12 modules and DevKits (SC, SK, S0-S3) are probably also not 5V tolerant as they connect directly to the flash chip. The RST pin on the module is not 5V tolerant, either."* [source](https://github.com/tttapa/ESP8266/issues/61#issuecomment-526914933)
 
 
 

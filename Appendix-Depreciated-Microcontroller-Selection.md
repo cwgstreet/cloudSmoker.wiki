@@ -10,7 +10,7 @@ The ESP-07 module has the advantage of having both an module mounted ceramic ant
 One downside of the ESP-07 module is that it only has 1 MB Flash while the similar ESP-12 module has 4 MB.  Wifi is 2.5 Ghz only.
 
 
-<img src="https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/ESP-07-with-pinout.jpg?raw=true" width="300"> 
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/ESP-07-with-pinout.jpg?raw=true" width="300"> 
 
 
 #### 2.2.2. External Antenna ####
@@ -23,7 +23,7 @@ Given the CloudSmoker will be used outside my house, I purchased an external 2.4
 * Gain: 3 
 * Size: 11cm/4.3in, extension about 9cm/3.5in
 
-![External Antenna](https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/blob/master/Images/external_antenna.png?raw=true) 
+![External Antenna](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/external_antenna.png?raw=true) 
 
 Note that the ESP-07 contains a zero-ohm smd resistor to the on-module ceramic antenna that must be removed if the external antenna is to be use. Leaving both antennas functioning will result in poor impedance matching. 
 
