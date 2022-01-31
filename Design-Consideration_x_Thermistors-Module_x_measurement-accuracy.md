@@ -1,4 +1,4 @@
-### 3.3.1 Temperature Measurement Accuracy
+### 3.3.1 Temperature Measurement Accuracy & Precision
 
 #### Design Requirements
 Fortunately, measuring BBQ temperatures does not have to be an exact science as measurement accuracy requirements are reasonably low.  In fact, external factors can have a greater impact than measurement accuracy.
