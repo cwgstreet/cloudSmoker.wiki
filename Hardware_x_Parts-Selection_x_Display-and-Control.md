@@ -1,6 +1,6 @@
-### 2.7 Display and Control
+### 2.6 Display and Control
 
-#### 2.7.1 LCD Display
+#### 2.6.1 LCD Display
 
 A 16 character by 2-row (1602) backlit LCD is used to display temperatures values or setup menu entry parameters.  The LCD unit is configured for I2C serial bus communications to minimise required pin connections.  
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lcd_1602.jpg?raw=true">
@@ -18,7 +18,7 @@ Ref: http://blog.shahada.abubakar.net/post/connecting-a-20x4-hd44780-lcd-with-yw
 
 Employing an I2C compatible LCD device makes a handy solution to minimise pin requirements.  The 1602 module used was chosen because it has an I2C backpack based on the Philips PCF8574T I2C GPIO Expander, which facilitates communication on a 3-pin I2C bus (which can be shared by many devices). 
 
-#### 2.7.2 Rotary Encoder KY-40 module
+#### 2.6.2 Rotary Encoder KY-40 module
 
 A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rotary%20Encoder.pdf) was chosen as simple interface to the microntroller to facilitate tasks such as changing setting values. The module provides an indication of how much the knob has been rotated and the direction of rotation plus it is also integrated with a pushbutton switch. These cheap modules are notorious for inaccurate readings due to contact bounce; however paired with the right library ([newEncoder](https://github.com/gfvalvo/NewEncoder) which uses a state table approach to flawlessly software debounce the module), the KY-40 is quite effective and low cost.
 
@@ -26,7 +26,7 @@ A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rota
 
 
 
-#### 2.7.3 Bidirectional 3.3V <-> 5V level shifter
+#### 2.6.3 Bidirectional 3.3V <-> 5V level shifter
 The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are powered by 5V.  For example, the LCD display shown above is better powered by 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
 
 From statements made by Espressif, maker of the ESP8266, it appears that some ESP8266 pins may be 5V tolerant[^1] although this is not explicitly documented on the datasheet.  If necessary, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus to ensure that the serial interface signals do not cause issues,.
