@@ -94,7 +94,7 @@ bias resistor:  75e3 ohm \
 NTC resistance at 100 deg C: 43,900 ohms \
 Total resistance = 75e3 + 43.9e3 = 118.9e3 ohms \
 P = = V^2/R = 5^2 / 118.9e3 = = 0.00021W = 0.21 mW \
-**Worse Case Error = 0.21 mW / [0.6 mw/deg C] = 0.35 deg C** \
+**Worse Case Error = 0.21 mW / [0.6 mw/deg C] = 0.35 deg C** 
 
 
 <u>**Pit Probe**</u>
@@ -102,7 +102,7 @@ bias resistor:  9.1e3 ohm \
 NTC resistance at 180 deg C: 4,255 ohms \
 Total resistance = 9.1e3e3 + 4.255e3 = 13,355 ohms  \
 P = = V^2/R = 5^2 / 13.355e3 = = 0.00187W = 1.87 mW \
-**Worse Case Error = 1.87 mW / [0.6 mw/deg C] = 3.1 deg C** \
+**Worse Case Error = 1.87 mW / [0.6 mw/deg C] = 3.1 deg C** 
 
 As shown, worse case elf-heating errors are not significant and within design criteria
 
