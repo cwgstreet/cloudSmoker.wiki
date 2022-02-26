@@ -1,6 +1,6 @@
 ### 3.3.2 Thermistor Sensitivity Optimisation
 
-Thermistors don't directly measure temperature; instead there is a  correlation between temperature and the change in the thermistor's resistance.  The Maverick brand temperature probes used in this project employ NTC (negative temperature correlated) thermistors whereby the resistance of the thermistor decreases with increasing temperature.  Consequently, the usual measurement practice is to set up a voltage divider where the output voltage between the thermistor and a bias resistor is fed to the ESP8266's 10-bit ADC, converted to a binary number which the microcontroller sketch (code) then uses to convert to temperature. 
+Thermistors don't directly measure temperature; instead there is a  correlation between temperature and the non-linear change in the thermistor's resistance.  The Maverick brand temperature probes used in this project employ NTC (negative temperature correlated) thermistors whereby the resistance of the thermistor decreases with increasing temperature.  Consequently, the usual measurement practice is to set up a voltage divider where the output voltage between the thermistor and a bias resistor is fed to the ESP8266's 10-bit ADC, converted to a binary number which the microcontroller sketch (code) then uses to convert to temperature. 
 
 A typical low temperature measurement practice in setting up the thermistor voltage divider is to select a bias or reference resistor value that has a similar resistance to the thermistor at room temperature, referred to as the R25 value.  However, this is not optimum for high temperatures such as measuring BBQ temperature ranges.  A challenge with thermistors is that they are non-linear over the full scale of measurement range, where the voltage only approaches more linear behaviour over a subset of the temperature measurement range.
 
@@ -17,16 +17,16 @@ The following details this optimisation process.
 #### Maverick Probe Characterisation
 In order to optimise the thermistor, one must first characterise the temperature probe thermistor resistance response over a wide temperature range or, even better, have the manufacturer's datasheet which typically provides the necessary information.  
 
-No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick! :clap: :thumbsup:
+No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes that I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick! :clap: :thumbsup:
 
 From the datasheet, we learn that Maverick uses a Semitek Ishizuka Electronics Corporation model GT-2 thermistor in these probes.  There are a couple items of note to be found in the datasheet
 
-* R25 = 1,000k ohms (ie. 1M ohms or 1,000,000 ohms) - this is a much greater R25 resistance than many of the typical 10k ohm retail temp probes out there 
-* reasonably low dissipation factor of ~0.6 mW/deg C 
+* R25 = 1,000k ohms (ie. 1M ohms or 1,000,000 ohms) - this is a much greater R25 resistance than the typical 10k ohm retail temp probes out there 
+* quite low dissipation factor of ~0.6 mW/deg C (in comparision with typical 10K ohm NTC thermistors where dissipation factors range from 2 - 6 mW/deg C).  This dissipation factor, on its own, leads to an expectation of higher self-heating when power is dissipated as current flows through the thermistor.
 
-Both of these are correlated as the higher R25 value thermistor reduces self-heating errors which is confirmed by the relatively low dissipation factor (which is commonly in the range of 2 mW/deg C for 10K ohm thermistors).
+Fortunately, however, what matters is the interplay between the R25 and dissipation factor.   The high thermistor's resistance   (eg 1M ohm R25 value), in conjunction with the high selected bias resistor value) will limit curent flow to mitigate self-heating errors.  I'll come back to this after the discussion of bias resistor selection.
 
-Following is a plot of resistance vs temperature for the Maverick (Semitek) thermistors.
+So let's have a look at the Semitek thermistor.  Following is a plot of resistance vs temperature for the Maverick (Semitek) thermistors.
 
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Semitek%20GT-2%20thermistor%20res%20vs%20temp.jpg?raw=true" >
@@ -77,6 +77,34 @@ The following plot shows the optimised sensitivity curves for each probe.  Stand
 
 *Image: Optimised Temperature Sensitivity following Bias Resistor Selection*
 
+
+#### Self-Heating Error Estimates
+
+So how much of an issue might self-heating be?  Let's estimate the error (*note that this is only a rough estimate as the ***dissipation factor***, ***k***, is not a ***dissipation constant*** as it is sometime erroneously referred to. The k-factor varies across a measurement temperature range and is typically measured in air (sometimes in an oil bath) at ambient temperature*)
+
+However, pretenting that the disspiation factor is constant,  the worst case self heating would occur at the high range of temperatures measured for the meat and pit probes as this is where the NTC resistance would be lowest and current flow, and hence power dissipation, the highest.
+
+Error = Power Dissipation (mW) / k-factor dissipation constant (mW / degC)  
+where P 
+V is supply voltage 
+R is total resistance of resistor divider)
+
+<u>**Meat Probe**</u>
+bias resistor:  75e3 ohm
+NTC resistance at 100 deg C: 43,900 ohms
+Total resistance = 75e3 + 43.9e3 = 118.9e3 ohms 
+P = = V^2/R = 5^2 / 118.9e3 = = 0.00021W = 0.21 mW
+**Worse Case Error = 0.21 mW / [0.6 mw/deg C] = 0.35 deg C**
+
+
+<u>**Pit Probe**</u>
+bias resistor:  9.1e3 ohm
+NTC resistance at 180 deg C: 4,255 ohms
+Total resistance = 9.1e3e3 + 4.255e3 = 13,355 ohms 
+P = = V^2/R = 5^2 / 13.355e3 = = 0.00187W = 1.87 mW
+**Worse Case Error = 1.87 mW / [0.6 mw/deg C] = 3.1 deg C**
+
+As shown, worse case elf-heating errors are not significant and within design criteria
 
 
 
