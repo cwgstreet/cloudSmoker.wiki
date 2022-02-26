@@ -85,8 +85,8 @@ So how much of an issue might self-heating be?  Let's estimate the error (*note 
 However, pretenting that the disspiation factor is constant,  the worst case self heating would occur at the high range of temperatures measured for the meat and pit probes as this is where the NTC resistance would be lowest and current flow, and hence power dissipation, the highest.
 
 Error = Power Dissipation (mW) / k-factor dissipation constant (mW / degC)  
-where \ 
-V is supply voltage \
+where \  
+V is supply voltage \ 
 R is total resistance of resistor divider)
 
 <u>**Meat Probe**</u>
