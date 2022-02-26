@@ -22,9 +22,9 @@ No datasheet was provided with the retail Maverick brand replacement ET-732 / 73
 From the datasheet, we learn that Maverick uses a Semitek Ishizuka Electronics Corporation model GT-2 thermistor in these probes.  There are a couple items of note to be found in the datasheet
 
 * R25 = 1,000k ohms (ie. 1M ohms or 1,000,000 ohms) - this is a much greater R25 resistance than the typical 10k ohm retail temp probes out there 
-* quite low dissipation factor of ~0.6 mW/deg C (in comparision with typical 10K ohm NTC thermistors where dissipation factors range from 2 - 6 mW/deg C).  This dissipation factor, on its own, leads to an expectation of higher self-heating when power is dissipated as current flows through the thermistor.
+* quite low dissipation factor of ~0.6 mW/deg C (in comparison with typical 10K ohm NTC thermistors where dissipation factors range from 2 - 6 mW/deg C).  This dissipation factor, on its own, leads to an expectation of higher self-heating when power is dissipated as current flows through the thermistor.
 
-Fortunately, however, what matters is the interplay between the R25 and dissipation factor.   The high thermistor's resistance   (eg 1M ohm R25 value), in conjunction with the high selected bias resistor value) will limit curent flow to mitigate self-heating errors.  I'll come back to this after the discussion of bias resistor selection.
+Fortunately, however, what matters is the interplay between the R25 and dissipation factor.   The high thermistor's resistance   (eg 1M ohm R25 value), in conjunction with the high selected bias resistor value) will limit current flow to mitigate self-heating errors.  I'll come back to this after the discussion of bias resistor selection.
 
 So let's have a look at the Semitek thermistor.  Following is a plot of resistance vs temperature for the Maverick (Semitek) thermistors.
 
@@ -85,8 +85,8 @@ So how much of an issue might self-heating be?  Let's estimate the error (*note 
 However, pretenting that the disspiation factor is constant,  the worst case self heating would occur at the high range of temperatures measured for the meat and pit probes as this is where the NTC resistance would be lowest and current flow, and hence power dissipation, the highest.
 
 Error = Power Dissipation (mW) / k-factor dissipation constant (mW / degC)  
-where \  
-V is supply voltage \ 
+where \
+V is supply voltage \
 R is total resistance of resistor divider)
 
 <u>**Meat Probe**</u>
