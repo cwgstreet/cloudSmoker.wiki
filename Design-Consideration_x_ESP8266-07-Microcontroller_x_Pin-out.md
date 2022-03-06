@@ -2,7 +2,9 @@
 
 ***NOTE:  Review pinout after final design***
 
-The table below lists the ESP8266 pin-out:
+You can find a good overview on the ESP8266 NodeMCU pinout and recommendations on which pins to use [here](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
+
+The table below lists the ESP8266 pin-out for the cloudSmoker project:
 
 |**Pin** |**Function**|**Connection** | **I/O (project)** |**Comment**|
 |--------|-------|---------------|-----------|----|
