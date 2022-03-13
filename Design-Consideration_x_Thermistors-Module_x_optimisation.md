@@ -80,16 +80,16 @@ The following plot shows the optimised sensitivity curves for each probe.  Stand
 
 #### Self-Heating Error Estimates
 
-So how much of an issue might self-heating be?  Let's estimate the error (*note that this is only a rough estimate as the ***dissipation factor***, ***k***, is not a ***dissipation constant*** as it is sometime erroneously referred to. The k-factor varies across a measurement temperature range and is typically measured in air (sometimes in an oil bath) at ambient temperature*)
+So how much of an issue might self-heating be?  Let's estimate the error (*note that this is only a rough estimate as the ***dissipation factor***, ***k***, is not a ***dissipation constant*** as it is sometime erroneously referred to. The k-factor varies across a measurement temperature range and is typically measured in air (sometimes in an oil bath) at ambient temperature*
 
-However, pretenting that the disspiation factor is constant,  the worst case self heating would occur at the high range of temperatures measured for the meat and pit probes as this is where the NTC resistance would be lowest and current flow, and hence power dissipation, the highest.
+However, pretending that the disspiation factor is constant,  the worst case self heating would occur at the high range of temperatures measured for the meat and pit probes as this is where the NTC resistance would be lowest and current flow, and hence power dissipation, the highest.
 
 Error = Power Dissipation (mW) / k-factor dissipation constant (mW / degC)  
 where \
 V is supply voltage \
 R is total resistance of resistor divider)
 
-<u>**Meat Probe**</u>
+<u>**Meat Probe**</u> <br>
 bias resistor:  75e3 ohm \
 NTC resistance at 100 deg C: 43,900 ohms \
 Total resistance = 75e3 + 43.9e3 = 118.9e3 ohms \
@@ -97,7 +97,7 @@ P = = V^2/R = 5^2 / 118.9e3 = = 0.00021W = 0.21 mW \
 **Worse Case Error = 0.21 mW / [0.6 mw/deg C] = 0.35 deg C** 
 
 
-<u>**Pit Probe**</u>
+<u>**Pit Probe**</u> <br>
 bias resistor:  9.1e3 ohm \
 NTC resistance at 180 deg C: 4,255 ohms \
 Total resistance = 9.1e3e3 + 4.255e3 = 13,355 ohms  \
