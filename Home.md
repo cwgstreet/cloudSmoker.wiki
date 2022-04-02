@@ -1,4 +1,6 @@
 # CloudSmoker BBQ Temperature Monitor
+
+[![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE)
 ---
 *This project exists as a hands-on opportunity to learn more about electronics, IoT, Arduino / ESP8266 programming and GitHub*
 
@@ -8,7 +10,9 @@
 
 <br>  
   
-		:warning: Work - in - Progress
+:warning:  Work - in - Progress
+
+
 
 
 <br><br>
