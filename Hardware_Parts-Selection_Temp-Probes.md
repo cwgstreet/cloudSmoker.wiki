@@ -12,7 +12,8 @@ Regarding resolution, the Heatmeter crowd found that the low-end resolution was 
 
 Interestingly, I learned from the datasheet provided by Maverick following an email request, that the ET-732/733 thermistors have a very high R25 value (zero power resistance at room temperature) of 1M ohms ((1,000k ohms).  This is in contrast with most probes which commonly have lower R25 values of 10k ohms. I am not sure why Maverick chose this; perhaps to minimise thermistor self-heating errors as these probes have very low dissipation factors of ~0.6 mW/deg C. Based on this high R25 value, it is not surprising that the Heatmeter crowd found poor resolution with a 10K ohm bias resistor!
 
-<p align="center"> <img src="https://camo.githubusercontent.com/51294a4e50c053ab478d95f847b743ad953e9dc5/687474703a2f2f692e696d6775722e636f6d2f754a594b6141512e706e67" width="500">
+<p align="left"> <img src="https://camo.githubusercontent.com/51294a4e50c053ab478d95f847b743ad953e9dc5/687474703a2f2f692e696d6775722e636f6d2f754a594b6141512e706e67" width="500">
+
 Heatmeter characterisation of Maverick ET-732/733 temperature probes</p>
 
 
