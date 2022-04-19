@@ -1,6 +1,6 @@
 
 ![](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker-Icon-multicolour-txt-no-bg-resized.png#gh-dark-mode-only)
-![](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker-Icon-multicolour-txt-with-bg-resized.png#gh-light-mode-only)
+![](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker-Icon-multicolour-txt-with-bg-resized.jpg#gh-light-mode-only)
 
 
 
