@@ -6,8 +6,8 @@
 
   * [**Home**](./Home)
   * [**1. Introduction**](./Introduction)
-    * [1.1 Process Flow](./Introduction_x_Process%20Flow)
-    * [1.2 Design Goals](./Introduction_x_Design%20Goals)
+    * [1.1 Process Flow](./Introduction-Process%20Flow)
+    * [1.2 Design Goals](./Introduction-Design%20Goals)
   * [**2. Hardware Selection**](./Hardware)
     * [2.1 Part List](./Hardware_x_Parts-Selection)
     * [2.2 Microcontroller](Hardware_x_Parts-Selection_x_Microcontroller)
