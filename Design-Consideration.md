@@ -1,8 +1,7 @@
 # 3.	Design Considerations
 
 
-
-to be written
+This section covers design considerations, analysis and results.
 
 
 
