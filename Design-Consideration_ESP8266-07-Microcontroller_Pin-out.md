@@ -33,10 +33,10 @@ You can find a good overview on the ESP8266 NodeMCU V1.0 pinout and recommendati
 |SDA    | D2| I2C bus|   |
 |ADDR    | GND| ADS1015 address|  sets address at hex 0x48; configurable |
 |ALRT    | float| ADS1015 alert|  not used |
-|A0    | VDD| ADC measurement |  measure supply voltage |
-|A1    | float| ADC measurement |  not used |
-|A2    | MEAT| ADC measurement| Meat probe thermistor jack|
-|A3    | PIT| ADC measurement | Pit probe thermistor jack  |
+|A0    | VDD| ADC Input1 |  measure supply voltage |
+|A1    | float| ADC Input2 |  not used |
+|A2    | MEAT| ADC Input3| Meat probe thermistor jack|
+|A3    | PIT| ADC Input4 Pit probe thermistor jack  |
 
 <br>
 <br>
