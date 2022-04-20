@@ -20,8 +20,6 @@ Employing an I2C compatible LCD device makes a handy solution to minimise pin re
 
 #### 2.6.2 Rotary Encoder KY-40 module
 
-:warning: *Level shifter not used as testing showed 5V tolerance*
-
 A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rotary%20Encoder.pdf) was chosen as simple interface to the microntroller to facilitate tasks such as changing setting values. The module provides an indication of how much the knob has been rotated and the direction of rotation plus it is also integrated with a pushbutton switch. These cheap modules are notorious for inaccurate readings due to contact bounce; however paired with the right library ([newEncoder](https://github.com/gfvalvo/NewEncoder) which uses a state table approach to flawlessly software debounce the module), the KY-40 is quite effective and low cost.
 
 <p align="center"><img src="https://static.wixstatic.com/media/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png/v1/fill/w_360,h_307,al_c/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png"></p>
@@ -29,6 +27,9 @@ A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rota
 
 
 #### 2.6.3 Bidirectional 3.3V <-> 5V level shifter
+
+:warning: *Level shifter not used as testing showed 5V tolerance*
+
 The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are powered by 5V.  For example, the LCD display shown above is better powered by 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
 
 From statements made by Espressif, maker of the ESP8266, it appears that some ESP8266 pins may be 5V tolerant[^1] although this is not explicitly documented on the datasheet.  If necessary, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus to ensure that the serial interface signals do not cause issues,.
