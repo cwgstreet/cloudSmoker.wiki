@@ -104,7 +104,7 @@ Total resistance = 9.1e3e3 + 4.255e3 = 13,355 ohms  \
 P = = V^2/R = 5^2 / 13.355e3 = = 0.00187W = 1.87 mW \
 **Worse Case Error = 1.87 mW / [0.6 mw/deg C] = 3.1 deg C** 
 
-As shown, worse case elf-heating errors are not significant and within design criteria
+As shown, worse case self-heating errors are not significant and within design criteria
 
 
 
