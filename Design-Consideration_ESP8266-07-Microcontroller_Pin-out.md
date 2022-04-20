@@ -2,7 +2,47 @@
 
 ***NOTE:  Review pinout after final design***
 
-You can find a good overview on the ESP8266 NodeMCU pinout and recommendations on which pins to use [here](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
+You can find a good overview on the ESP8266 NodeMCU V1.0 pinout and recommendations on which pins to use [here](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
+
+
+###  cloudSmoker prototype (NodeMCU based) pin-out
+-----------------------------------------------
+
+|**Pin** |**Function**|**Connection** | **I/O (project)** |**Comment**|
+|--------|-------|---------------|-----------|----|
+|VCC|Power|5V in || micro USB
+|GND| Ground|| |micro USB
+|D1    |SCL |I2C bus | | (GPIO5)|
+|D2    |SDA |I2C bus | | (GPIO4)|
+|D3    |SW | KY40 Push switch| | |
+|D4    |DT | KY40 (PinB)| | (GPIO2)|
+|D5    |DT | KY40 (PinA)| | (GPI014)|
+
+
+<br>
+<br>
+
+### ADS1015 Pin-out
+---------------------
+
+|**Pin** |**Connection** |**Function**|**Comment**|
+|--------|-------|-----------|----|
+|VDD    |5V | Power| | 
+|GND    |GND | Ground|  |
+|SCL    | D1|I2C bus |  |
+|SDA    | D2| I2C bus|   |
+|ADDR    | GND| ADS1015 address|  sets address at hex 0x48; configurable |
+|ALRT    | float| ADS1015 alert|  not used |
+|A0    | VDD| ADC measurement |  measure supply voltage |
+|A1    | float| ADC measurement |  not used |
+|A2    | MEAT| ADC measurement| Meat probe thermistor jack|
+|A3    | PIT| ADC measurement | Pit probe thermistor jack  |
+
+<br>
+<br>
+
+### PCB-based cloudSmoker (not yet built)
+-----------------------------------------
 
 The table below lists the ESP8266 pin-out for the cloudSmoker project:
 

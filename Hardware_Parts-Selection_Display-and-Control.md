@@ -27,6 +27,9 @@ A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rota
 
 
 #### 2.6.3 Bidirectional 3.3V <-> 5V level shifter
+
+:warning: *Level shifter not used as testing showed 5V tolerance*
+
 The major issue with using a 3.3V microcontroller like the ESP8266 is that some periphials are powered by 5V.  For example, the LCD display shown above is better powered by 5V while the majority of the circuit elsewhere is 3.3V.  Powering the 5V LCD is not an issue given the CloudSmoker already has a ready 5V power rail direct from the 5V battery bank power source.  
 
 From statements made by Espressif, maker of the ESP8266, it appears that some ESP8266 pins may be 5V tolerant[^1] although this is not explicitly documented on the datasheet.  If necessary, a low cost bidirectional level shifter module can be used on the SCA and SCL lines of the I2C bus to ensure that the serial interface signals do not cause issues,.
