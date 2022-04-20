@@ -7,10 +7,10 @@ The Jackery Giant+ has an auto power-off feature designed to conserve the batter
 
 <img src="https://i2.wp.com/gearguide.info/wp-content/uploads/2014/10/Jackery-Giant-Port.jpg?ssl=1" width="300">
 
-Once, the prototype was constructed, I realised that the Jackery powerbank was far too large and overkill for this project.  The cloudSmoker only draws ~350mA peak, meaning that a much more compact Moki 5,000 mAh power bank could power this for a minimum of 10 hours. <br>
-`(5000 mAh * 3.5V / 5V) / 350mAH = 10`  *manufacturer stated Powerbank capacity is based on cell voltage must be corrected for output voltage *
+Once, the prototype was constructed, I realised that the Jackery powerbank was far too large and overkill for this project.  The cloudSmoker only draws ~350mA peak, meaning that a much more compact Moki brand, 5,000 mAh powerbank could power this for a minimum of 10 hours. <br>
+`(5000 mAh * 3.7V / 5V) / 350mAH = 10.5 hrs`  *manufacturer stated Powerbank capacity is based on cell voltage (nominal 3.7V) and must be corrected for output voltage *
 
-Average current draw is far less than peak draw and, in practice, I used less than 20% of the Moki powerbank's charge over an 11-hour period.  Given I had ample power for a long cook, I dropped my plans for implementing low power sleep on the ESP8266 which also had the advantage that I no longer had to defeat the powerbank's auto-off features.
+Actual average cloudSmoker current draw is far less than peak draw and, in practice, I used less than 20% of the Moki powerbank's charge over an 11-hour period.  Given I had ample power for a long cook, I dropped my plans for implementing low power sleep on the ESP8266 which also had the advantage that I no longer had to defeat the powerbank's auto-off features.
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/7f30fd1c4b10b7e184a5b00716286e9a398dfc22/Images/Cook%20Images/uncooked-brisket.JPG" width="400">
 
