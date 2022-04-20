@@ -1,5 +1,17 @@
 ## 3.2 PowerReg Module - 5V to 3.3V conversion and regulation
 
+
+### NodeMCU based cloudSmoker
+--------
+
+The NodeMCU development board already has adequate power conversion 5V -> 3.3V and power conditioning (tantalum capacitors).  Although probably overkill, I added a 470 UF electrolytic capacitor between VCC and GND pins to mitigte any voltage sag.
+
+<br>
+<br>
+
+
+### PCB based cloudSmoker
+-------------------------
 *to be written:*
   topics:  max current, LDO voltage drop headroom, cap filtering
 
