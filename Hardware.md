@@ -1,3 +1,3 @@
 ## 2. Hardware Selection
 
-to be written
+This section covers the hardware selection considerations
