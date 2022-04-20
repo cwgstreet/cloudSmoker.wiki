@@ -18,7 +18,6 @@
   * [**3. Design Considerations**](./Design%20Consideration)
     * [3.1 ESP8266](./Design-Consideration_ESP8266-07%20Microcontroller)
        * [_Pin-Out Table_](Design-Consideration_ESP8266-07%20Microcontroller_Pin-out)
-       * [_Too few pins!_](Design-Consideration_ESP8266-07%20Microcontroller_few-pins)
     * [3.2 Power](./Design-Consideration_Power)
     * [3.3 Thermistor Module](Design-Consideration_Thermistors-Module)
        * [_Measurement Accuracy and Precision_](Design-Consideration_Thermistors-Module_measurement-accuracy)
