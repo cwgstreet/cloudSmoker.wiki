@@ -2,15 +2,16 @@
 
 #### 2.6.1 LCD Display
 
-A 16 character by 2-row (1602) backlit LCD is used to display temperatures values or setup menu entry parameters.  The LCD unit is configured for I2C serial bus communications to minimise required pin connections.  
-<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lcd_1602.jpg?raw=true">
+Temperatures values or setup menu entry parameters are displayed on a 16 character by 2-row (1602) backlit LCD.  The selected LCD unit is configured for I2C serial bus communications to minimise required pin connections and simplify hookup.  
+
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/lcd_1602.jpg?raw=true" width=300 align=right>
 
 _Features_ <br>
-* Backlight (White character on Blue background) <br>
+* Backlight (White characters on Blue background) <br>
 * Supply voltage: 5V <br>
 * Size: 82x35x18 mm <br>
 * I2C 450 kHz; Fixed address is 0x27 <br>
-* fine Phillips screwdriver required for contrast adjustment
+* contrast adjustment
 
 "Almost all alphanumeric LCDs on the market are driven by the Hitachi HD44780 or compatible chipset, regardless of their size. The HD44780 takes care of "drawing" the characters on the LCD display, based on commands it receives from a host microprocessor over a 10-pin I/O bus." 
 
@@ -19,10 +20,15 @@ Ref: http://blog.shahada.abubakar.net/post/connecting-a-20x4-hd44780-lcd-with-yw
 Employing an I2C compatible LCD device makes a handy solution to minimise pin requirements.  The 1602 module used was chosen because it has an I2C backpack based on the Philips PCF8574T I2C GPIO Expander, which facilitates communication on a 3-pin I2C bus (which can be shared by many devices). 
 
 #### 2.6.2 Rotary Encoder KY-40 module
+<img src="https://static.wixstatic.com/media/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png/v1/fill/w_360,h_307,al_c/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png" width=400 align=right>
 
-A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rotary%20Encoder.pdf) was chosen as simple interface to the microntroller to facilitate tasks such as changing setting values. The module provides an indication of how much the knob has been rotated and the direction of rotation plus it is also integrated with a pushbutton switch. These cheap modules are notorious for inaccurate readings due to contact bounce; however paired with the right library ([newEncoder](https://github.com/gfvalvo/NewEncoder) which uses a state table approach to flawlessly software debounce the module), the KY-40 is quite effective and low cost.
+A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rotary%20Encoder.pdf) was chosen as simple interface to the microntroller to facilitate tasks such as changing setting values. 
 
-<p align="center"><img src="https://static.wixstatic.com/media/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png/v1/fill/w_360,h_307,al_c/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png"></p>
+
+
+
+The module provides an indication of how much the knob has been rotated and the direction of rotation plus it is also integrated with a pushbutton switch. These cheap modules are notorious for inaccurate readings due to contact bounce; however paired with the right library ([newEncoder](https://github.com/gfvalvo/NewEncoder) which uses a state table approach to flawlessly software debounce the module), the KY-40 is quite effective and low cost.
+
 
 
 
