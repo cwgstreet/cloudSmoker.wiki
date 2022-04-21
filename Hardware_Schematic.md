@@ -1,7 +1,7 @@
-## 3.5	Schematic 
+## 5.1 Schematic 
 
 
-### 3.5.1 Overview
+### 5.1.1 Overview
 The complete set of KiCad project files (schematic, board, etc.) are available within the [/hardware/KiCad](https://github.com/cwgstreet/Cloud-Smoker-BBQ-Monitor/tree/master/Hardware/KiCad) directory.  I've also included pdf versions in the event that you are not a KiCad user.
 
 In summary, the circuit schematic is arranged hierarchically, with the following blocks
@@ -14,6 +14,6 @@ In summary, the circuit schematic is arranged hierarchically, with the following
 
 4. **Display / Control** - 16x2 LCD, rotary encoder and logic level shifter
 
-### 3.5.2 Schematic drawings
+### 5.1.2 Schematic drawings
 
 Insert Image files for schematic
