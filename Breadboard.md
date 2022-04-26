@@ -1,4 +1,4 @@
-## 5.3 Breadboard Testing 
+## 5.2 Breadboard Testing 
 
 As I coded the project, I found that I needed a working prototype so that I could work through the software - hardware interaction issues, particularly the menu interface system.  So out came the breadboard!  My first attempt (no pictures) was a rather messy layout using DuPont wire connectors.  I found this turned out to be a spaghetti mess that was difficult to see what was connected to where and led me to short and burn out a diode on my first NodeMCU board.
 
