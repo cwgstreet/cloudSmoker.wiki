@@ -10,3 +10,16 @@ I wasn't sure if the copper on the Veroboard under the ESP8266 antenna would cre
 
 I used Chinese clones of JST XH  connectors to hook-up the off-board components like the LCD, rotary encoder and audio jacks to plug the thermistors into.  All the hardware was installed it in an Adafruit data logger project box I had purchased several years ago, giving the project a clean professional look.  I decided at the last minute to add a barrel power jack and once soldered onto the power inputs, I just hot glued the jack into place.  To tart everything up even more, I printed out labels and the cloudSmoker logo onto vinyl stickers and affixed these to the project box.  All and all, I'm quite happy with the hardware presentation and function.
 
+<img align="left" width="300"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/cutting-traces.jpg">
+<img  width="300"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/construction.jpg">
+<img  width="520"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/nearly-built.jpg">
+<img  width="480"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/built.jpg">
+
+  <img width="460" src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/ready-to-button-up.jpg">
+
+
+<br>
+
+<img align="left" width="400"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/final-box-labelled.jpg">
+<img  width="400"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/final-box-with-probes.jpg">
+
