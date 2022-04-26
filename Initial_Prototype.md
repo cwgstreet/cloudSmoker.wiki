@@ -13,7 +13,7 @@ I used Chinese clones of JST XH  connectors to hook-up the off-board components 
 <img align="left" width="250"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/cutting-traces.jpg">
 <img  width="250"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/construction.jpg">
 <img  width="350"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/nearly-built.jpg">
-<img  width="350"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/built.jpg">
+<img  width="400"  src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/built.jpg">
 
   <img width="460" src="https://github.com/cwgstreet/cloudSmoker/blob/1447f9935d603f604f6c4477ece3e94f2d596b82/Images/Construction%20Images/ready-to-button-up.jpg">
 
