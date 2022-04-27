@@ -4,7 +4,8 @@ After testing the hardware on the breadboard and finishing the initial coding, i
 
 If you are anything like me, it is easy to make construction mistakes when transferring the hardware from a breadboard to a row-based Veroboard layout.  In fact, from bitter past experience where I've totally screwed up the layout, I actually took the time to digitally work out the Veroboard layout using Fritzing.  I know that Fritzing has a less than stellar reputation with some (Hackaday's infamous article [Friends don't let Friends Use Fritzing](https://hackaday.com/2016/10/11/creating-a-pcb-in-everything-friends-dont-let-friends-use-fritzing/)) but it actually has one of the few software tools I've found for breadboard and Verobaord layout.
 
-<Insert Fritzing Image> cloudSmoker Veroboard layout
+![](https://github.com/cwgstreet/cloudSmoker/blob/18c4eb78f464019eb78366c5fec1edcde2a1b08b/Images/cloudSmoker-fritzing.jpg)
+cloudSmoker Veroboard layout
 
 I wasn't sure if the copper on the Veroboard under the ESP8266 antenna would create interference, so I scraped away all the copper under the antenna array.  Despite all the time spent making a formal Veroboard layout, my prototype was not constructed to plan.  Once I had the Veroboard together, it was certainly worth the time going through the Veroboard with my multimeter on continuity mode and checking connections against the schematic - despite trying to be careful with component placement, I still screwed up several items in the actual construction where I mistakenly jumped a few rows and columns and placed a few components wrongly. Some mistakes were easily fixed by simply desoldering the component and reinstalling it the correct place but I totally messed up the placement of the ADS1015 and it wasn't easily fixed.  This misplaced ADC was a bit more tricky to correct, forcing me to cut traces and run a number of jumper wires to get things connected the way they were supposed to be.  
 
