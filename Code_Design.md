@@ -1,0 +1,9 @@
+## 4.1  Coding Introduction
+
+Coding the cloudSmoker project proved to be one of the steepest learning curves that I faced for this project.  I ended up with a code base over 1600 lines long (including debug scaffolding) and spanning ~20 library files!
+
+At the project start, I was only a novice C coder (think Arduino "blink" program) and I really didn't have knowledge of the deeper particulars  of C++ and, importantly, almost no understanding of object oriented programming concepts and the application of OOP within C++.  This certainly changed over the course of this project and I've emerged with a much stronger coding foundation.
+
+I started preparing for my coding journey by working through through a free online C++ course at [learncpp.com](https://www.learncpp.com/).  This was time consuming but certainly helped me get started.
+
+My philosophy was to try to code the project as effectively and professionally as possible.  Recognising that the code was going to be lengthy, I did my best to modularise the code base by separating, as much as possible, functionality into multiple files consisting of both public and personal library modules.  Not only did I hope that this would make the code easier to understand and to debug, but it would also potentially make the code more portable for future projects.   At the end of the day, modularisation was also a major source of frustration and time, as this approach frequently led to compiler and linker errors until I learned to more effectively manage critical interaction issues between files like variable, function and object definition, declaration, scope, duration, passing arguments and return values.
