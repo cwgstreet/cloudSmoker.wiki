@@ -18,6 +18,8 @@ After investigation, I decided that the core of my program would be best impleme
 
 <img align="left"  src="https://github.com/cwgstreet/cloudSmoker/blob/56342a6d83d59cab86b55b3396a1b1b0270da8cd/Images/CloudSmoker%20state%20diagram2.jpg">
 
+<br>
+
 As seen in the state diagram, the required states can be grouped into two main functions within the code:  ) menu display and control and 2)temperature measurement and reporting
 
 ## 4.4 Display and Control
