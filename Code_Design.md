@@ -16,11 +16,17 @@ My philosophy was to try to code the project as effectively and professionally a
 
 After investigation, I decided that the core of my program would be best implemented in a [State Machine](https://hackaday.com/2015/09/04/embed-with-elliot-practical-state-machines/) framework.  I really like the State Machine approach as it provides a clear and logical way to structure and code the required functionality.  I took the time to draw up a State Machine diagram for the cloudSmoker project and referred to this often as I coded.
 
-<img align="left"  src="https://github.com/cwgstreet/cloudSmoker/blob/56342a6d83d59cab86b55b3396a1b1b0270da8cd/Images/CloudSmoker%20state%20diagram2.jpg">
+<p align="center">
+  <img src="https://github.com/cwgstreet/cloudSmoker/blob/56342a6d83d59cab86b55b3396a1b1b0270da8cd/Images/CloudSmoker%20state%20diagram2.jpg">
+</p>
+
 
 <br>
 
 As seen in the state diagram, the required states can be grouped into two main functions within the code:  ) menu display and control and 2)temperature measurement and reporting
 
 ## 4.4 Display and Control
-Similar to the [Bald Engineer](https://www.baldengineer.com/arduino-lcd-display-tips.html), I found that a significant effort was required to code the menu system, display it on a simple 1602 (16 char by 2 lines) LCD and provide menu interface through the rotary encoder and switch.
+Similar to the [Bald Engineer](https://www.baldengineer.com/arduino-lcd-display-tips.html), I found that a significant effort was required to code the menu system, display it on a simple 1602 (16 char by 2 lines) backlit LCD and provide menu interface through the rotary encoder and associated button switch.  The linked article has some excellent tips and tricks on LCD buffering and display.
+
+Working with text in C / C++ and a microcontroller is quite tricky and full of gotcha moments.  Newbies often gravitate to using Arduino's string class but, as explained in the classic blog post [The Evils of Arduino Strings](https://majenko.co.uk/blog/evils-arduino-strings), the String class has so many shortcomings (particularly heap memory fragmentation0, that it is better use lower level C-strings.
+
