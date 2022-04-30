@@ -14,19 +14,28 @@ Given the size of this project, I decided to move away from the Arduino Integrat
 
 My philosophy was to try to code the project as effectively and professionally as possible.  Recognising that the code was going to be lengthy, I did my best to modularise the code base by separating, as much as possible, functionality into multiple files consisting of both public and personal library modules.  Not only did I hope that this would make the code easier to understand and to debug, but it would also potentially make the code more portable for future projects.   At the end of the day, modularisation also turned out to be a major source of frustration and time, as pursuing this approach often led to compiler and linker errors until I learned to more effectively manage critical interaction issues between files including variable, function and object definition, declaration, scope, duration, passing arguments and return values.
 
-After investigation, I decided that the core of my program would be best implemented in a [State Machine](https://hackaday.com/2015/09/04/embed-with-elliot-practical-state-machines/) framework.  I really like the State Machine approach as it provides a clear and logical way to structure and code the required functionality.  I took the time to draw up a State Machine diagram for the cloudSmoker project and referred to this often as I coded.
+After investigation, I decided that the core of my program would be best implemented in a [State Machine](https://hackaday.com/2015/09/04/embed-with-elliot-practical-state-machines/) framework.  I really like the State Machine approach as it provides a clear and logical way to structure and code the required functionality.  I took the time to draw up a State Machine diagram for the cloudSmoker project and referred to this roadmap diagram often as I coded.
 
 <p align="center">
   <img src="https://github.com/cwgstreet/cloudSmoker/blob/56342a6d83d59cab86b55b3396a1b1b0270da8cd/Images/CloudSmoker%20state%20diagram2.jpg">
 </p>
 
-
 <br>
 
-As seen in the state diagram, the required states can be grouped into two main functions within the code:  ) menu display and control and 2)temperature measurement and reporting
+As seen in the state diagram, the required states can be grouped into two main functions within the code:  1) menu display and control and 2)temperature measurement and reporting
 
 ## 4.4 Display and Control
-Similar to the [Bald Engineer](https://www.baldengineer.com/arduino-lcd-display-tips.html), I found that a significant effort was required to code the menu system, display it on a simple 1602 (16 char by 2 lines) backlit LCD and provide menu interface through the rotary encoder and associated button switch.  The linked article has some excellent tips and tricks on LCD buffering and display.
+Similar to the [Bald Engineer](https://www.baldengineer.com/arduino-lcd-display-tips.html) experience with his Open Vapors Project, I found that a significant effort was required to code the menu system, display it on a simple 1602 (16 char by 2 lines) backlit LCD and provide menu interface through the rotary encoder and associated button switch.  The linked article has some excellent tips and tricks on LCD buffering and display that I put to good use in my project.
 
-Working with text in C / C++ and a microcontroller is quite tricky and full of gotcha moments.  Newbies often gravitate to using Arduino's string class but, as explained in the classic blog post [The Evils of Arduino Strings](https://majenko.co.uk/blog/evils-arduino-strings), the String class has so many shortcomings (particularly heap memory fragmentation0, that it is better use lower level C-strings.
+Working with text in C / C++ on a memory-limited microcontroller is quite tricky and full of gotchas.  Newbies often gravitate to using Arduino's string class but, as explained in the classic blog post, [The Evils of Arduino Strings](https://majenko.co.uk/blog/evils-arduino-strings), String objects have so many shortcomings, particularly heap memory fragmentation, that a better approach, although not code efficient, is to use lower level C-strings.  It was no surprise that my lcd library containing menu display functionality was my largest library, at over 600 lines of code.
+
+The low cost KY-20 rotary encoder module proved to be an incredibly useful interface tool once paired with a couple of key public libraries:
+1. [newEconder library](https://github.com/gfvalvo/NewEncoder) by gfvalvo provided excellent functionality to flawlessly software debounce the encoder values using a state table approach, allowed the rotary encoder scale to be redefined as needed and also provided "wrap" ability where scale min/max limits were reached. 
+2. [Bounce2](https://github.com/thomasfredericks/Bounce2) and [Yabl (yet another button library)](https://github.com/yergin/Yabl) made the integrated rotary encoder push-button switch quite useful with the Bounce2 library providing effective switch debouncing and the Yabl library extending the button functionality to recognise three button push types (gestures):  tap, double tap and press-hold.  In effect, one button becomes three, all dependant on the press-type!
+
+I would not hesitate to use a rotary encoder as a user interface tool again in a new project now that I've worked out the library and interface issues.
+
+
+
+
 
