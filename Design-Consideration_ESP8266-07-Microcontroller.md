@@ -8,4 +8,4 @@ Power stability is one key to problem free operations.  The ESP8266 draws signif
 
 A bare-bones ESP8266 circuit set-up can be found [here](https://internetofhomethings.com/homethings/?p=605).
 
-The nice thing about prototyping with a quality Amaci NodeMCU V1.0 development board was that all the supporting components are built-in and the board is stable and well-tested.  
+The nice thing about prototyping with a quality Amaci NodeMCU V1.0 development board versus a bare ESP microcontroller was that all the supporting components are built-in and the board is stable and well-tested.  
