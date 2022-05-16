@@ -27,7 +27,7 @@
     * [3.4 Display & Control](./Hardware_Parts-Selection_Display-and-Control) 
    
     
- * [**4. Coding**](./Coding)
+ * [**4. Coding**](./Code_Design)
     * [4.1 Code Design](./Code_Design)
 * [**5. Hardware Construction**](./Construction)
     * [5.1 Schematic](./Hardware_Schematic)
