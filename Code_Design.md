@@ -1,4 +1,4 @@
-## 4.1  Introduction - Coding
+## 4.1  Coding Introduction
 
 Coding the cloudSmoker project proved to be one of the steepest learning curves that I faced during this project.  I ended up with a largish code base over 1600 lines long (including debug scaffolding) and spanning ~20 library files!
 
@@ -47,14 +47,18 @@ The low cost KY-20 rotary encoder module proved to be an incredibly useful inter
 I would not hesitate to use a rotary encoder again as an effective low-cost user interface tool in any new project now that I've worked through the library and interface issues.
 
 
-##4.5 Temperature Measurement and Reporting
+## 4.5 Temperature Measurement and Reporting
 
-The rest of the state machine dealt with reading and smoothing the thermistor measurements, converting ADC readings into temperature and  then uploading the data into the cloud before finally entering a sleep (wait) state.
+The remainder of the state machine deals with reading and smoothing the thermistor measurements, converting ADC readings into temperature and  then uploading the data into the cloud before finally entering a sleep (wait) state.
 
-Note that although cloudSmoker can operate on either degrees Fahrenheit or Celsius basis, I made the decision to store all internal temperature values in degF and, if required, only convert to Celcius when necessary.
+Note that although cloudSmoker can operate on either degrees Fahrenheit or Celsius basis, I made the decision to store all internal temperature values in degF and, if required,  convert to Celsius only for display, as necessary.
 
 ### ADS1015 ADC
+I wrote a wrapper library for the ADS1015 ADC to abstract the set-up and measurement read functionality.  See cwg_ads1015 library for processing details.  I use three of the four analog channels (the ADS1015 has built-in multiplexing); the first is to measure supply voltage which is used in the ultimate calculation of temperature and the other two channels are for the Meat and Pit Probe thermistor voltage measurements.
 
+To smooth out any read errors, I read in eleven consecutive values (as fast as the ADS1015 can process them; I coded a loop to check whether the ADS1015 is ready) and then use a clever public [median filter library](https://github-com.translate.goog/luisllamasbinaburo/Arduino-MedianFilter?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en) to filter out spurious values or data spikes and return a single median filtered value.  
+
+While testing the median filter library by running a continuous loop of data reading / filtering, I found that it crashed my ESP8266, giving me an exception stack dump before resetting the chip.  Decoding the stack dump (another learning exercise!) and digging into the code led me to discover that the library had a memory leak; I fixed this by writing an appropriate destructor and the library author updated his code based on my [pull request](https://github-com.translate.goog/luisllamasbinaburo/Arduino-MedianFilter/pull/3?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en).  Note that there are popular forks of this median filter library that are listed in PlatformIO / Arduino library managers that have not responded to [pull requests](https://github.com/warhog/Arduino-MedianFilter/pull/1) to fix the memory leak.  User beware!
 
 
 
