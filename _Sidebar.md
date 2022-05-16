@@ -28,7 +28,7 @@
    
     
  * [**4. Coding**](./Code_Design)
-    * [4.1 Code Design](./Code_Design)
+  
 * [**5. Hardware Construction**](./Construction)
     * [5.1 Schematic](./Hardware_Schematic)
     * [5.2 Breadboard Testing](./Breadboard)
