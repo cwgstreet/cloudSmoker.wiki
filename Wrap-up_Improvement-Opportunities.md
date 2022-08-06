@@ -1,4 +1,4 @@
-## 10.	Wrap-up / Improvement Opportunities
+## 10.	Further Improvement Opportunities
 
 Future project extensions / additions / fixes that I am considering:
 
