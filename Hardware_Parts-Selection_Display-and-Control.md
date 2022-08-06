@@ -20,9 +20,12 @@ Ref: http://blog.shahada.abubakar.net/post/connecting-a-20x4-hd44780-lcd-with-yw
 Employing an I2C compatible LCD device makes a handy solution to minimise pin requirements.  The 1602 module used was chosen because it has an I2C backpack based on the Philips PCF8574T I2C GPIO Expander, which facilitates communication on a 3-pin I2C bus (which can be shared by many devices). 
 
 #### 2.6.2 Rotary Encoder KY-40 module
-<img src="https://static.wixstatic.com/media/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png/v1/fill/w_360,h_307,al_c/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png" width=400 align=right>
+<img src="https://static.wixstatic.com/media/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png/v1/fill/w_360,h_307,al_c/e0fcf6_062c86bbed6d42389d938258eacde62d~mv2.png" width=300 align=right>
+
 
 A [KY-40 rotary encoder module](https://www.handsontec.com/dataspecs/module/Rotary%20Encoder.pdf) was chosen as simple interface to the microntroller to facilitate tasks such as changing setting values. 
+
+
 
 The module provides an indication of how much the knob has been rotated and the direction of rotation plus it is also integrated with a pushbutton switch. These cheap modules are notorious for inaccurate readings due to contact bounce; however paired with the right library ([newEncoder](https://github.com/gfvalvo/NewEncoder) which uses a state table approach to flawlessly software debounce the module), the KY-40 is quite effective and low cost.
 
