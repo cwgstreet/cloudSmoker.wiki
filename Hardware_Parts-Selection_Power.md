@@ -8,7 +8,8 @@ The Jackery Giant+ has an auto power-off feature designed to conserve the batter
 <img src="https://i2.wp.com/gearguide.info/wp-content/uploads/2014/10/Jackery-Giant-Port.jpg?ssl=1" width="300">
 
 Once, the prototype was constructed, I realised that the Jackery powerbank was far too large and overkill for this project.  The cloudSmoker only draws ~350mA peak, meaning that a much more compact Moki brand, 5,000 mAh powerbank could power this for a minimum of 10 hours. <br>
-`(5000 mAh * 3.7V / 5V) / 350mAH = 10.5 hrs`  *manufacturer stated Powerbank capacity is based on cell voltage (nominal 3.7V) and must be corrected for output voltage *
+`(5000 mAh * 3.7V / 5V) / 350mAH = 10.5 hrs`  <br>
+*manufacturer stated Powerbank capacity is based on cell voltage (nominal 3.7V) and must be corrected for output voltage*
 
 Actual average cloudSmoker current draw is far less than peak draw and, in practice, I used less than 20% of the Moki powerbank's charge over an 11-hour period.  Given I had ample power for a long cook, I dropped my plans for implementing low power sleep on the ESP8266 which also had the advantage that I no longer had to defeat the powerbank's auto-off features.
 
@@ -16,6 +17,9 @@ Actual average cloudSmoker current draw is far less than peak draw and, in pract
 
 
 #### 2.3.2 Step-down power conversion ####
+
+:warning: For PCB version, not required foe nodeMCU / veroboard version which already has a step-dowmn module <br>
+
 Although the adaptor plate has pads to solder on a simple AMS voltage regulator, I chose to purchase a  [step-down converter](http://www.ebay.com.au/itm/301980725005?_trksid=p2057872.m2749.l2649&ssPageName=STRK%3AMEBIDX%3AIT) module that will take my 5V battery down to the 3.3V required by the ESP8266.  
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/AMS1117%20Step%20down%20module%20front-back.jpg?raw=true" width="400">
