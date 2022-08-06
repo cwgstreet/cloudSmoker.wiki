@@ -3,7 +3,7 @@ After some consideration and research, I decided that I wanted my project to hav
 
 * Modest cost by seeking efficient design, using fit-for-purpose electronic components and free web services where possible
 * Reasonably small footprint and battery powered
-* Energy efficient (look into low power / deep sleep options) to ensure that battery is sufficient for long cooking times **`may not be an issue, => must check
+* Energy efficient (look into low power / deep sleep options) to ensure that battery is sufficient for long cooking times **`not be an issue, => checks show battery capacity >> power draw during long slow cook
 `**
 * 	Two temperature probes:  one skewer-type probe to measure internal meat temperature and one blunt pit probe to show pit chamber temperature.  Note that many existing DIY projects online are much more sophisticated and often set up for large smokers having four or more temperature probes and often a PID-controlled fan blowers to control air flow as well.  My trusty Webber grill is a much more simple barbecue grill than these smokers and generally will only fit one large cut of meat meaning this level of sophistication is unnecessary for my project.  I have considered the possibility of probe expansion and may consider adding an extra thermistor jack and code extension to allow a third probe in the future.
 *  Wireless
