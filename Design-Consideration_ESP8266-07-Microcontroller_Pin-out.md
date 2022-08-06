@@ -41,7 +41,7 @@ You can find a good overview on the ESP8266 NodeMCU V1.0 pinout and recommendati
 <br>
 <br>
 
-### PCB-based cloudSmoker (not yet built)
+### PCB-based cloudSmoker (:warning: not yet built)
 -----------------------------------------
 
 The table below lists the ESP8266 pin-out for the cloudSmoker project:
