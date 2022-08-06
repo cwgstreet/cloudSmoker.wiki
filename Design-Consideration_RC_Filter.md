@@ -1,4 +1,4 @@
-### 3.3.4 Thermistor Input RC Filter
+### 3.3.4 Thermistor Input RC (Low-pass) Filter
 
 <img align="right" height="150" src="https://github.com/cwgstreet/cloudSmoker/blob/e302c4cffa8bb0895230cad69e6e75134fb9bc5d/Images/RC-filter.jpg">
 
