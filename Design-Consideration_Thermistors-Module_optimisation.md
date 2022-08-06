@@ -38,7 +38,6 @@ So let's have a look at the Semitek thermistor.  Following is a plot of resistan
 #### Semitek Thermistor Sensitivity
 As detailed above, the temperature probe sensitivity can be optimised over the target temperature range through careful selection of the voltage divider resistor.
 
-I chose to use my 3.3V power rail for the thermistor module as the lower voltage will increase the voltage resolution for the ADC.  ***Additionally, using the same reference voltage as the ADC... (finish)*** 
 
 Building on Jason Sach's fantastic article [Thermistor signal conditioning: Dos and Don'ts, Tips and Tricks](https://www.embeddedrelated.com/showarticle/91.php), I calculated the voltage divider output voltage for a range of resistor values and plotted this versus temperature.
 
@@ -46,7 +45,7 @@ Building on Jason Sach's fantastic article [Thermistor signal conditioning: Dos 
 
 *Image: Voltage Divider Output vs Temperature for Range of Bias Resistors*
 
-As observed in the plot, the thermistor sensitivity is poor over the higher and lower temperatures where the curve flattens out but most sensitive where the curve is steepest.  Changing the voltage divider resistor, ie the bias resistor, shifts the area of greatest sensitivity.
+As observed in the plot, the thermistor exhibits an "s-shape" where sensitivity is poor over the higher and lower temperatures where the curve flattens out but most sensitive where the curve is steepest.  Changing the voltage divider resistor, ie the bias resistor, shifts the area of greatest sensitivity.
 
 As Sach points out, the thermistor sensitivity can be calculated simply by plotting the first derivative of the curve (easily estimated using the finite difference method of calculating the instantaneous slope).  If you remember your calculus, the first derivative gives the instantaneous rate of change of a function, or slope. More simply, the greater the instantaneous rate of change (slope), the greater the temperature sensitivity. 
 
