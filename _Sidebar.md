@@ -5,7 +5,7 @@
 
 
   * [**Home**](./Home)
-  * [**1. Introduction**](./V1-Introduction.md)
+  * [**1. Introduction**](./V1-Introduction)
     * [1.1 Process Flow](V1-Introduction-Process-Flow.md)
     * [1.2 Design Goals](V1-Introduction-Design-Goals.md)
   * [**2. Hardware Selection**](V1-Hardware.md)
