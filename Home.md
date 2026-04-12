@@ -1,20 +1,30 @@
-# cloudSmoker BBQ Temperature Monitor
+# cloudSmoker BBQ Temperature Monitor - Version 2
 
 [![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE)
+
+
+
 ---
-# Project Summary #
-The cloudSmoker project is a WiFi-enable barbeque temperature monitor. The cloudSmoker device is designed to read two temperature probes (pit and internal meat temperatures) within my Weber BBQ smoker and upload these to an IOT dashboard, allowing remote cloud monitoring of the cook progress showing temperature vs time graphs, gauges, etc and provide push exception notifications to my smartphone, say if the pit temperatures go outside of acceptable ranges or when the meat has reached a designated temperature and is ready to be removed.  The device also accepts user-definable temperature and unit settings through a menu interface and LCD display system.
-<br>
+:construction: _**Under Development**_
+
+# Project Summary
+
+The **cloudSmoker** is a WiFi-enabled temperature monitor designed to take the guesswork out of low-and-slow cooks. Building on the reliable foundation of the original 2022 release, Version 2 modernises the platform with a focus on precision, expanded capability, and a more universal hardware design.
+
+### What’s New in V2
+*   **Expanded Monitoring:** Now supports up to four temperature probes.
+*   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADCs and switchable bias resistors.
+*   **Modern Hardware:** Upgraded to a contemporary microcontroller, a refreshed display, and a custom 3D-printed enclosure.
+*   **Refined Software:** Features seamless OTA (Over-The-Air) firmware updates, streamlined configuration menus, and robust exception monitoring.
+
+### How it Works
+The device tracks critical data points—such as pit and internal meat temperatures—and syncs them to an IoT dashboard. This allows for remote monitoring of real-time graphs and gauges from any browser or smartphone. 
+
+To ensure the cook stays on track, the system sends push notifications if temperatures drift or once the meat reaches its target. The project is designed to be cooker-agnostic, making it a reliable companion for a variety of smokers and BBQ setups.
+
 <br> 
 <p align="center">
-  <img width="700"  src="https://github.com/cwgstreet/cloudSmoker/blob/7f30fd1c4b10b7e184a5b00716286e9a398dfc22/Images/Cook%20Images/brisket-with-logo-border.jpg">
+  <img width="700" src="https://github.com">
 </p>
 
 
-
-
-
-
-
-
- 
