@@ -2,6 +2,13 @@
 
 ![](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker-Icon-multicolour-txt-with-bg-resized.jpg#gh-light-mode-only)
 
+## 🚀 Version 2 (Current)
+* [**V2 Overview**](Home)
+* [**Hardware Design**](V2-Hardware)
+
+---
+
+
 <details>
 <summary><b>📜 View Legacy Version 1 (ESP8266 / Veroboard) build </b></summary>
 
