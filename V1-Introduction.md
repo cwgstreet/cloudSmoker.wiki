@@ -1,5 +1,5 @@
-⚠️ Legacy Documentation
-This page is for the Version 1 (Veroboard) build. For the latest Version 2 (PCB) project, go here.
+⚠️ Legacy Documentation <br>
+This page is for the Version 1 (**ESP8266 / Veroboard**) build. For the latest Version 2 (PCB) project, go here.
 
 ## 1.	Introduction
 
