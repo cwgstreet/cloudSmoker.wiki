@@ -1,4 +1,5 @@
-
+⚠️ Legacy Documentation
+This page is for the Version 1 (Veroboard) build. For the latest Version 2 (PCB) project, go here.
 
 ## 1.	Introduction
 
