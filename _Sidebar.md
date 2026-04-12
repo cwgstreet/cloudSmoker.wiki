@@ -12,7 +12,7 @@
 <details>
 <summary><b>📜 View Legacy Version 1 (ESP8266 / Veroboard) Build Wiki </b></summary>
 
-  * [**Home**](./Home)
+  * [**Ver1 Project Summary**](./V1-Project-Summary)
   * [**1. Introduction**](./V1-Introduction)
     * [1.1 Process Flow](V1-Introduction-Process-Flow)
     * [1.2 Design Goals](V1-Introduction-Design-Goals)
