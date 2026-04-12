@@ -2,7 +2,7 @@
 
 [![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE)
 ---
-# Project Summary - cloudSmoker Ver1#
+# Project Summary - cloudSmoker Ver1 #
 The cloudSmoker project is a WiFi-enable barbeque temperature monitor. The cloudSmoker device is designed to read two temperature probes (pit and internal meat temperatures) within my Weber BBQ smoker and upload these to an IOT dashboard, allowing remote cloud monitoring of the cook progress showing temperature vs time graphs, gauges, etc and provide push exception notifications to my smartphone, say if the pit temperatures go outside of acceptable ranges or when the meat has reached a designated temperature and is ready to be removed.  The device also accepts user-definable temperature and unit settings through a menu interface and LCD display system.
 <br>
 <br> 
