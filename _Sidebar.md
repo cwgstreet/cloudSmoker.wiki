@@ -10,7 +10,7 @@
 
 
 <details>
-<summary><b>📜 View Legacy Version 1 (ESP8266 / Veroboard) build </b></summary>
+<summary><b>📜 View Legacy Version 1 (ESP8266 / Veroboard) Build Wiki </b></summary>
 
   * [**Home**](./Home)
   * [**1. Introduction**](./V1-Introduction)
