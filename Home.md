@@ -15,6 +15,7 @@ The **cloudSmoker** is a WiFi-enabled temperature monitor designed to take the g
 *   **Expanded Monitoring:** Now supports up to four temperature probes.
 *   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADCs and switchable bias resistors.
 *   **Modern Hardware:** Upgraded to a contemporary microcontroller, a refreshed display, and a custom 3D-printed enclosure.
+*   **Professional Build:** Transitioning to a custom-manufactured PCB using contemporary SMD (Surface Mount) components for increased reliability and a more compact footprint.
 *   **Refined Software:** Features seamless OTA (Over-The-Air) firmware updates, streamlined configuration menus, and robust exception monitoring.
 
 ### How it Works
