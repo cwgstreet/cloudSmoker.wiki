@@ -24,7 +24,7 @@
        * [_Measurement Optimisation_](Design-Consideration_Thermistors-Module_optimisation)
        * [_External ADC_](Design-Consideration_Thermistors-Module_ADC) 
        * [_RC Filter_](Design-Consideration_RC_Filter)   
-    * [3.4 Display & Control](./Hardware_Parts-Selection_Display-and-Control) 
+
    
     
  * [**4. Coding**](./Code_Design)
