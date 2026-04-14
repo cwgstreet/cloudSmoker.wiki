@@ -31,7 +31,7 @@
        * [_Measurement Accuracy and Precision_](V1-Design-Consideration_Thermistors-Module_measurement-accuracy)
        * [_Measurement Optimisation_](V1-Design-Consideration_Thermistors-Module_optimisation)
        * [_External ADC_](V1-Design-Consideration_Thermistors-Module_ADC) 
-       * [_RC Filter_](DV1-Design-Consideration_RC_Filter)   
+       * [_RC Filter_](V1-Design-Consideration_RC_Filter)   
     
  * [**4. Coding**](V1-Code_Design)
   
