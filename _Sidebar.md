@@ -1,14 +1,14 @@
 
 ![](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker-Icon-multicolour-txt-with-bg-resized.jpg#gh-light-mode-only)
 
+### Project Wiki Navigation
+
 ## 🚀 Version 2 (Current) :new: 
-* [**V2 Overview**](Home)
-
-
+* [**V2 cloudSmoker Overview**](Home)
 
 * **[Hardware Overview](Hardware-Overview)**
-    * **[Microcontroller](Microcontroller)**
-    * **[Thermistors Overview](Thermistors-Overview)**
+    * **[Microcontroller](V2-Microcontroller)**
+    * **[Thermistors Overview](V2-Thermistors-Overview)**
         <details>
         <summary>View Subsections</summary>
             <ul>
