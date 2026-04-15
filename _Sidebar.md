@@ -4,19 +4,17 @@
 
 ## 🚀 Version 2 (Current)  :new: 
   * [**V2 Overview**](Home)
-  
-  
- * [**Hardware Design**](./V2-Hardware)
- ### Navigation
 
-* **[Hardware Overview](Hardware-Overview)**
+* **[Hardware Design](Hardware-Design)**
+    * **[Microcontroller](Microcontroller)**
+
     * **[Thermistors Overview](Thermistors-Overview)**
         * [Ver1 Design](Ver1-Design)
         * [Ver2 Design](Ver2-Design)
         * [ADC Selection](ADC-Selection)
         * [Signal Conditioning](Signal-Conditioning)
         * [Calibration](Calibration)
-    * **[Microcontroller](Microcontroller)**
+
 
 
 ---
