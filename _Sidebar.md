@@ -8,7 +8,7 @@
 
 * **[Hardware Overview](Hardware-Overview)**
     * **[Microcontroller](V2-Microcontroller)**
-    * **[Thermistors Overview](V2-Thermistors-Overview)**
+    * **[Thermistors](V2-Thermistors)**
         <details>
         <summary>View Subsections</summary>
             <ul>
@@ -19,7 +19,7 @@
                 <li><a href="Calibration">Calibration</a></li>
             </ul>
         </details>
-
+   * **[ADC](V2-ADC)**
 ---
 
 <details>
