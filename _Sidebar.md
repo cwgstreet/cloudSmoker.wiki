@@ -4,7 +4,7 @@
 ## 🚀 Version 2 (Current) :new: 
 * [**V2 Overview**](Home)
 
-### Project Navigation
+
 
 * **[Hardware Overview](Hardware-Overview)**
     * **[Microcontroller](Microcontroller)**
