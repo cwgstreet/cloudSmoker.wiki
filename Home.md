@@ -28,5 +28,5 @@ To ensure the cook stays on track, the system sends push notifications if temper
 <p align="center">
   <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/brisket-with-logo-border.jpg">
   <br>
-  <b>Ver1 cloudSmoker (Ver2 under development)</b>
+  <b>V1 cloudSmoker (V2 under development)</b>
 </p>
