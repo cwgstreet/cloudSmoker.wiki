@@ -23,9 +23,10 @@ The device tracks critical data points—such as pit and internal meat temperatu
 
 To ensure the cook stays on track, the system sends push notifications if temperatures drift or once the meat reaches its target. The project is designed to be cooker-agnostic, making it a reliable companion for a variety of smokers and BBQ setups.
 
-<br> 
+
+
 <p align="center">
-  <img width="700" src="https://github.com">
+  <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/brisket-with-logo-border.jpg">
+  <br>
+  <b>Ver1 cloudSmoker (Ver2 under development)</b>
 </p>
-
-
