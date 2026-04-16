@@ -22,11 +22,6 @@ The cloudSmoker project is a WiFi-enable barbeque temperature monitor. The cloud
   <img width="700"  src="https://github.com/cwgstreet/cloudSmoker/blob/7f30fd1c4b10b7e184a5b00716286e9a398dfc22/Images/Cook%20Images/brisket-with-logo-border.jpg">
 </p>
 
-:tada: cloudSmoker was written up by [Hackaday](https://hackaday.com/2022/08/09/smoking-meat-finds-natural-home-in-the-cloud/)!
-[![Hackaday](https://shields.io)](https://hackaday.io)
-
-[![Featured on Hackaday](https://shields.io)]()
-
 
 
 
