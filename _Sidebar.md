@@ -13,7 +13,7 @@
         <summary>View Subsections</summary>
 High-Impedance Thermistors Design Considerations
             <ul-
-                <li><a href="Ver2-Temp-Probe-Selection">Ver2 Temp Probe Selection</a></li>
+                <li><a href="Temperature Probe Selecton">Ver2 Temp Probe Selection</a></li>
                 <li><a href="Ver1-Design">Ver1 Design</a></li>
                 <li><a href="Ver2-Design">Ver2 Design</a></li>
                 <li><a href="ADC-Selection">ADC Selection</a></li>
