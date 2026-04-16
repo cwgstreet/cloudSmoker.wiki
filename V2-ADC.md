@@ -1,10 +1,10 @@
-# ADC Design – Ver1 to Ver2 Evolution
+# ADC Design Improvements (Ver1 to Ver2)
 
 ## Background
 
 In cloudSmoker Ver1, temperature measurement was performed using the ADS1015, a 12-bit I2C ADC.
 
-While this worked adequately in combination with filtering and oversampling, Ver2 review identified some limitations of the ADC when combined with the Ver1 thermistor bias strategy.
+While this worked adequately in combination with filtering and oversampling, Ver2 review identified some limitations of the ADC when combined with the Ver1 high impedance thermistor and the bias strategy.
 
 In particular, the combination of:
 - A highly compressed voltage range (from the bias resistor choice)
@@ -14,18 +14,17 @@ resulted in reduced effective resolution at lower temperatures.
 
 ---
 
-## Ver1 Implementation
+### Ver1 Implementation
 
-### ADC Selection
+#### ADC Selection
 
 - Device: ADS1015  
 - Resolution: 12-bit  
 - Input range: ~0–3.3V  
 - Effective step size: ~0.8 mV  
 
----
 
-### Observed Behaviour
+#### Observed Behaviour
 
 With the selected meat probe bias resistor (9.09 kΩ), the usable voltage range was only ~0.5V.
 
@@ -34,9 +33,8 @@ This meant:
 - Effective resolution at low temperatures was limited  
 - Quantisation effects became noticeable in some regions  
 
----
 
-### ADC Measurement Optimisation
+#### ADC Measurement Optimisation
 
 To improve measurement quality, Ver1 implemented:
 
@@ -44,11 +42,11 @@ To improve measurement quality, Ver1 implemented:
 - Median filtering  
 - Analog low-pass filtering (~16 Hz)  
 
-These helped significantly, but, in hindsight, did not fully compensate for the limited dynamic range.
+While helping significantly, in hindsight, these improvements did not fully compensate for the limited dynamic range.
 
 ---
 
-## Ver2 Design Goals
+### Ver2 Design Goals
 
 For Ver2, the ADC design goals are:
 
@@ -65,9 +63,9 @@ For Ver2, the ADC design goals are:
 
 ADS1115 (16-bit I2C ADC)
 
----
 
-### Key Improvements
+
+#### Key Improvements
 
 | Feature | ADS1015 | ADS1115 |
 |--------|--------|--------|
@@ -75,9 +73,8 @@ ADS1115 (16-bit I2C ADC)
 | Step size | ~0.8 mV | ~0.125 mV |
 | Dynamic range usage | Limited (Ver1) | Improved (Ver2) |
 
----
 
-## Practical Impact
+### Practical Impact
 
 With improved bias resistor selection (~150 kΩ) and ADS1115:
 
@@ -86,9 +83,9 @@ With improved bias resistor selection (~150 kΩ) and ADS1115:
 - Reduced quantisation error  
 - Smoother readings without excessive filtering  
 
----
 
-## Resolution Comparison
+
+### Resolution Comparison
 
 Approximate effective resolution:
 
@@ -100,7 +97,7 @@ Approximate effective resolution:
 
 ---
 
-## Programmable Gain Amplifier (PGA)
+### Programmable Gain Amplifier (PGA)
 
 The ADS1115 includes a programmable gain amplifier which allows the input range to be reduced.  The PGA was not utilised in the Ver1 design.
 
@@ -109,7 +106,7 @@ The ADS1115 includes a programmable gain amplifier which allows the input range 
 - Increased resolution when measuring lower voltages  
 - Better utilisation of ADC range  
 
----
+
 
 ### Considerations
 
@@ -117,11 +114,11 @@ The ADS1115 includes a programmable gain amplifier which allows the input range 
 - Requires careful handling to avoid instability  
 - Adds firmware overhead  
 
----
+
 
 ### Design Decision
 
-PGA is considered optional in Ver2.
+While considered optional, PGA will be employed in Ver2.
 
 The combination of:
 - Improved bias resistor selection  
@@ -154,7 +151,7 @@ Ver1 filtering approach is retained:
 
 The ADS1115 also provides internal digital filtering, further improving stability.
 
----
+
 
 ## Key Insight
 
@@ -166,7 +163,7 @@ Performance is now dominated by:
 - Bias resistor selection  
 - Analog signal integrity  
 
----
+
 
 ## Conclusion
 
