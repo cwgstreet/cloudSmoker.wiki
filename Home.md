@@ -9,7 +9,9 @@
 
 # Project Summary
 
-The **cloudSmoker** is a WiFi-enabled temperature monitor designed to take the guesswork out of low-and-slow cooks. Building on the reliable foundation of the original 2022 release, Version 2 modernises the platform with a focus on precision, expanded capability, and a more universal hardware design.
+The **cloudSmoker** is a WiFi-enabled temperature monitor designed to take the guesswork out of low-and-slow cooks. 
+
+Building on the reliable foundation of the original 2022 release, Version 2 modernises the platform with a focus on precision, expanded capability, and a more universal hardware design.
 
 ### What’s New in V2
 *   **Expanded Monitoring:** Now supports up to four temperature probes.
