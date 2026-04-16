@@ -5,7 +5,7 @@
 
 
 <p align="center">
-  <a href="[YOUR_ARTICLE_URL_HERE](https://hackaday.com/2022/08/09/smoking-meat-finds-natural-home-in-the-cloud/)">
+  <a href="https://hackaday.com/2022/08/09/smoking-meat-finds-natural-home-in-the-cloud/">
     <img src="https://img.shields.io/badge/FEATURED%20ON-HACKADAY-yellow?style=for-the-badge&logo=hackaday&logoColor=black" 
          alt="Hackaday Badge" 
          height="35">
