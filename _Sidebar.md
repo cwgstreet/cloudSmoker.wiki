@@ -10,8 +10,8 @@
     * **[Microcontroller](V2-Microcontroller)**
     * **[Thermistors](V2-Thermistors)**
         <details>
-        <summary>View Subsections</summary>
-            <ul-
+        <summary>Show Subsections</summary>
+            <ul>
                 <li><a href="High-Impedance Thermistor Design Considerations">High-Impedance Thermistor Design Considerations</a></li>
                 <li><a href="Ver1-Design">Ver1 Design</a></li>
                 <li><a href="Ver2-Design">Ver2 Design</a></li>
