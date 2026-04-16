@@ -11,8 +11,9 @@
     * **[Thermistors](V2-Thermistors)**
         <details>
         <summary>View Subsections</summary>
-            <ul>
-                <li><a href="Design Considerations for High-Impedance Thermistors">Ver2 Temp Probe Selection</a></li>
+High-Impedance Thermistors Design Considerations
+            <ul-
+                <li><a href="Ver2-Temp-Probe-Selection">Ver2 Temp Probe Selection</a></li>
                 <li><a href="Ver1-Design">Ver1 Design</a></li>
                 <li><a href="Ver2-Design">Ver2 Design</a></li>
                 <li><a href="ADC-Selection">ADC Selection</a></li>
