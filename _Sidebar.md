@@ -8,7 +8,7 @@
 
 * **[Hardware](Hardware-Overview)**
     * **[Microcontroller](V2-Microcontroller)**
-    * **[Parts-List](V2-Parts List)**
+     * **[Parts-List](V2-Parts-List)**
     * **[Thermistors](V2-Thermistors)**
         <details>
         <summary>Show Subsections</summary>
