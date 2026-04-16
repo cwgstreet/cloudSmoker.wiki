@@ -3,7 +3,6 @@
 ## Background: Ver1 to Ver2 Evolution
 In **cloudSmoker Ver1**, the "meat probe" thermistor front-end was [deliberately optimised](V1-Design-Consideration_Thermistors-Module_optimisation) for a specific use case: accurately detecting when a brisket reaches its “done” temperature (~95°C / 203°F).
 
-The probes used (**Maverick ET-732 / ET-733**) contain a **Semitec 103GT-2** thermistor with a nominal resistance of **1 MΩ at 25°C**. This is significantly higher than the more common 10k or 100k thermistors, and this high impedance has a strong influence on the analog design.
 
 ### Typical Probe Resistance
 | Temperature | Resistance |
