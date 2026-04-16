@@ -7,6 +7,7 @@
 * [**cloudSmoker-Ver2 Overview**](Home)
 
 * **[Hardware](Hardware-Overview)**
+    * **[Design - Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
     * **[Microcontroller](V2-Microcontroller)**
     * **[Thermistors](V2-Thermistors)**
