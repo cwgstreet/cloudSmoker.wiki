@@ -15,7 +15,7 @@ Building on the reliable foundation of the original 2022 release, Version 2 mode
 
 ### What’s New in V2
 *   **Expanded Monitoring:** Now supports up to four temperature probes.
-*   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADCs optimised bias resistor selection and improved filtering and ADC management.
+*   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADCs, optimised bias resistor selection and improved filtering and ADC management.
 *   **Modern Hardware:** Upgraded to a contemporary microcontroller, a refreshed display, and a custom 3D-printed enclosure.
 *   **Professional Build:** Transitioning to a custom-manufactured PCB using contemporary SMD (Surface Mount) components for increased reliability and a more compact footprint.
 *   **Refined Software:** Features seamless OTA (Over-The-Air) firmware updates, streamlined configuration menus, and robust exception monitoring.
