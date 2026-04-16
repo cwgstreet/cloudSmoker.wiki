@@ -4,11 +4,11 @@
 ### Project Wiki Navigation
 
 ## 🚀 Version 2 (Current) :new: 
-* [**V2 cloudSmoker Overview**](Home)
+* [**cloudSmoker-Ver2 Overview**](Home)
 
 * **[Hardware](Hardware-Overview)**
+    * **[Parts-List](V2-Parts-List)**
     * **[Microcontroller](V2-Microcontroller)**
-     * **[Parts-List](V2-Parts-List)**
     * **[Thermistors](V2-Thermistors)**
         <details>
         <summary>Show Subsections</summary>
