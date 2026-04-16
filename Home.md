@@ -15,7 +15,7 @@ Building on the reliable foundation of the original 2022 release, Version 2 mode
 
 ### What’s New in V2
 *   **Expanded Monitoring:** Now supports up to four temperature probes.
-*   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADCs and switchable bias resistors.
+*   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADCs optimised bias resistor selection and improved filtering and ADC management.
 *   **Modern Hardware:** Upgraded to a contemporary microcontroller, a refreshed display, and a custom 3D-printed enclosure.
 *   **Professional Build:** Transitioning to a custom-manufactured PCB using contemporary SMD (Surface Mount) components for increased reliability and a more compact footprint.
 *   **Refined Software:** Features seamless OTA (Over-The-Air) firmware updates, streamlined configuration menus, and robust exception monitoring.
@@ -25,7 +25,8 @@ The device tracks critical data points—such as pit and internal meat temperatu
 
 To ensure the cook stays on track, the system sends push notifications if temperatures drift or once the meat reaches its target. The project is designed to be cooker-agnostic, making it a reliable companion for a variety of smokers and BBQ setups.
 
-
+Note:  this project deliberately does not have blower control / PID functionality
+<br>
 
 <p align="center">
   <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/brisket-with-logo-border.jpg">
