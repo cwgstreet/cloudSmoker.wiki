@@ -24,7 +24,7 @@
 ---
 
 <details>
-<summary><b>📜 View Legacy Version 1 (ESP8266 / Veroboard) Build Wiki </b></summary>
+<summary><b>📜 View Legacy cloudSmoker Ver1 Build Wiki (ESP8266 / Veroboard) </b></summary>
 <br>
 <ul>
     <li><a href="V1-Project-Summary"><b>Project Summary - cloudSmoker Ver1</b></a></li>
