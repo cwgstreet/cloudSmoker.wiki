@@ -25,7 +25,7 @@ graph LR
 
     %% Interaction Section (UI)
     subgraph UI_Module [User Interface]
-    DIM[Display / Input Module]
+    DIM[Display / Input]
     end
 
     %% Bidirectional UI Link
