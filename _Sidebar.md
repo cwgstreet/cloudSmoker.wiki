@@ -6,8 +6,9 @@
 ## 🚀 Version 2 (Current) :new: 
 * [**V2 cloudSmoker Overview**](Home)
 
-* **[Hardware Overview](Hardware-Overview)**
+* **[Hardware](Hardware-Overview)**
     * **[Microcontroller](V2-Microcontroller)**
+    * **[Parts-List](V2-Parts List)**
     * **[Thermistors](V2-Thermistors)**
         <details>
         <summary>Show Subsections</summary>
