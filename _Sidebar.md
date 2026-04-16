@@ -66,7 +66,7 @@
     <li><a href="V1-Code_Design"><b>4. Coding</b></a></li>
     <li><a href="V1-Construction"><b>5. Hardware Construction</b></a>
         <ul>
-            <li><a href="V1-Hardware_Schematicd">5.1 Schematic</a></li>
+            <li><a href="V1-Hardware_Schematic">5.1 Schematic</a></li>
             <li><a href="V1-Breadboard">5.2 Breadboard Testing</a></li>
             <li><a href="V1-Initial_Prototype">5.3 Prototype - Veroboard</a></li>
             <li><a href="V1-board">5.4 Board Layout</a></li>
