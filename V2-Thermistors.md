@@ -4,8 +4,6 @@
 
 In **cloudSmoker Ver1**, the meat probe thermistor front-end was [deliberately optimised](V1-Design-Consideration_Thermistors-Module_optimisation) for a very specific use case: accurately detecting when a brisket reaches its “done” temperature (~95°C / 203°F).
 
-At the time, that made sense. The goal wasn’t to build a general-purpose thermometer—it was to nail one very important temperature reliably.
-
 The probes used (Maverick ET-732 / ET-733) contain a **Semitec 105GT-2 thermistor** with a nominal resistance of **1 MΩ at 25°C** and a relatively high **β ≈ 4608 K**. That higher beta value means the resistance drops off more steeply with temperature than many common thermistors, which has a noticeable impact on how the divider behaves.
 
 ### Typical Probe Resistance
@@ -17,7 +15,7 @@ The probes used (Maverick ET-732 / ET-733) contain a **Semitec 105GT-2 thermisto
 | $70^\circ\text{C}$ | $\approx 120\text{ k}\Omega$ |
 | $95^\circ\text{C}$ | $\approx 50\text{ k}\Omega$ |
 
-That’s a very wide range, and it immediately tells us that the choice of **bias resistor** ($R_{bias}$) is going to dominate how the system behaves.
+The wide range indicates that the choice of **bias resistor** ($R_{bias}$) is going to dominate how the system behaves.
 
 ---
 
@@ -25,9 +23,9 @@ That’s a very wide range, and it immediately tells us that the choice of **bia
 
 For the meat probe in Ver1, a **$9.09\text{ k}\Omega$ (1%)** bias resistor was selected.
 
-Looking back, this was a very intentional decision—it just came with trade-offs that only really show up when you try to generalise the design.
+This was a very intentional design decision.  In hindsight, it caused performance trade-offs that were not recognised in Ver1.
 
-### The Intent
+### Ver1 Design Intent
 
 The goal was to maximise sensitivity right where it mattered most:
 
@@ -35,13 +33,14 @@ The goal was to maximise sensitivity right where it mattered most:
 - Stretch the voltage response in the “brisket done” region  
 - Accept compression elsewhere as a trade-off  
 
-The pit probe, by contrast, used a **$75\text{ k}\Omega$** resistor, which produced a much more balanced response simply because it was closer to the thermistor resistance in its operating range.
+The pit probe, by contrast, used a **$75\text{ k}\Omega$** resistor, which produced a much more balanced response simply because it was closer to the thermistor resistance at the intended pit operating temperature range.
+
 
 ---
 
 ## Ver1 Behaviour
 
-With such a low bias resistor relative to the thermistor, the divider output sits very close to the supply rail for most of the cook.
+With such a low bias resistor relative to the thermistor, the divider output inadvertently sits very close to the supply rail for most of the cook.
 
 | Temp | Voltage |
 | :--- | :--- |
@@ -51,7 +50,7 @@ With such a low bias resistor relative to the thermistor, the divider output sit
 
 In practice, that means the entire cooking range is compressed into roughly **$0.5\text{V}$** of ADC range.
 
-You do get excellent sensitivity near 95°C—but below about 60°C, the signal barely moves.
+Consequently, excellent sensitivity is achieved near 95°C target range (brisket done temp) — but below about 60°C, the signal barely moves.
 
 ---
 
@@ -59,7 +58,7 @@ You do get excellent sensitivity near 95°C—but below about 60°C, the signal 
 
 ### Strengths of Ver1
 
-Ver1 does exactly what it was designed to do:
+Ver1 design provides:
 
 - Very stable and sensitive at brisket finishing temperatures  
 - Simple and robust analog design  
@@ -67,13 +66,14 @@ Ver1 does exactly what it was designed to do:
 
 ### Limitations Identified
 
-The limitations only become obvious when you try to use the system more broadly:
+The limitations only became obvious when the system is used more broadly:
 
 - Resolution at lower temperatures ($50\text{--}60^\circ\text{C}$) is poor  
 - The ADC range is heavily underutilised  
 - Operating close to the supply rail increases sensitivity to noise and reference variation  
 - The behaviour is strongly skewed toward a narrow temperature band  
 
+This means the measurement effectiveness is much poorer for meats with lower cooking temperatures (such as beef roasts with a done temperature of 54°C 
 ---
 
 ## Ver2 Design Goals
@@ -84,7 +84,7 @@ In practical terms:
 
 1. Support a wider cooking range (~50°C to 95°C)  
 2. Improve resolution at lower temperatures  
-3. Make better use of the ADC dynamic range  
+3. Make better use of the full ADC dynamic range  
 4. Keep the analog front-end simple and predictable  
 
 ---
@@ -97,7 +97,7 @@ A useful rule of thumb for thermistor dividers is:
 
 Instead of optimising for a single temperature, Ver2 aims to balance performance across the full cooking range.
 
-With the correct β = 4608 curve, the thermistor resistance over the cooking range looks like this:
+With the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) (β = 4608) curve, the thermistor resistance over the cooking range looks like this:
 
 - ~300 kΩ at 50°C  
 - ~120 kΩ at 70°C  
@@ -116,7 +116,6 @@ Based on that, the revised recommendation is:
 - **Selected:** $120\text{ k}\Omega$ (0.1%)  
 - **Acceptable Range:** $100\text{ k}\Omega$ to $150\text{ k}\Omega$  
 
-This is slightly lower than the earlier 150 kΩ estimate, reflecting the steeper curve of the actual thermistor.
 
 ---
 
@@ -163,16 +162,18 @@ This gives close to **$1.9\text{V}$ of usable range**, compared to ~0.5V in Ver1
 
 ### Interpretation
 
-The improvement over Ver1 is immediately obvious:
+
+
+---
+
+## Results: Ver2 vs Ver1 Comparison
+
+Improvement over Ver1:
 
 - The signal now spans a much larger portion of the ADC range  
 - The slope is reasonably consistent across the cooking range  
 - Lower temperatures are no longer compressed near the rail  
 - High-temperature performance remains strong, just less artificially amplified  
-
----
-
-## Results: Ver2 vs Ver1 Comparison
 
 Feature | Ver1 (9k) | Ver2 (~120k)
 -- | -- | --
@@ -184,14 +185,3 @@ robustness | ⚠️ moderate | ✅ better
 
 ---
 
-## Closing Thoughts
-
-The Ver1 design wasn’t wrong—it was just highly specialised.
-
-By revisiting the thermistor model with the correct β value and stepping back from single-point optimisation, Ver2 lands in a much more balanced place.
-
-The key shift is simple:
-
-> Instead of maximising sensitivity at one temperature, the goal is now to **maintain good sensitivity across the entire cooking range**.
-
-In practice, that makes the system far more useful without adding any real complexity.
