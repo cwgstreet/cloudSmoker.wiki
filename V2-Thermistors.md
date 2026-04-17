@@ -24,7 +24,7 @@ For the meat probe in Ver1, a **$9.09\text{ k}\Omega$ (1%)** bias resistor was s
 * **High-End Bias:** The design unintentionally strongly favors the high-temperature end of the curve.
 * **Pit Probe:** Used a $75\text{ k}\Omega$ (1%) resistor for a more balanced behavior at typical ambient pit temperatures.
 
-### Observed Behavior in Ver1
+### Ver1 Behaviour
 The low bias resistor results in a voltage output heavily compressed near the supply rail.
 
 | Temp | Voltage |
@@ -45,8 +45,8 @@ Consequentially, the entire cooking range is compressed into roughly **$0.5\text
 * **Low Impedance:** Good ADC drive characteristics.
 
 ### Limitations Identified
-* **Poor Generalization:** Low resolution at lower temperatures (e.g., $50\text{--}60^\circ\text{C}$ for steak).
-* **ADC Underutilization:** Limited use of the full ADC dynamic range.
+* **Poor Generalisation:** Low resolution at lower temperatures (e.g., $50\text{--}60^\circ\text{C}$ for steak).
+* **ADC Underutilisation:** Limited use of the full ADC dynamic range.
 * **Noise Sensitivity:** Operating close to the supply rail increases sensitivity to noise and reference variation.
 
 ---
@@ -66,8 +66,8 @@ A key design principle for thermistor dividers is:
 
 Ver2 aims to optimize across the entire range ($50^\circ\text{C}$ to $95^\circ\text{C}$), placing the midpoint of interest around $60\text{--}70^\circ\text{C}$, where the thermistor is approximately $150\text{ k}\Omega$.
 
-### Ver2 Recommended Bias
-* **Recommended:** $150\text{ k}\Omega$ (0.1%)
+### Ver2 Bias Resistor Selection
+* **Selected:** $150\text{ k}\Omega$ (0.1%)
 * **Acceptable Range:** $120\text{ k}\Omega$ to $180\text{ k}\Omega$
 
 ---
@@ -84,6 +84,16 @@ With a **$150\text{ k}\Omega$** bias resistor, the voltage distribution becomes 
 ### Improvements
 * **Usable Range:** Provides $\approx 1.7\text{V}$ of usable range (compared to $0.5\text{V}$ in Ver1).
 * **Uniform Sensitivity:** Good at low temperatures, strong through mid-range, and still adequate at high temperatures.
+
+### Results: Ver2 vs Ver1 Comparison
+
+Feature | Ver1 (9k) | Ver2 (~150k)
+-- | -- | --
+25°C resolution | ❌ very poor | ✅ good
+54°C resolution | ⚠️ mediocre | ✅ strong
+95°C resolution | ✅ excellent | ✅ good
+ADC utilisation | ❌ poor | ✅ high
+robustness | ⚠️ moderate | ✅ better
 
 
 
