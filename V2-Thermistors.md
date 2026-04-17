@@ -50,7 +50,7 @@ With such a low bias resistor relative to the thermistor, the divider output ina
 
 In practice, that means the entire cooking range is compressed into roughly **$0.5\text{V}$** of ADC range.
 
-Consequently, excellent sensitivity is achieved near 95°C target range (brisket done temp) — but below about 60°C, the signal barely moves.
+Consequently, excellent sensitivity is achieved near 95°C target range (brisket done temp) — but below about 60°C, the signal is highly compressed.
 
 ---
 
@@ -101,9 +101,7 @@ With the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/ma
 - ~120 kΩ at 70°C  
 - ~50 kΩ at 95°C  
 
-That places the midpoint of interest (around $65\text{--}70^\circ\text{C}$) at roughly:
-
-> **$R_{thermistor} \approx 120\text{ k}\Omega$**
+That places the midpoint of interest (around $65\text{--}70^\circ\text{C}$) at roughly: **$R_{thermistor} \approx 120\text{ k}\Omega$**
 
 ---
 
