@@ -15,6 +15,7 @@
         <summary>Show Subsections</summary>
             <ul>
                 <li><a href="Ver2 Bias Resistor Selection">Bias Resistor Selection</a></li>
+                <li><a href="Ver2 Bias Resistor Selection old">Bias Resistor Selection old</a></li>
                 <li><a href="High-Impedance Thermistor Design Considerations">High-Impedance Thermistor Design Considerations</a></li>
                 <li><a href="Signal-Conditioning">Signal Conditioning</a></li>
                 <li><a href="Calibration">Calibration</a></li>
