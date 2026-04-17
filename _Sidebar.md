@@ -1,52 +1,91 @@
 
-
 ![](https://github.com/cwgstreet/cloudSmoker/blob/main/Images/CloudSmoker-Icon-multicolour-txt-with-bg-resized.jpg#gh-light-mode-only)
 
-## 🚀 Version 2 (Current)
-* [**V2 Overview**](Home)
-* [**Hardware Design**](V2-Hardware)
+### Project Wiki Navigation
 
+## 🚀 Version 2 (Current) :new: 
+* [**cloudSmoker-Ver2 Overview**](Home)
+
+* **[Hardware](Hardware-Overview)**
+    * **[Design Block Diagram](V2-Design-Block-Diagram)**
+    * **[Parts-List](V2-Parts-List)**
+    * **[Microcontroller](V2-Microcontroller)**
+    * **[Thermistors](V2-Thermistors)**
+        <details>
+        <summary>Show Subsections</summary>
+            <ul>
+                <li><a href="High-Impedance Thermistor Design Considerations">High-Impedance Thermistor Design Considerations</a></li>
+                <li><a href="Ver1-Design">Ver1 Design</a></li>
+                <li><a href="Ver2-Design">Ver2 Design</a></li>
+                <li><a href="ADC-Selection">ADC Selection</a></li>
+                <li><a href="Signal-Conditioning">Signal Conditioning</a></li>
+                <li><a href="Calibration">Calibration</a></li>
+            </ul>
+        </details>
+   * **[ADC](V2-ADC)**
 ---
 
-
 <details>
-<summary><b>📜 View Legacy Version 1 (ESP8266 / Veroboard) Build Wiki </b></summary>
-
-  * [**Home**](./Home)
-  * [**1. Introduction**](./V1-Introduction)
-    * [1.1 Process Flow](V1-Introduction-Process-Flow)
-    * [1.2 Design Goals](V1-Introduction-Design-Goals)
-  * [**2. Hardware Selection**](V1-Hardware)
-    * [2.1 Part List](V1-Hardware_Parts-Selection)
-    * [2.2 Microcontroller](V1-Hardware_Parts-Selection_Microcontroller)
-    * [2.3 Power](V1-Hardware_Parts-Selection_Power)
-    * [2.4 Temperature Probes](V1-Hardware_Parts-Selection_Temp-Probes)
-    * [2.5 External ADC](V1-Hardware_Parts-Selection_external_ADC)
-    * [2.6 Display & Control](V1-Hardware_Parts-Selection_Display-and-Control)
-  * [**3. Design Considerations**](V1-Design-Consideration)
-    * [3.1 ESP8266](V1-Design-Consideration_ESP8266-07-Microcontroller)
-       * [_Pin-Out Table_](V1-Design-Consideration_ESP8266-07-Microcontroller_Pin-out)
-    * [3.2 Power](V1-Design-Consideration_Power)
-    * [3.3 Thermistor Module](V1-Design-Consideration_Thermistors-Module)
-       * [_Measurement Accuracy and Precision_](V1-Design-Consideration_Thermistors-Module_measurement-accuracy)
-       * [_Measurement Optimisation_](V1-Design-Consideration_Thermistors-Module_optimisation)
-       * [_External ADC_](V1-Design-Consideration_Thermistors-Module_ADC) 
-       * [_RC Filter_](DV1-Design-Consideration_RC_Filter)   
-    
- * [**4. Coding**](V1-Code_Design)
-  
-* [**5. Hardware Construction**](V1-Construction)
-    * [5.1 Schematic](V1-Hardware_Schematicd)
-    * [5.2 Breadboard Testing](V1-Breadboard)
-    * [5.3 Prototype - Veroboard](V1-Initial_Prototype)
-    * [5.4 Board Layout](V1-board)
- * [**6. Wrap up**](V1-Wrap-up)
-    * [6.1 Acknowledgements](V1-Wrap-up_Credits)
-    * [6.2 Further Improvement Opportunities](V1-Wrap-up_Improvement-Opportunities)
------
- * [**7. Appendices**](test)
-    * [A2 - Depreciated Work](V1-Appendix_1_Depreciated)
-
+<summary><b>📜 View Legacy cloudSmoker Ver1 Build Wiki (ESP8266 / Veroboard) </b></summary>
+<br>
+<ul>
+    <li><a href="V1-Project-Summary"><b>Project Summary - cloudSmoker Ver1</b></a></li>
+    <li><a href="V1-Introduction"><b>1. Introduction</b></a>
+        <ul>
+            <li><a href="V1-Introduction-Process-Flow">1.1 Process Flow</a></li>
+            <li><a href="V1-Introduction-Design-Goals">1.2 Design Goals</a></li>
+        </ul>
+    </li>
+    <li><a href="V1-Hardware"><b>2. Hardware Selection</b></a>
+        <ul>
+            <li><a href="V1-Hardware_Parts-Selection">2.1 Part List</a></li>
+            <li><a href="V1-Hardware_Parts-Selection_Microcontroller">2.2 Microcontroller</a></li>
+            <li><a href="V1-Hardware_Parts-Selection_Power">2.3 Power</a></li>
+            <li><a href="V1-Hardware_Parts-Selection_Temp-Probes">2.4 Temperature Probes</a></li>
+            <li><a href="V1-Hardware_Parts-Selection_external_ADC">2.5 External ADC</a></li>
+            <li><a href="V1-Hardware_Parts-Selection_Display-and-Control">2.6 Display & Control</a></li>
+        </ul>
+    </li>
+    <li><a href="V1-Design-Consideration"><b>3. Design Considerations</b></a>
+        <ul>
+            <li><a href="V1-Design-Consideration_ESP8266-07-Microcontroller">3.1 ESP8266</a>
+                <ul>
+                    <li><i><a href="V1-Design-Consideration_ESP8266-07-Microcontroller_Pin-out">Pin-Out Table</a></i></li>
+                </ul>
+            </li>
+            <li><a href="V1-Design-Consideration_Power">3.2 Power</a></li>
+            <li><a href="V1-Design-Consideration_Thermistors-Module">3.3 Thermistor Module</a>
+                <ul>
+                    <li><i><a href="V1-Design-Consideration_Thermistors-Module_measurement-accuracy">Measurement Accuracy and Precision</a></i></li>
+                    <li><i><a href="V1-Design-Consideration_Thermistors-Module_optimisation">Measurement Optimisation</a></i></li>
+                    <li><i><a href="V1-Design-Consideration_Thermistors-Module_ADC">External ADC</a></i></li>
+                    <li><i><a href="V1-Design-Consideration_RC_Filter">RC Filter</a></i></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li><a href="V1-Code_Design"><b>4. Coding</b></a></li>
+    <li><a href="V1-Construction"><b>5. Hardware Construction</b></a>
+        <ul>
+            <li><a href="V1-Hardware_Schematic">5.1 Schematic</a></li>
+            <li><a href="V1-Breadboard">5.2 Breadboard Testing</a></li>
+            <li><a href="V1-Initial_Prototype">5.3 Prototype - Veroboard</a></li>
+            <li><a href="V1-board">5.4 Board Layout</a></li>
+        </ul>
+    </li>
+    <li><a href="V1-Wrap-up"><b>6. Wrap up</b></a>
+        <ul>
+            <li><a href="V1-Wrap-up_Credits">6.1 Acknowledgements</a></li>
+            <li><a href="V1-Wrap-up_Improvement-Opportunities">6.2 Further Improvement Opportunities</a></li>
+        </ul>
+    </li>
+    <hr>
+    <li><a href="test"><b>7. Appendices</b></a>
+        <ul>
+            <li><a href="V1-Appendix_1_Depreciated">A2 - Depreciated Work</a></li>
+        </ul>
+    </li>
+</ul>
 </details>
     
 [//]: # (generated by https://www.npmjs.com/package/github-wiki-sidebar)

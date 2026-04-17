@@ -1,0 +1,176 @@
+# ADC Design Improvements (Ver1 to Ver2)
+
+## Background
+
+In cloudSmoker Ver1, temperature measurement was performed using the ADS1015, a 12-bit I2C ADC.
+
+While this worked adequately in combination with filtering and oversampling, Ver2 review identified some limitations of the ADC when combined with the Ver1 high impedance thermistor and the bias strategy.
+
+In particular, the combination of:
+- A highly compressed voltage range (from the bias resistor choice)
+- Limited ADC resolution
+
+resulted in reduced effective resolution at lower temperatures.
+
+---
+
+### Ver1 Implementation
+
+#### ADC Selection
+
+- Device: ADS1015  
+- Resolution: 12-bit  
+- Input range: ~0–3.3V  
+- Effective step size: ~0.8 mV  
+
+
+#### Observed Behaviour
+
+With the selected meat probe bias resistor (9.09 kΩ), the usable voltage range was only ~0.5V.
+
+This meant:
+- Only a fraction of the ADC range was used  
+- Effective resolution at low temperatures was limited  
+- Quantisation effects became noticeable in some regions  
+
+
+#### ADC Measurement Optimisation
+
+To improve measurement quality, Ver1 implemented:
+
+- Oversampling  
+- Median filtering  
+- Analog low-pass filtering (~16 Hz)  
+
+While helping significantly, in hindsight, these improvements did not fully compensate for the limited dynamic range.
+
+---
+
+### Ver2 Design Goals
+
+For Ver2, the ADC design goals are:
+
+- Increase effective resolution across the full temperature range  
+- Better match ADC range to sensor output  
+- Reduce reliance on aggressive filtering  
+- Maintain simple integration (I2C preferred)  
+
+---
+
+## ADC Selection
+
+### Chosen Device
+
+ADS1115 (16-bit I2C ADC)
+
+
+
+#### Key Improvements
+
+| Feature | ADS1015 | ADS1115 |
+|--------|--------|--------|
+| Resolution | 12-bit | 16-bit |
+| Step size | ~0.8 mV | ~0.125 mV |
+| Dynamic range usage | Limited (Ver1) | Improved (Ver2) |
+
+
+### Practical Impact
+
+With improved bias resistor selection (~150 kΩ) and ADS1115:
+
+- Larger usable voltage span (~1.7V vs ~0.5V)  
+- Higher resolution per °C  
+- Reduced quantisation error  
+- Smoother readings without excessive filtering  
+
+
+
+### Resolution Comparison
+
+Approximate effective resolution:
+
+| Configuration | Counts per °C (low temp) |
+|--------------|--------------------------|
+| Ver1 (9k + ADS1015) | ~5–10 |
+| Ver2 (150k + ADS1115) | ~40–80 |
+| Ver2 + PGA | ~100–300 |
+
+---
+
+### Programmable Gain Amplifier (PGA)
+
+The ADS1115 includes a programmable gain amplifier which allows the input range to be reduced.  The PGA was not utilised in the Ver1 design.
+
+### Benefits
+
+- Increased resolution when measuring lower voltages  
+- Better utilisation of ADC range  
+
+
+
+### Considerations
+
+- Gain switching introduces complexity  
+- Requires careful handling to avoid instability  
+- Adds firmware overhead  
+
+
+
+### Design Decision
+
+While considered optional, PGA will be employed in Ver2.
+
+The combination of:
+- Improved bias resistor selection  
+- Higher native resolution  
+
+already provides sufficient performance for the application.
+
+---
+
+## Channel Configuration
+
+Each ADS1115 provides 4 input channels.
+
+Planned usage:
+
+- 4 × thermistor probes (via 2 ADCs)  
+- 1 × battery voltage measurement  
+
+This allows clean separation and avoids multiplexing complexity within a single device.
+
+---
+
+## Filtering Strategy
+
+Ver1 filtering approach is retained:
+
+- Analog low-pass filter (~10–20 Hz)  
+- Oversampling  
+- Median filtering  
+
+The ADS1115 also provides internal digital filtering, further improving stability.
+
+
+
+## Key Insight
+
+The ADC is no longer the primary limitation in the measurement system.
+
+Performance is now dominated by:
+
+- Thermistor characteristics  
+- Bias resistor selection  
+- Analog signal integrity  
+
+
+
+## Conclusion
+
+Moving from ADS1015 to ADS1115 provides a clear and meaningful improvement:
+
+- Higher resolution  
+- Better utilisation of sensor output  
+- Reduced need for aggressive filtering  
+
+Combined with the revised thermistor bias strategy, this results in a significantly more capable and balanced measurement system.
