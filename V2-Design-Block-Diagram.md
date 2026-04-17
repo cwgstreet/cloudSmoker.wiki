@@ -5,7 +5,7 @@ graph LR
     %% Power Section
     subgraph Power_System [Power Supply]
     PB[Power Bank] --> USB[USB-C]
-    USB --> PM[Power Regulation]
+    USB --> PR[Power Regulation]
     end
 
     %% Input Section
@@ -22,7 +22,7 @@ graph LR
     MCU{Microcontroller}
 
     %% Connections to Central Hub
-    PM --> MCU
+    PR --> MCU
     ADC --> MCU
 
     %% Interaction Section (UI)
@@ -35,6 +35,6 @@ graph LR
 
     %% Styling for visual clarity
     style MCU fill:#f9f,stroke:#333,stroke-width:2px
-    style PM fill:#dfd,stroke:#333
+    style PR fill:#dfd,stroke:#333
     style UI_Module fill:#e1f5fe,stroke:#01579b
     style Sensing fill:#fff4dd,stroke:#d4a017
