@@ -10,10 +10,12 @@ graph LR
 
     %% Input Section
     subgraph Sensing [Analog Front-End]
-    T1[Thermistor 1<br><small>Pit Probe</small>] --> ADC[Signal Conditioning / ADC]
-    T2[Thermistor 2<br><small>Meat 1</small>] --> ADC
-    T3[Thermistor 3<br><small>Meat 2</small>] --> ADC
-    T4[Thermistor 4<br><small>Meat 3</small>] --> ADC
+    T1[Thermistor 1<br><small>Pit Probe</small>] --> SC[Signal Conditioning]
+    T2[Thermistor 2<br><small>Meat 1</small>] --> SC
+    T3[Thermistor 3<br><small>Meat 2</small>] --> SC
+    T4[Thermistor 4<br><small>Meat 3</small>] --> SC
+
+    SC --> ADC[ADC]
     end
 
     %% Main Logic (Central Hub)
