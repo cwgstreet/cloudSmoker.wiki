@@ -23,7 +23,7 @@ The wide range indicates that the choice of **bias resistor** ($R_{bias}$) is go
 
 For the meat probe in Ver1, a **$9.09\text{ k}\Omega$ (1%)** bias resistor was selected.
 
-This was a very intentional design decision.  In hindsight, it caused performance trade-offs that were not recognised in Ver1.
+This was an [intentional design decision](https://github.com/cwgstreet/cloudSmoker/wiki/V1-Design-Consideration_Thermistors-Module_optimisation).  In hindsight, it resulted in performance trade-offs that were not recognised at the time of Ver1 development.
 
 ### Ver1 Design Intent
 
@@ -73,7 +73,7 @@ The limitations only became obvious when the system is used more broadly:
 - Operating close to the supply rail increases sensitivity to noise and reference variation  
 - The behaviour is strongly skewed toward a narrow temperature band  
 
-This means the measurement effectiveness is much poorer for meats with lower cooking temperatures (such as beef roasts with a done temperature of 54°C 
+This means the measurement effectiveness is much poorer for meats with lower finishing cooking temperatures (such as beef roast with a "done temperature" of 54°C). 
 ---
 
 ## Ver2 Design Goals
@@ -91,13 +91,11 @@ In practical terms:
 
 ## Revised Bias Resistor Strategy
 
-A useful rule of thumb for thermistor dividers is:
-
-> **Maximum sensitivity occurs when the bias resistor is approximately equal to the thermistor resistance at the temperature of interest.**
+A useful rule of thumb for thermistor dividers is: **Maximum sensitivity occurs when the bias resistor is approximately equal to the thermistor resistance at the temperature of interest.**
 
 Instead of optimising for a single temperature, Ver2 aims to balance performance across the full cooking range.
 
-With the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) (β = 4608) curve, the thermistor resistance over the cooking range looks like this:
+With the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) (β = 4608) curve, the thermistor resistance over the cooking range varies like this:
 
 - ~300 kΩ at 50°C  
 - ~120 kΩ at 70°C  
@@ -182,6 +180,8 @@ Feature | Ver1 (9k) | Ver2 (~120k)
 95°C resolution | ✅ excellent | ✅ good
 ADC utilisation | ❌ poor | ✅ high
 robustness | ⚠️ moderate | ✅ better
+
+_**Add image file comparing Ver1 & Ver 2 voltage vs Temp**_
 
 ---
 
