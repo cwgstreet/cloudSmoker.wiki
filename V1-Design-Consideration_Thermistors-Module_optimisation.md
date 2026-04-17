@@ -68,8 +68,8 @@ Each probe targets a different temperature range; that is the MeatProbe targets 
 
 The following plot shows the optimised sensitivity curves for each probe.  Standard 1% resistor values in values I had at hand were chosen:  
 
-* MeatProbe:  9.09k ohms / 1%
-* PitProbe:  75.0 k ohms / 1%
+* MeatProbe: 75.0 k ohms / 1%
+* PitProbe:   9.09k ohms / 1%
 
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Maverick%20probes%20volt%20div%20sensitivity%20optimised.png?raw=true">
