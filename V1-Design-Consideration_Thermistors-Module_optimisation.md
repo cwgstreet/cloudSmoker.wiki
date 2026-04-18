@@ -76,6 +76,29 @@ The following plot shows the optimised sensitivity curves for each probe.  Stand
 
 *Image: Optimised Temperature Sensitivity following Bias Resistor Selection*
 
+---
+
+
+
+### 🌡️ Temperature Calculation (Steinhart-Hart Coefficients)
+
+To convert measured resistance into temperature, we use the **Steinhart-Hart equation**, which provides a high-degree polynomial approximation for NTC thermistors.
+
+#### Steinhart-Hart Formula
+$$ \frac{1}{T} = A + B \ln(R) + C (\ln(R))^3 $$
+
+**Where:**
+- **$T$**: Temperature in Kelvin ($K = ^\circ C + 273.15$)
+- **$R$**: Resistance in Ohms ($\Omega$)
+- **$A, B, C$**: Device-specific coefficients
+
+Given the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) is available it is a simple matter of using an [online calculator](https://www.thinksrs.com/downloads/programs/therm%20calc/ntccalibrator/ntccalculator.html) to determine the Steinhart-Hart coefficients over the temperature range of interest.
+
+<p align="center">
+  <img src="https://[github.com/cwgstreet/cloudSmoker/blob/56342a6d83d59cab86b55b3396a1b1b0270da8cd/Images/CloudSmoker%20state%20diagram2.jpg](https://github.com/cwgstreet/cloudSmoker/blob/8044bd5eb4bb78dda2adfd82a05f4a86043c0279/Images/Steinhart-Hart%20Coefficients%20calculation.png)">
+</p>
+
+
 
 #### Self-Heating Error Estimates
 
