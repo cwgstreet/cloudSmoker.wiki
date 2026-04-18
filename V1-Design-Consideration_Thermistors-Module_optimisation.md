@@ -94,11 +94,30 @@ $$ \frac{1}{T} = A + B \ln(R) + C (\ln(R))^3 $$
 
 Given the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) is available it is a simple matter of using an [online calculator](https://www.thinksrs.com/downloads/programs/therm%20calc/ntccalibrator/ntccalculator.html) to determine the Steinhart-Hart coefficients over the temperature range of interest.
 
+
 <p align="center">
-  <img src="https://[github.com/cwgstreet/cloudSmoker/blob/56342a6d83d59cab86b55b3396a1b1b0270da8cd/Images/CloudSmoker%20state%20diagram2.jpg](https://github.com/cwgstreet/cloudSmoker/blob/8044bd5eb4bb78dda2adfd82a05f4a86043c0279/Images/Steinhart-Hart%20Coefficients%20calculation.png)">
+  <img  src="https://github.com/cwgstreet/cloudSmoker/blob/8044bd5eb4bb78dda2adfd82a05f4a86043c0279/Images/Steinhart-Hart%20Coefficients%20calculation.png">
 </p>
 
+### Probe level calibration
+Manufacturing tolerances of the thermistor can lead to 
 
+
+
+
+---
+
+### Error Sensitivity 
+Steinhart–Hart is not a limiting factor as typical error from the calculated coefficients:
+* well under ±0.05°C across 25–150°C
+* often much better in the main cooking band (50-95°C)
+
+What dominates error are the Electronics 
+* ADC noise
+* bias resistor tolerance
+* SH curve fit
+
+This is likely to be in the  ~±0.02–0.05°C
 
 #### Self-Heating Error Estimates
 
