@@ -99,25 +99,28 @@ Given the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/m
   <img  src="https://github.com/cwgstreet/cloudSmoker/blob/8044bd5eb4bb78dda2adfd82a05f4a86043c0279/Images/Steinhart-Hart%20Coefficients%20calculation.png">
 </p>
 
-### Probe level calibration
-Manufacturing tolerances of the thermistor can lead to 
-
-
-
 
 ---
 
-### Error Sensitivity 
-Steinhart–Hart is not a limiting factor as typical error from the calculated coefficients:
+### Discussion - Measurement Error
+As shown, the Steinhart–Hart is not a limiting factor as typical error from the calculated coefficients:
 * well under ±0.05°C across 25–150°C
-* often much better in the main cooking band (50-95°C)
+* likely much better in the main cooking band (50-95°C)
 
-What dominates error are the Electronics 
-* ADC noise
-* bias resistor tolerance
-* SH curve fit
+What dominates error are the Electronics, such as: ADC noise, bias resistor tolerance and SH curve fit
 
-This is likely to be in the  ~±0.02–0.05°C
+This is likely to be in the  ~±0.02–0.05°C range.
+
+It is clear that real-world factors likely dominate measurement errors:
+* Thermistor manufacturing tolerance (often ±1–3%)  → ±1–3°C easily
+* Probe-to-probe variation
+* Thermal lag
+* Probe placement in meat
+* Airflow variation in pit
+
+Direct calibration on a per probe basis may reduce measurement errors further and, in fact, a two point calibration process was undertaken using ice and boiling water.  However, it was ultimately decided not to implement further corrections as design error criteria had already been achieved.
+
+
 
 #### Self-Heating Error Estimates
 
