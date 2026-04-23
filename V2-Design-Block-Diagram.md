@@ -12,7 +12,7 @@ graph LR
 
     %% Input Section
     subgraph Sensing [Analog Front-End]
-    T1[Thermistor 1<br><i>Pit Probe</i>] --> SC[Signal Conditioning<br><i>Low Pass Filter</i>]
+    T1[Thermistor 1<br><i>Pit Probe</i>] --> SC[Signal Conditioning<br><i>Low Pass Filter<br>ESD Protection</i>]
     T2[Thermistor 2<br><i>Meat 1</i>] --> SC
     T3[Thermistor 3<br><i>Meat 2</i>] --> SC
     T4[Thermistor 4<br><i>Meat 3</i>] --> SC
