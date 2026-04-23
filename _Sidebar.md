@@ -6,6 +6,9 @@
 ## 🚀 Version 2 (Current) :new: 
 * [**cloudSmoker-Ver2 Overview**](Home)
 
+* [**cloudSmoker-Ver2 Modernisation**](V2-Moderisation-Opportunities)
+
+
 * **[Hardware](Hardware-Overview)**
     * **[Design Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
