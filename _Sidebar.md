@@ -6,7 +6,7 @@
 ## 🚀 Version 2 (Current) :new: 
 * [**cloudSmoker-Ver2 Overview**](Home)
 
-* [**cloudSmoker-Ver2 Modernisation**](V2-Moderisation-Opportunities)
+* [**Modernisation Opportunities**](V2-Moderisation-Opportunities)
 
 
 * **[Hardware](Hardware-Overview)**
