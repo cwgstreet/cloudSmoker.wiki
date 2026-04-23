@@ -10,6 +10,7 @@
 
 
 * **[Hardware](Hardware-Overview)**
+     * **[Design Constraints](V2-Design-Constraints)**
     * **[Design Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
     * **[Microcontroller](V2-Microcontroller)**
