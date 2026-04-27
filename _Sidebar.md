@@ -14,6 +14,7 @@
     * **[Design Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
     * **[Microcontroller](V2-Microcontroller)**
+         * **[Pin Out Table](V2-Micontroller-Pin-Out)**
     * **[Thermistors](V2-Thermistors)**
         <details>
         <summary>Show Subsections</summary>
