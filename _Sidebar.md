@@ -11,8 +11,12 @@
     * **[Design Constraints](V2-Design-Constraints)**
     * **[Design Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
-    * **[Microcontroller](V2-Microcontroller)**
-        * **[Pin Out Table](V2-Micontroller-Pin-Out)**
+    * <details>
+      <summary><b><a href="V2-Microcontroller">Microcontroller</a></b></summary>
+      <ul>
+        <li><a href="V2-Micontroller-Pin-Out">Pin Out Table</a></li>
+      </ul>
+      </details>
     * <details>
       <summary><b><a href="V2-Thermistors">Thermistors</a></b></summary>
       <ul>
@@ -24,6 +28,18 @@
       </ul>
       </details>
     * **[ADC](V2-ADC)**
+
+* <details>
+      <summary><b><a href="V2-board-design">Board Design</a></b></summary>
+      <ul>
+        <li><a href="V2-Schematic">Schematic</a></li>
+        <li><a href="V2-PCB">PCB</a></li>
+      * **[Conceptual](V2-conceptual-layout)**
+       * **[Board Layout](V2-conceptual-board-layout)**
+      </ul>
+      </details>
+
+
 
 ---
 
