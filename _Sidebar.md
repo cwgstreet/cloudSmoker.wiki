@@ -34,11 +34,11 @@
       <ul>
         <li><a href="V2-Schematic">Schematic</a></li>
         <li><a href="V2-PCB">PCB</a></li>
-      * **[Conceptual](V2-conceptual-layout)**
-       * **[Board Layout](V2-conceptual-board-layout)**
       </ul>
       </details>
 
+     * **[Conceptual](V2-conceptual-layout)**
+     * **[Board Layout](V2-conceptual-board-layout)**
 
 
 ---
