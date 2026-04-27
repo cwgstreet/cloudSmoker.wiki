@@ -5,29 +5,29 @@
 
 ## 🚀 Version 2 (Current) :new: 
 * [**cloudSmoker-Ver2 Overview**](Home)
-
 * [**Modernisation Opportunities**](V2-Moderisation-Opportunities)
 
-
 * **[Hardware](Hardware-Overview)**
-     * **[Design Constraints](V2-Design-Constraints)**
+    * **[Design Constraints](V2-Design-Constraints)**
     * **[Design Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
     * **[Microcontroller](V2-Microcontroller)**
-         * **[Pin Out Table](V2-Micontroller-Pin-Out)**
-    * **[Thermistors](V2-Thermistors)**
-        <details>
-        <summary>Show Subsections</summary>
-            <ul>
-                <li><a href="Ver2 Bias Resistor Selection">Bias Resistor Selection</a></li>
-                <li><a href="Ver2 Bias Resistor Selection old">Bias Resistor Selection old</a></li>
-                <li><a href="High-Impedance Thermistor Design Considerations">High-Impedance Thermistor Design Considerations</a></li>
-                <li><a href="Signal-Conditioning">Signal Conditioning</a></li>
-                <li><a href="Calibration">Calibration</a></li>
-            </ul>
-        </details>
-   * **[ADC](V2-ADC)**
+        * **[Pin Out Table](V2-Micontroller-Pin-Out)**
+    * <details>
+      <summary><b><a href="V2-Thermistors">Thermistors</a></b></summary>
+      <ul>
+        <li><a href="Ver2-Bias-Resistor-Selection">Bias Resistor Selection</a></li>
+        <li><a href="Ver2-Bias-Resistor-Selection-old">Bias Resistor Selection old</a></li>
+        <li><a href="High-Impedance-Thermistor-Design-Considerations">High-Impedance Thermistor Design Considerations</a></li>
+        <li><a href="Signal-Conditioning">Signal Conditioning</a></li>
+        <li><a href="Calibration">Calibration</a></li>
+      </ul>
+      </details>
+    * **[ADC](V2-ADC)**
+
 ---
+
+
 
 <details>
 <summary><b>📜 View Legacy cloudSmoker Ver1 Build Wiki (ESP8266 / Veroboard) </b></summary>
