@@ -1,32 +1,50 @@
 ### ESP32-C3-WROOM-02U-N4 Final Physical Pinout (cloudSmoker_ver2)
 
-| GPIO | Functional Name | Component | Connection / Purpose / Notes |
-| :--- | :--- | :--- | :--- |
-| **0** | `ANALOG_PIT` | Pit Probe | **ADC1_CH0**; Precision divider using **PR1** & **PR2** |
-| **1** | `ANALOG_MEAT` | Meat Probe | **ADC1_CH1**; Precision divider using **PR3** & **PR4** |
-| **2** | `ENC_CLK` | KY-40 Encoder | Rotary Encoder Phase A (CLK); Interrupt driven |
-| **3** | `ENC_DT` | KY-40 Encoder | Rotary Encoder Phase B (DT); Interrupt driven |
-| **4** | `ENC_SW` | KY-40 Switch | Push-button (SW) for menu selection (YABL) |
-| **5** | `DISP_DC` | GC9A01 Display | Data/Command Selection (Digital Output) |
-| **6** | `SPI_SCK` | GC9A01 Display | **Hardware SPI** Clock (FSPICLK) |
-| **7** | `SPI_MOSI` | GC9A01 Display | **Hardware SPI** Master Out Slave In (FSPID) |
-| **8** | `DISP_CS` | GC9A01 Display | Chip Select (Digital Output); Strapping: Must be HIGH |
-| **9** | `DISP_RST` | GC9A01 Display | Reset (Digital Output); Strapping: Default HIGH |
-| **10** | `UNASSIGNED` | — | Available for future expansion / GPIO |
-| **18** | `USB_D-` | Internal | Native USB-JTAG D- |
-| **19** | `USB_D+` | Internal | Native USB-JTAG D+ |
-| **20** | `UART_RX` | Debug Port | Serial RX for programming and logs |
-| **21** | `UART_TX` | Debug Port | Serial TX for programming and logs |
+### ESP32-C3-WROOM-02U Pin Assignment (v2.1)
 
-Key Updates for this Iteration:
+| IO | Signal Name | Component | Function | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **0** | `ADC_VBAT` | INA219 / Internal | Analog In | Monitor 5V rail/Battery via internal ADC1_CH0. |
+| **1** | `ENC_SW` | KY-40 Switch | Digital In | Encoder push-button; YABL gesture support. |
+| **2** | `I2C_SDA` | ADS1115 / INA | I2C Data | Pull-up to 3.3V; Connects to ADC & Power Monitor. |
+| **3** | `I2C_SCL` | ADS1115 / INA | I2C Clock | Pull-up to 3.3V; Connects to ADC & Power Monitor. |
+| **4** | `ENC_CLK` | KY-40 CLK | Digital In | Encoder Phase A; Interrupt driven. |
+| **5** | `ENC_DT` | KY-40 DT | Digital In | Encoder Phase B; Interrupt driven. |
+| **6** | `SPI_SCK` | GC9A01 | SPI Clock | Hardware SPI Clock (FSPICLK). |
+| **7** | `SPI_MOSI` | GC9A01 | SPI MOSI | Hardware SPI Data (FSPID). |
+| **8** | `DISP_DC` | GC9A01 | Data/Cmd | Strapping pin; must be HIGH at boot. |
+| **9** | `DISP_RST` | GC9A01 | Reset | Strapping pin; must be HIGH at boot. |
+| **10** | `DISP_CS` | GC9A01 | Chip Select | Dedicated SPI Chip Select. |
+| **18** | `USB_D-` | USB-C | Native USB | ProTek SRV05 Protected. |
+| **19** | `USB_D+` | USB-C | Native USB | ProTek SRV05 Protected. |
+| **20** | `UART_RX` | Debug Port | Serial In | Hardware UART RX for programming/logs. |
+| **21** | `UART_TX` | Debug Port | Serial Out | Hardware UART TX for programming/logs. |
 
-  *  Precision Resistors (PR1–PR4): These are mapped to the dedicated ADC1 channels (GPIO 0 and 1) to ensure the cleanest possible analog-to-digital conversion. As per your layout strategy, keep the traces for these components as far as possible from the high-frequency SPI lines (GPIO 6 and 7).
+Hardware Integration Details
 
-  *  The GC9A01 (SPI): I have utilized the hardware SPI pins for the clock and data to ensure the circular UI remains responsive. Note that GPIO 8 and 9 are used for Chip Select and Reset; these are strapping pins, so ensure your circuit doesn't pull them LOW during the boot sequence.
+    Thermistor Signal Chain:
 
- *   The KY-40 (Input): This utilizes three digital pins (2, 3, and 4). GPIO 2 and 3 are ideal for the encoder phases as they support interrupts, which is critical for the YABL library to accurately detect gestures like double-presses and rotations.
+        The four Maverick probes connect to the ADS1115 inputs (A0–A3).
 
-  *  Simplified I/O: All references to blowers, LMT01 sensors, and auxiliary status LEDs have been removed to match your actual hardware build.
+        PR1, PR2, PR3, and PR4 are used as the reference resistors in your dividers. Given the 1MΩ high impedance of the GT-2 thermistors, ensure your PCB layout for these resistors is exceptionally clean to avoid leakage current.
+
+        The 16Hz Low Pass Filter (100kΩ/0.1µF) should be placed immediately before the ADS1115 input pins.
+
+    I2C Bus (GPIO 2 & 3):
+
+        Both the ADS1115 and the INA219 (Power Monitoring) share this bus.
+
+        Since the ADS1115 is often a 5V-tolerant device but the ESP32-C3 is 3.3V, your MOSFET Level Shifter should be placed here if you are powering the ADS1115 at 5V for better resolution.
+
+    Display & Encoder:
+
+        The GC9A01 uses the hardware SPI pins (6, 7, 10).
+
+        The KY-40 is mapped to GPIO 4 and 5 for the rotation, and GPIO 1 for the switch, keeping them physically grouped on the header for easier wiring.
+
+    USB Protection:
+
+        The SRV05-4-P-T7 should be placed as close to the physical USB-C connector as possible, protecting the D+/D- lines (GPIO 18/19) and the 5V VBUS line.
 
 
 
