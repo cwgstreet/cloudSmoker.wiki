@@ -1,6 +1,36 @@
 ### ESP32-C3-WROOM-02U-N4 Final Physical Pinout (cloudSmoker_ver2)
 
+| GPIO | Functional Name | Component | Connection / Purpose / Notes |
+| :--- | :--- | :--- | :--- |
+| **0** | `ANALOG_PIT` | Pit Probe | **ADC1_CH0**; Precision divider using **PR1** & **PR2** |
+| **1** | `ANALOG_MEAT` | Meat Probe | **ADC1_CH1**; Precision divider using **PR3** & **PR4** |
+| **2** | `ENC_CLK` | KY-40 Encoder | Rotary Encoder Phase A (CLK); Interrupt driven |
+| **3** | `ENC_DT` | KY-40 Encoder | Rotary Encoder Phase B (DT); Interrupt driven |
+| **4** | `ENC_SW` | KY-40 Switch | Push-button (SW) for menu selection (YABL) |
+| **5** | `DISP_DC` | GC9A01 Display | Data/Command Selection (Digital Output) |
+| **6** | `SPI_SCK` | GC9A01 Display | **Hardware SPI** Clock (FSPICLK) |
+| **7** | `SPI_MOSI` | GC9A01 Display | **Hardware SPI** Master Out Slave In (FSPID) |
+| **8** | `DISP_CS` | GC9A01 Display | Chip Select (Digital Output); Strapping: Must be HIGH |
+| **9** | `DISP_RST` | GC9A01 Display | Reset (Digital Output); Strapping: Default HIGH |
+| **10** | `UNASSIGNED` | — | Available for future expansion / GPIO |
+| **18** | `USB_D-` | Internal | Native USB-JTAG D- |
+| **19** | `USB_D+` | Internal | Native USB-JTAG D+ |
+| **20** | `UART_RX` | Debug Port | Serial RX for programming and logs |
+| **21** | `UART_TX` | Debug Port | Serial TX for programming and logs |
 
+Key Updates for this Iteration:
+
+  *  Precision Resistors (PR1–PR4): These are mapped to the dedicated ADC1 channels (GPIO 0 and 1) to ensure the cleanest possible analog-to-digital conversion. As per your layout strategy, keep the traces for these components as far as possible from the high-frequency SPI lines (GPIO 6 and 7).
+
+  *  The GC9A01 (SPI): I have utilized the hardware SPI pins for the clock and data to ensure the circular UI remains responsive. Note that GPIO 8 and 9 are used for Chip Select and Reset; these are strapping pins, so ensure your circuit doesn't pull them LOW during the boot sequence.
+
+ *   The KY-40 (Input): This utilizes three digital pins (2, 3, and 4). GPIO 2 and 3 are ideal for the encoder phases as they support interrupts, which is critical for the YABL library to accurately detect gestures like double-presses and rotations.
+
+  *  Simplified I/O: All references to blowers, LMT01 sensors, and auxiliary status LEDs have been removed to match your actual hardware build.
+
+
+
+---
 | Mod Pin | Pin Name | Assignment | Purpose | Requirement / Constraint |
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | 3V3 | **3.3V Power** | Main Power Input | 3.0V - 3.6V |
