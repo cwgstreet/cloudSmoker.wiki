@@ -55,6 +55,7 @@ graph LR
 * **Power Input Source:**  Commercial Nitecore NB1000 5V Power Bank
 * **USB-C:** USB-C Connector USB2.0 Connector for Power and Flash Programming
    * **ESD Protetection:** ProTek Devices SRV05-4-P-T7 
+* **Power Bank State of Charge Monitoring**  INA2191 or similar
 * **Power Regulation:** ADS11173.3 for 3.3V rail, 5V rail from power bank input
 * **Thermistors:** Four Maverick ET-732/733 Temperature Probes with 6ft leads (Semitek model GT-2 high impedance thermistor, R25 = 1 Mohm)
    * Thermistor Signal Conditioning: RF Low Pass Filter designed at 16 Hz cut-off (R = 100k ohm, C = 0.1 mF)
@@ -62,5 +63,5 @@ graph LR
 * **ADC:**  ADS1115 (four thermistors) and ESP32 internal ADC (for battery voltage monitor) 
    * ** Level Shifter (mosfet): **   3V3 <--> 5V to protect ESP32 3.3V pins
 * **User Interface:**
-   * **Display:**  to be determined (LCD / OLED / TFT)
-   * **Switch:** (if not touchscreen display)  KY-40 Rotary Encoder
+   * **Display:**  Circular GC9A01 TFT 1.28 inch
+   * **Switch:**   KY-40 Rotary Encoder
