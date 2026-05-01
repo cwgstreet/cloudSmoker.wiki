@@ -1,51 +1,64 @@
 ### ESP32-C3-WROOM-02U-N4 Final Physical Pinout (cloudSmoker_ver2)
+### ESP32-C3-WROOM-02U Pin Assignment (v2.2)
 
-### ESP32-C3-WROOM-02U Pin Assignment (v2.1)
-
-| IO | Signal Name | Component | Function | Notes |
+| Pin # | Pin Name | Signal Name | Component | Connection / Purpose / Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **0** | `ADC_VBAT` | INA219 / Internal | Analog In | Monitor 5V rail/Battery via internal ADC1_CH0. |
-| **1** | `ENC_SW` | KY-40 Switch | Digital In | Encoder push-button; YABL gesture support. |
-| **2** | `I2C_SDA` | ADS1115 / INA | I2C Data | Pull-up to 3.3V; Connects to ADC & Power Monitor. |
-| **3** | `I2C_SCL` | ADS1115 / INA | I2C Clock | Pull-up to 3.3V; Connects to ADC & Power Monitor. |
-| **4** | `ENC_CLK` | KY-40 CLK | Digital In | Encoder Phase A; Interrupt driven. |
-| **5** | `ENC_DT` | KY-40 DT | Digital In | Encoder Phase B; Interrupt driven. |
-| **6** | `SPI_SCK` | GC9A01 | SPI Clock | Hardware SPI Clock (FSPICLK). |
-| **7** | `SPI_MOSI` | GC9A01 | SPI MOSI | Hardware SPI Data (FSPID). |
-| **8** | `DISP_DC` | GC9A01 | Data/Cmd | Strapping pin; must be HIGH at boot. |
-| **9** | `DISP_RST` | GC9A01 | Reset | Strapping pin; must be HIGH at boot. |
-| **10** | `DISP_CS` | GC9A01 | Chip Select | Dedicated SPI Chip Select. |
-| **18** | `USB_D-` | USB-C | Native USB | ProTek SRV05 Protected. |
-| **19** | `USB_D+` | USB-C | Native USB | ProTek SRV05 Protected. |
-| **20** | `UART_RX` | Debug Port | Serial In | Hardware UART RX for programming/logs. |
-| **21** | `UART_TX` | Debug Port | Serial Out | Hardware UART TX for programming/logs. |
+| **1** | 3V3 | `3V3` | AMS1117-3.3 | Main 3.3V Power Rail |
+| **2** | EN | `CHIP_EN` | Reset Button | Global Hardware Reset / Display RST |
+| **3** | GPIO4 | `ENC_CLK` | KY-40 Encoder | Rotary Clock (A); Interrupt driven |
+| **4** | GPIO5 | `ENC_DT` | KY-40 Encoder | Rotary Data (B); Interrupt driven |
+| **5** | GPIO6 | `SPI_SCK` | GC9A01 | **Hardware SPI2 Clock** (FSPICLK) |
+| **6** | GPIO7 | `SPI_MOSI` | GC9A01 | **Hardware SPI2 MOSI** (FSPID) |
+| **7** | GPIO8 | `DISP_DC` | GC9A01 | Data/Cmd Select; Strapping: Default HIGH |
+| **8** | GPIO9 | `DISP_RST` | GC9A01 | Display Reset; Strapping: Default HIGH |
+| **9** | GND | `GND` | Ground | Common Ground Plane |
+| **10** | GPIO10 | `DISP_CS` | GC9A01 | **Hardware SPI2 CS** (FSPICS0) |
+| **11** | RXD0 | `UART_RX` | Debug Port | Serial Data In (GPIO20) |
+| **12** | TXD0 | `UART_TX` | Debug Port | Serial Data Out (GPIO21) |
+| **13** | GPIO18 | `USB_D-` | USB-C Port | Native USB D-; Protected by SRV05-4 |
+| **14** | GPIO19 | `USB_D+` | USB-C Port | Native USB D+; Protected by SRV05-4 |
+| **15** | GPIO3 | `I2C_SCL` | ADS1115 / INA | I2C Clock; Pull-up to 3.3V |
+| **16** | GPIO2 | `I2C_SDA` | ADS1115 / INA | I2C Data; Pull-up to 3.3V |
+| **17** | GPIO1 | `ENC_SW` | KY-40 Switch | Encoder Push-button; YABL Gestures |
+| **18** | GPIO0 | `ADC_VBAT` | Power Bank | Internal ADC1_CH0; Battery Monitor |
+| **19** | GND | `GND` | Ground | Thermal Pad / Module Ground |
+### ESP32-C3-WROOM-02U Pin Assignment (v2.2)
 
-Hardware Integration Details
+---
 
-    Thermistor Signal Chain:
+Strategic Layout Notes for v2.2:
 
-        The four Maverick probes connect to the ADS1115 inputs (A0–A3).
+ *   SPI Performance: By using 6, 7, and 10, you are using the dedicated hardware silicon. This is the difference between a "laggy" menu and a professional-feeling interface. Note that we omit MISO (GPIO 2) because the GC9A01 is a write-only display, which frees up GPIO 2 for your I2C bus.
 
-        PR1, PR2, PR3, and PR4 are used as the reference resistors in your dividers. Given the 1MΩ high impedance of the GT-2 thermistors, ensure your PCB layout for these resistors is exceptionally clean to avoid leakage current.
+ *   Routing the "Quiet Side": Notice that Pin 15 through 18 (GPIO 0, 1, 2, 3) handle your sensitive I2C data from the ADS1115 and the battery monitor. Keep these traces on the opposite side of the module from the high-speed 40MHz SPI Clock (Pin 5) to prevent signal induction.
 
-        The 16Hz Low Pass Filter (100kΩ/0.1µF) should be placed immediately before the ADS1115 input pins.
+ *   Strapping Pins (GPIO 8 & 9): These are used for the Display's DC and RST lines. Since displays are typically driven HIGH by the MCU immediately after boot, they won't interfere with the ESP32-C3 entering its normal "SPI Boot" mode.
 
-    I2C Bus (GPIO 2 & 3):
+ *   Level Shifting Reminder: Since you are powering the GC9A01 from the 5V rail to save the AMS1117 regulator, just ensure the display module you buy has that onboard 3.3V regulator so the 3.3V logic signals from the ESP32 are accepted correctly.
+---
 
-        Both the ADS1115 and the INA219 (Power Monitoring) share this bus.
+Hardware Configuration & Routing Strategy
+1. The High-Impedance Analog Chain
 
-        Since the ADS1115 is often a 5V-tolerant device but the ESP32-C3 is 3.3V, your MOSFET Level Shifter should be placed here if you are powering the ADS1115 at 5V for better resolution.
+    ADS1115 & Precision Resistors: The four Maverick probes feed the ADS1115 (Channels A0–A3).
 
-    Display & Encoder:
+    PR1, PR2, PR3, and PR4 are the high-side bias resistors for the dividers. Since the GT-2 thermistors are 1MΩ, these PR resistors should be matched high-stability types to ensure accuracy.
 
-        The GC9A01 uses the hardware SPI pins (6, 7, 10).
+    Filtering: The 16Hz Low Pass Filter (100kΩ/0.1µF) is critical. Place these as close to the ADS1115 input pins as possible to strip out 50/60Hz noise before the signal is digitized.
 
-        The KY-40 is mapped to GPIO 4 and 5 for the rotation, and GPIO 1 for the switch, keeping them physically grouped on the header for easier wiring.
+2. Logic Level Shifting
 
-    USB Protection:
+    If you are running the ADS1115 at 5V to maximize the dynamic range of the 1MΩ thermistors, the MOSFET level shifter must sit on the I2C lines (GPIO 2 & 3) to protect the ESP32-C3’s 3.3V logic.
 
-        The SRV05-4-P-T7 should be placed as close to the physical USB-C connector as possible, protecting the D+/D- lines (GPIO 18/19) and the 5V VBUS line.
+3. Power & Protection
 
+    INA219: Monitors the 5V input from the Nitecore NB1000. It shares the I2C bus with the ADS1115.
+
+    SRV05-4-P-T7: Must be placed immediately behind the USB-C connector to clamp transients on the D+/D- lines and the 5V VBUS before they reach the ESP32 or the AMS1117 regulator.
+
+4. UI Interaction
+
+    KY-40: Mapped to GPIO 1, 4, and 5. This grouping keeps your low-speed user input signals physically clustered on the PCB, away from the high-speed 40MHz SPI clock (GPIO 6) used by the circular display.
 
 
 ---
