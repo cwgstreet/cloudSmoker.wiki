@@ -1,5 +1,5 @@
 ### ESP32-C3-WROOM-02U-N4 Final Physical Pinout (cloudSmoker_ver2)
-### ESP32-C3-WROOM-02U Pin Assignment (v2.2)
+### cloudSmoker v2.8 Master Pinout (The "Everything" Edition)
 
 | Pin # | Pin Name | Signal Name | Component      | Logic Type | Hardware Notes                                              |
 | :---  | :---     | :---        | :---           | :---       | :---                                                        |
