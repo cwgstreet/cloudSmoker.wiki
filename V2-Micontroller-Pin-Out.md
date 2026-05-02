@@ -1,6 +1,32 @@
 ### ESP32-C3-WROOM-02U-N4 Final Physical Pinout (cloudSmoker_ver2)
 ### ESP32-C3-WROOM-02U Pin Assignment (v2.2)
 
+| Pin # | Pin Name | Signal Name | Component    | Logic Type | Layout & Hardware Notes                                     |
+| :---  | :---     | :---        | :---         | :---       | :---                                                        |
+| **1**  | 3V3      | `3V3`       | Power Rail   | Power      | Decouple with 10uF + 100nF near pin.                        |
+| **2**  | EN       | `CHIP_EN`   | Reset Button | Input      | External 10k pull-up to 3.3V.                                |
+| **3**  | GPIO4    | `ENC_CLK`   | KY-40 CLK    | Input      | Rotary Encoder Phase A.                                     |
+| **4**  | GPIO5    | `ENC_DT`    | KY-40 DT     | Input      | Rotary Encoder Phase B.                                     |
+| **5**  | GPIO6    | `SPI_SCK`   | GC9A01 SCK   | Output     | **High-Speed Zone:** Hardware SPI2 Clock.                   |
+| **6**  | GPIO7    | `SPI_MOSI`  | GC9A01 MOSI  | Output     | **High-Speed Zone:** Hardware SPI2 Data.                    |
+| **7**  | GPIO8    | `DISP_DC`   | GC9A01 DC    | Output     | **STRAP: Must be HIGH.** External 10k pull-up required.     |
+| **8**  | GPIO9    | `DISP_RST`  | GC9A01 / BTN | I/O        | **STRAP: Must be HIGH.** 10k pull-up + 100nF cap + SW to GND.|
+| **9**  | GND      | `GND`       | Ground       | Ground     | Main system ground.                                         |
+| **10** | GPIO10   | `DISP_CS`   | GC9A01 CS    | Output     | Hardware SPI2 Chip Select.                                  |
+| **11** | GPIO20   | `RXD0`      | Rescue UART  | Input      | **No external components.** Connect to 4-pin Debug Header.  |
+| **12** | GPIO21   | `TXD0`      | Rescue UART  | Output     | **No external components.** Connect to 4-pin Debug Header.  |
+| **13** | GPIO18   | `USB_D-`    | USB-C Port   | Comms      | Native USB Data Minus.                                      |
+| **14** | GPIO19   | `USB_D+`    | USB-C Port   | Comms      | Native USB Data Plus.                                       |
+| **15** | GPIO3    | `I2C_SCL`   | I2C Bus      | Output     | **Sensitive Zone:** 10k pull-up to 3.3V.                    |
+| **16** | GPIO2    | `I2C_SDA`   | I2C Bus      | I/O        | **STRAP: Must be HIGH.** 10k pull-up (serves as I2C pull-up).|
+| **17** | GPIO1    | `ENC_SW`    | KY-40 SW     | Input      | Encoder push-button.                                        |
+| **18** | GPIO0    | `USER_LED`  | Yellow LED   | Output     | 100 ohm resistor in series to LED Anode.                    |
+| **19** | GND      | `GND`       | Thermal Pad  | Ground     | Solder to center ground pad for thermal dissipation.        |
+
+----
+
+**OLD**
+
 | Pin # | Pin Name | Signal Name | Component | Noise Zone | Strapping / Pull-up Req |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | 3V3 | `3V3` | Power Rail | Power | Add 10uF + 100nF decoupling caps. |
