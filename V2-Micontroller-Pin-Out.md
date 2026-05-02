@@ -1,27 +1,28 @@
 ### ESP32-C3-WROOM-02U-N4 Final Physical Pinout (cloudSmoker_ver2)
 ### ESP32-C3-WROOM-02U Pin Assignment (v2.2)
 
-| Pin # | Pin Name | Signal Name | Component | Connection / Purpose / Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | 3V3 | `3V3` | AMS1117-3.3 | Main 3.3V Power Rail |
-| **2** | EN | `CHIP_EN` | Reset Button | Global Hardware Reset / Display RST |
-| **3** | GPIO4 | `ENC_CLK` | KY-40 Encoder | Rotary Clock (A); Interrupt driven |
-| **4** | GPIO5 | `ENC_DT` | KY-40 Encoder | Rotary Data (B); Interrupt driven |
-| **5** | GPIO6 | `SPI_SCK` | GC9A01 | **Hardware SPI2 Clock** (FSPICLK) |
-| **6** | GPIO7 | `SPI_MOSI` | GC9A01 | **Hardware SPI2 MOSI** (FSPID) |
-| **7** | GPIO8 | `DISP_DC` | GC9A01 | Data/Cmd Select; Strapping: Default HIGH |
-| **8** | GPIO9 | `DISP_RST` | GC9A01 | Display Reset; Strapping: Default HIGH |
-| **9** | GND | `GND` | Ground | Common Ground Plane |
-| **10** | GPIO10 | `DISP_CS` | GC9A01 | **Hardware SPI2 CS** (FSPICS0) |
-| **11** | RXD0 | `UART_RX` | Debug Port | Serial Data In (GPIO20) |
-| **12** | TXD0 | `UART_TX` | Debug Port | Serial Data Out (GPIO21) |
-| **13** | GPIO18 | `USB_D-` | USB-C Port | Native USB D-; Protected by SRV05-4 |
-| **14** | GPIO19 | `USB_D+` | USB-C Port | Native USB D+; Protected by SRV05-4 |
-| **15** | GPIO3 | `I2C_SCL` | ADS1115 / INA | I2C Clock; Pull-up to 3.3V |
-| **16** | GPIO2 | `I2C_SDA` | ADS1115 / INA | I2C Data; Pull-up to 3.3V |
-| **17** | GPIO1 | `ENC_SW` | KY-40 Switch | Encoder Push-button; YABL Gestures |
-| **18** | GPIO0 | `ADC_VBAT` | Power Bank | Internal ADC1_CH0; Battery Monitor |
-| **19** | GND | `GND` | Ground | Thermal Pad / Module Ground |
+| Pin # | Pin Name | Signal Name | Component | Noise Zone | Strapping / Pull-up Req |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | 3V3 | `3V3` | Power Rail | Power | Add 10uF + 100nF decoupling caps. |
+| **2** | EN | `CHIP_EN` | Reset/EN | Control | Pull-up to 3.3V via 10k resistor. |
+| **3** | GPIO4 | `ENC_CLK` | KY-40 CLK | Input | Interrupt phase A. |
+| **4** | GPIO5 | `ENC_DT` | KY-40 DT | Input | Interrupt phase B. |
+| **5** | GPIO6 | `SPI_SCK` | GC9A01 | **Noisy (HS)** | Hardware SPI2 Clock (FSPICLK). |
+| **6** | GPIO7 | `SPI_MOSI` | GC9A01 | **Noisy (HS)** | Hardware SPI2 MOSI (FSPID). |
+| **7** | GPIO8 | `DISP_DC` | GC9A01 | Digital Out | **STRAP: Must be HIGH.** Add 10k pull-up. |
+| **8** | GPIO9 | `DISP_RST` | GC9A01 | Digital Out | **STRAP: Must be HIGH.** Add 10k pull-up. |
+| **9** | GND | `GND` | Ground | Ground | Unbroken solid ground plane. |
+| **10** | GPIO10 | `DISP_CS` | GC9A01 | Digital Out | Dedicated Hardware SPI CS. |
+| **11** | RXD0 | `UART_RX` | Debug Port | Digital Comms | GPIO20 (Serial Input). |
+| **12** | TXD0 | `UART_TX` | Debug Port | Digital Comms | GPIO21 (Serial Output). |
+| **13** | GPIO18 | `USB_D-` | USB-C Port | Digital Comms | Native USB D-; SRV05 protected. |
+| **14** | GPIO19 | `USB_D+` | USB-C Port | Digital Comms | Native USB D+; SRV05 protected. |
+| **15** | GPIO3 | `I2C_SCL` | I2C Bus | **Sensitive** | I2C Clock (ADS1115/INA); 10k pull-up. |
+| **16** | GPIO2 | `I2C_SDA` | I2C Bus | **Sensitive** | **STRAP: Must be HIGH.** I2C 10k pull-up. |
+| **17** | GPIO1 | `ENC_SW` | KY-40 Switch | Input | Switch button; YABL gesture support. |
+| **18** | GPIO0 | `DISP_BL` | Backlight | PWM (Opt) | **Optional:** Display Backlight Control. |
+| **19** | GND | `GND` | Ground | Ground | Thermal pad / Main module ground. |
+
 ### ESP32-C3-WROOM-02U Pin Assignment (v2.2)
 
 ---
