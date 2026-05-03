@@ -63,5 +63,5 @@ graph LR
 * **ADC:**  ADS1115 (four thermistors) and ESP32 internal ADC (for battery voltage monitor) 
    * ** Level Shifter (mosfet): **   3V3 <--> 5V to protect ESP32 3.3V pins
 * **User Interface:**
-   * **Display:**  Circular GC9A01 TFT 1.28 inch
-   * **Switch:**   KY-40 Rotary Encoder
+   * **Display:**  Circular GC9A01 TFT 1.28 inch (3.3-5V compatible with LDO and backlight switching transistor)
+   * **Switch:**   ET-11 or KY-40 Rotary Encoder module
