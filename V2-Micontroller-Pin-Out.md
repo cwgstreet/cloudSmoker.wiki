@@ -6,7 +6,7 @@
 | Pin # | Pin Name | Signal Name | Component      | Logic Type | Hardware Notes                                              |
 | :---  | :---     | :---        | :---           | :---       | :---                                                        |
 | **1**  | 3V3      | `3V3`       | Power Rail     | Power      | Main MCU power. Decouple with 10uF + 100nF.                 |
-| **2**  | EN       | `CHIP_EN`   | Reset Button   | Input      | System Reset. External 10k pull-up to 3.3V.                 |
+| **2**  | EN       | $$\overline{RST}$$ | Reset Button   | Input      | System Reset. External 10k pull-up to 3.3V.                 |
 | **3**  | GPIO4    | `ENC_CLK`   | KY-40 CLK      | Input      | Rotary Encoder Phase A.                                     |
 | **4**  | GPIO5    | `ENC_DT`    | KY-40 DT       | Input      | Rotary Encoder Phase B.                                     |
 | **5**  | GPIO6    | `SPI_SCK`   | GC9A01 SCK     | Output     | **High-Speed Zone:** Hardware SPI2 Clock.                  |
