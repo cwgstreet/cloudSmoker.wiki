@@ -21,19 +21,41 @@
 | 17 | IO01 | `I2C_SCL` | ADS1115 ADC | I2C | **Analog Sanctuary (Bottom Right).** |
 | 18 | IO00 | `I2C_SDA` | ADS1115 ADC | I2C | **Analog Sanctuary (Bottom Right).** |
 
+# 1. Functional Partitioning
+The layout is divided into two distinct zones based on the physical pin mapping of the ESP32-C3 module to prevent digital switching noise from coupling into analog measurement traces.
 
-# Physical Layout & EMI Justification: cloudSmoker_ver2c
-
-## 1. Functional Partitioning (The Bank Strategy)
-The layout is divided into two distinct zones based on the physical pin banks of the ESP32-C3 module to prevent digital switching noise from coupling into analog measurement traces.
-
-### Left Bank (Pins 1–8): The High-Speed "Noisy" Zone
+### Left Side (Pins 1–8): The High-Speed "Noisy" Zone
 * **SPI Isolation:** All high-frequency display signals (SCK, MOSI, DC) are consolidated here. By keeping these on the left side, the high-speed return currents are physically isolated from the ADC.
 * **PWM Relocation:** The Display Backlight (PWM) is moved to Pin 4. This ensures that the sharp switching edges of the backlight dimming do not induce "ghost" voltage spikes in the thermistor bias circuit.
 
-### Right Bank (Pins 10–18): The "Analog Sanctuary" & Comms
+### Right Side (Pins 10–18): The "Analog Sanctuary" & Comms
 * **The Sanctuary (Bottom Right):** Pins 17 and 18 (I2C) are placed at the furthest physical point from the SPI clock. This is the designated landing zone for the **ADS1115** and the **PR1, PR2, PR3, and PR4** precision bias resistors.
 * **The Static Buffer (Center Right):** Pins 15 and 16 (Rotary Encoder) act as a "Quiet Shield." Because these pins are mechanically switched and electrically static during temperature sampling, they provide a physical barrier between the High-Speed USB data (Pins 13/14) and the I2C bus.
+
+
+# 2. Placement Justification: JST-XH Thermistor Headers (Bottom-Right)
+
+## 1. Minimal Loop Area & Signal Integrity
+* **Trace Compression:** Placing the JST-XH headers in the bottom-right allows for the shortest possible traces between the board entry point, the **SRV05-4-P-17** ESD protection, and the **PR1–PR4** precision resistors.
+*  **Noise Reduction:** Concentrating these components in the "Analog Sanctuary" minimizes the risk of high-impedance traces acting as antennas for digital noise from the USB-C or ESP32-C3 high-speed pins.
+
+## 2. Mechanical Integration & Enclosure Wiring
+*  **Proximity to Panel Jacks:** Placing headers in the bottom-right minimizes the internal wire harness length to the enclosure-mounted 2.5mm audio jacks. Shorter wiring reduces EMI pickup in the high-sensitivity 1MΩ circuit.
+* **Serviceability:** Grouping off-board thermistor connections in one corner simplifies cable management, keeping analog wires away from UI display cables and power input.
+
+## 3. Grounding and Shielding
+* **Localized Analog Ground:** This placement supports a dedicated "quiet" analog ground pour. All thermistor returns and 1µF filter capacitors (**C5–C8**) can tie to this local plane before a single-point connection to system ground.
+* **ESD Discharge Path:** The **SRV05-4-P-17** can be placed immediately adjacent to the JST-XH headers, shunting static discharge from probes to ground at the board edge before it reaches the **ADS1115**.
+
+## 4. Signal Chain Landing Zone
+1. **Corner Entry:** JST-XH Connectors.
+2. **Protection:** SRV05-4-P-17 ESD Array.
+3. **Bias Stage:** PR1, PR2, PR3, PR4 (120k 0.1% Precision Resistors).
+4. **Filtering:** 16Hz RC Low-Pass Filters (R8, R9, R11, R12 & C5, C6, C7, C8).
+5. **ADC Landing:** ADS1115 (AIN0-AIN3).
+
+# Physical Layout & EMI Justification: cloudSmoker_ver2c
+
 
 ## 2. Layout & Routing Guidelines
 
@@ -54,6 +76,13 @@ The layout is divided into two distinct zones based on the physical pin banks of
 * **Top Right:** USB-C Connector (GT-USB-7010A5V), UART Debug Header.
 * **Bottom Right:** ADS1115 ADC, PR1–PR4 Precision Resistors, and 16Hz Low-Pass Filter capacitors.
 * **Right Edge:** JST-XH Thermistor Connectors.
+
+
+
+
+
+
+
 ---
 old follows
 ---
