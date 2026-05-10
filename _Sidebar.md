@@ -28,6 +28,7 @@
       </ul>
       </details>
     * **[ADC](V2-ADC)**
+    * **[I2C / Level Shifting](V2-I2C_level_shifting)**
 
 * <details>
       <summary><b><a href="V2-board-design">Board Design</a></b></summary>
