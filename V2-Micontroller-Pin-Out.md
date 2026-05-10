@@ -1,5 +1,62 @@
 # cloudSmoker_v2 Master Pinout 
 
+| Pin # | Pin Name | Signal Name | Component | Logic Type | Hardware / Layout Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 3V3 | `+3.3V` | TLV767 LDO | Power | Main 3.3V rail entry; local decoupling. |
+| 2 | EN | `RESET` | Reset Switch | Input | Keep away from SPI SCK to avoid noise-tripped resets. |
+| 3 | IO04 | `DISP_DC` | Display | Output | Grouped with display signals on Left Side. |
+| 4 | IO05 | `DISP_BL` | Display | PWM | **Noisy PWM** moved to Left side, away from ADC. |
+| 5 | IO06 | `SPI_SCK` | Display | Output (HS) | **Primary Noise Source.** Isolated on Left bank. |
+| 6 | IO07 | `SPI_MOSI` | Display | Output (HS) | High-speed data; paired with SCK on Left. |
+| 7 | IO08 | `DISP_CS` | Display | Output | Strapping pin; active-low (High at boot) is safe. |
+| 8 | IO09 | `BOOT` | Boot Switch | Strapping | Standard strapping; keep trace short to button. |
+| 9 | GND | `GND` | Ground | Ground | Connection to internal GND plane via thermal vias. |
+| 10 | IO10 | `ENC_SW` | Encoder | Input | Quiet signal; starts Right Side "Quiet Zone." |
+| 11 | IO20 | `DEBUG_RX` | UART Header | Input | Comms zone (Top Right exit). |
+| 12 | IO21 | `DEBUG_TX` | UART Header | Output | Comms zone (Top Right exit). |
+| 13 | IO18 | `USB_D-` | USB-C | Diff Pair | 90 ohm differential pair; route to top edge. |
+| 14 | IO19 | `USB_D+` | USB-C | Diff Pair | 90 ohm differential pair; route to top edge. |
+| 15 | IO03 | `ENC_CLK` | Encoder | Input | **Quiet Shield:** Buffer between USB and I2C. |
+| 16 | IO02 | `ENC_DT` | Encoder | Input | **Quiet Shield:** Bordering sensitive I2C pins. |
+| 17 | IO01 | `I2C_SCL` | ADS1115 ADC | I2C | **Analog Sanctuary (Bottom Right).** |
+| 18 | IO00 | `I2C_SDA` | ADS1115 ADC | I2C | **Analog Sanctuary (Bottom Right).** |
+
+
+# Physical Layout & EMI Justification: cloudSmoker_ver2c
+
+## 1. Functional Partitioning (The Bank Strategy)
+The layout is divided into two distinct zones based on the physical pin banks of the ESP32-C3 module to prevent digital switching noise from coupling into analog measurement traces.
+
+### Left Bank (Pins 1–8): The High-Speed "Noisy" Zone
+* **SPI Isolation:** All high-frequency display signals (SCK, MOSI, DC) are consolidated here. By keeping these on the left side, the high-speed return currents are physically isolated from the ADC.
+* **PWM Relocation:** The Display Backlight (PWM) is moved to Pin 4. This ensures that the sharp switching edges of the backlight dimming do not induce "ghost" voltage spikes in the thermistor bias circuit.
+
+### Right Bank (Pins 10–18): The "Analog Sanctuary" & Comms
+* **The Sanctuary (Bottom Right):** Pins 17 and 18 (I2C) are placed at the furthest physical point from the SPI clock. This is the designated landing zone for the **ADS1115** and the **PR1, PR2, PR3, and PR4** precision bias resistors.
+* **The Static Buffer (Center Right):** Pins 15 and 16 (Rotary Encoder) act as a "Quiet Shield." Because these pins are mechanically switched and electrically static during temperature sampling, they provide a physical barrier between the High-Speed USB data (Pins 13/14) and the I2C bus.
+
+## 2. Layout & Routing Guidelines
+
+### Precision Bias Circuit (PR1–PR4)
+* **Trace Impedance:** With 1MΩ thermistors, even fingerprints or flux residue can cause leakage. Route the connections between the precision resistors (**PR1–PR4**) and the ADC with the shortest possible traces on the Top Layer.
+* **Guard Ringing:** If board space allows, surround the traces from the thermistor JST connectors to the ADS1115 with a Ground Guard Ring to prevent surface leakage.
+
+### High-Speed Differential Pairs (USB)
+* **Route Geometry:** USB_D- (Pin 13) and USB_D+ (Pin 14) must be routed as a 90Ω differential pair. 
+* **Exit Path:** These should exit the module and travel vertically toward the top edge of the PCB. This keeps the high-speed USB data bursts away from the sensitive bias voltage rails.
+
+### Grounding and EMI
+* **The Bridge:** Ensure a solid, unbroken Ground Plane (Layer 2) exists under the entire ESP32-C3 module. 
+* **Stitching:** Use at least four thermal vias on the GND pad (Pin 9) to provide a low-impedance path for return currents, preventing them from wandering into the analog ground section.
+
+## 3. Component Placement Map
+* **Top Left:** Display Header, Reset/Boot Switches.
+* **Top Right:** USB-C Connector (GT-USB-7010A5V), UART Debug Header.
+* **Bottom Right:** ADS1115 ADC, PR1–PR4 Precision Resistors, and 16Hz Low-Pass Filter capacitors.
+* **Right Edge:** JST-XH Thermistor Connectors.
+---
+old follows
+---
 ### Final Physical Pinout - Module ESP32-C3-WROOM-02U-N4 
 
 
