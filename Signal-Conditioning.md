@@ -1,12 +1,13 @@
-# RC Filter Optimization: 16Hz Low-Pass (Updated for 1M Ohm Thermistors)
+# RC Filter: Optimised 16Hz Low-Pass Filter
 
 <img align="right" height="150" src="https://github.com/cwgstreet/cloudSmoker/blob/e302c4cffa8bb0895230cad69e6e75134fb9bc5d/Images/RC-filter.jpg">
 
-Given the high thermistor impedance (R25 = 1M ohm) and long 6ft cables on the temperature probes, EMI is a real issue that must be addressed.  cloudSmoker_v1 successfully implemented a 16 Hz low pass filter adjacent to ADC to minimise external noise (most likely mains hum at ~50 Hz).
+Given the high thermistor impedance (R25 = 1M ohm) and long 6ft cables on the temperature probes, EMI is an issue that must be mitigated.  The cloudSmoker_v1 successfully implemented a 16 Hz low pass filter adjacent to the ADC to minimise external noise (most likely mains hum at ~50 Hz).
 
-The RC filter empled in ver1 was a 100 k ohm resistor in series with a 0.1 uF polyster film capacitor.
+The RC filter employed in ver1 consisted of a 100 k ohm resistor in series with a 0.1 uF polyster film capacitor.
 
-During cloudSmoker_v2 technical review, it became apparent that the ver1 component value choices could be improved.
+During the cloudSmoker_v2 technical review, it became apparent that the ver1 component value choices could be improved.  Ver2 moving to a higher sensitivity / precision 16 bit ADC (ADS1115) will further exacerbate these issues over the Ver1 10-bit ADS1015 ADC.
+
 
 
 ## Filter Specifications
