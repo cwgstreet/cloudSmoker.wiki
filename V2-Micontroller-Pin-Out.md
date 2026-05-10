@@ -54,6 +54,18 @@ The layout is divided into two distinct zones based on the physical pin mapping 
 4. **Filtering:** 16Hz RC Low-Pass Filters (R8, R9, R11, R12 & C5, C6, C7, C8).
 5. **ADC Landing:** ADS1115 (AIN0-AIN3).
 
+# Hardware Justification: Shared BOOT / DISP_RST (IO09)
+
+## 1. GPIO Efficiency
+* **Resource Preservation:** Using IO09 for both the physical Boot/Flash button and the Display Reset saves a precious GPIO for other functional tasks, such as the I2C bus or Rotary Encoder.
+
+## 2. Power-On Sequence
+* **Synchronous Start:** By tying the Display Reset to the system's Boot/Flash line, the GC9A01 is guaranteed a clean hardware reset whenever the system is prepared for a firmware flash or a manual restart.
+* **Strapping Safety:** IO09 is naturally pulled HIGH for normal boot; this matches the GC9A01's requirement for a "High" state to remain active, preventing the display from being stuck in reset during normal power-up.
+
+## 3. Implementation Note
+* **External Pull-up:** Ensure a 10kΩ resistor is present on this net to keep the line stable and HIGH during boot, preventing floating states from entering the ROM Bootloader accidentally.
+
 # Physical Layout & EMI Justification: cloudSmoker_ver2c
 
 
