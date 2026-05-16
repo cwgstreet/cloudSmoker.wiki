@@ -1,27 +1,20 @@
 # ADC Design Improvements (Ver1 to Ver2)
 
-## Background
+## Overview
 
-In cloudSmoker Ver1, temperature measurement was performed using the ADS1015, a 12-bit I2C ADC.
+In cloudSmoker_ver1, temperature measurement was performed using an ADS1015, a 12-bit I2C ADC.  In practice, this worked adequately in combination with filtering and oversampling.  However, the Ver2 upgrade review identified some ADC limitations - particularly when combined with the Ver1 high impedance thermistor and the bias strategy:
+- A compressed voltage range (from the bias resistor choice)
+- Lower ADC resolution
 
-While this worked adequately in combination with filtering and oversampling, Ver2 review identified some limitations of the ADC when combined with the Ver1 high impedance thermistor and the bias strategy.
-
-In particular, the combination of:
-- A highly compressed voltage range (from the bias resistor choice)
-- Limited ADC resolution
-
-resulted in reduced effective resolution at lower temperatures.
-
----
+This combination resulted in reduced effective resolution at lower temperatures.
 
 ### Ver1 Implementation
 
-#### ADC Selection
+_ADC Selection_
 
-- Device: ADS1015  
-- Resolution: 12-bit  
-- Input range: ~0–3.3V  
-- Effective step size: ~0.8 mV  
+|Device|Resolution|Input range|Effective step size|
+|---  |---  |----  |---  |
+| ADS1015  |12-bit  |~0–3.3V  |~0.8 mV  |
 
 
 #### Observed Behaviour
@@ -149,28 +142,19 @@ Ver1 filtering approach is retained:
 - Oversampling  
 - Median filtering  
 
-The ADS1115 also provides internal digital filtering, further improving stability.
-
-
-
-## Key Insight
-
-The ADC is no longer the primary limitation in the measurement system.
-
-Performance is now dominated by:
-
+The ADS1115 also provides internal digital filtering, further improving stability.  As a consequence, the ADC should no longer be the primary limitation in the measurement system where performance is now dominated 
 - Thermistor characteristics  
 - Bias resistor selection  
 - Analog signal integrity  
 
 
 
-## Conclusion
-
-Moving from ADS1015 to ADS1115 provides a clear and meaningful improvement:
+Upgrading the ADC from the 12-bit ADS1015 to a 16-bit ADS1115 provides a meaningful improvement:
 
 - Higher resolution  
 - Better utilisation of sensor output  
 - Reduced need for aggressive filtering  
 
 Combined with the revised thermistor bias strategy, this results in a significantly more capable and balanced measurement system.
+
+
