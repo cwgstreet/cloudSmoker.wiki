@@ -11,12 +11,24 @@
     * **[Design Constraints](V2-Design-Constraints)**
     * **[Design Block Diagram](V2-Design-Block-Diagram)**
     * **[Parts-List](V2-Parts-List)**
+
+    * <details>
+      <summary><b><a href="V2-Power">Power</a></b></summary>
+      <ul>
+        <li><a href="V2-Power_regulation">Power Regulation</a></li>
+      </ul>
+       <ul>
+        <li><a href="V2-Power_Bank_SOC">Power Bank State of Charge</a></li>
+      </ul>
+      </details>
+
     * <details>
       <summary><b><a href="V2-Microcontroller">Microcontroller</a></b></summary>
       <ul>
         <li><a href="V2-Micontroller-Pin-Out">Pin Out Table</a></li>
       </ul>
       </details>
+
     * <details>
       <summary><b><a href="V2-Thermistors">Thermistors</a></b></summary>
       <ul>
