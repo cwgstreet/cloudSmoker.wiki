@@ -1,0 +1,48 @@
+# Power Bank State of Charge Monitoring
+
+## Background
+In cloudSmoker_ver1, I used an ADC channel to monitor the incoming Power Bank voltage as (what I thought) was a rough measure of State of Charge (SoC) of the power bank.  I recognised that voltage is a poor proxy for SoC as lithium battery voltages have a very flat discharge voltage curve from fully charged (~4.4V) to fully discharged (3.1V - battery management system will disable battery to prevent over-discharge battery damage).  
+
+However a major shortcoming of this approach was identified during the ver2 design review.  What I neglected to consider is that on a commercial 5V power bank, the lithium battery voltages must be boosted to 5V through a boost switching regulatory circuit.  In practice, the power bank will provide a completely stable 5V output as the internal LiPo batteries discharge until a safety limit is reached and the internal battery management system cuts the power.  So although I measured the voltage, it stays at a constant 5V until the battery cuts out, making this approach useless to monitor the power bank SoC.
+
+## The Solution - Coulomb Counting
+
+A functional solution to this is Coulomb Counting - basically measuring and tracking the electrical charge leaving the Nitecore power bank.  
+
+Integrated smart "fuel gauge" chips exist that accurately track and model battery physics to determine SoC.  However, A fuel gauge chip on the cloudSmoker PCB downstream of the power delivery USB port will only see a completely flat 5V line, same as the rough input voltage measurements in ver1.  A downstream fuel gauge cannot see the internal cell voltage or count the coulombs inside the power bank, making it blind to the true power bank SoC.
+
+The solution to this to to count coulombs as they enter the board through the USB-C power delivery.  To do this, I chose an INA226 chip which is basically a 16-bit ADC that can accurately measure current and bus voltage through a shunt resistor.  Unlike a more sophisticated fuel gauge chip which does all the complex computations on the chip, the INA226 simply makes accurate measurements where the calculations and tracking must be done through firmware on the ESP32.  The downsides of this approach are
+* computational load on the ESP32 as the microcontroller must query the INA226 at exact intervals, perform computations and keep a running total in memory
+* You loose this total if your ESP32 goes into deep sleep, resets or if the power is disconnected 
+* The system does not know the initial battery SoC.  It only knows how much current has passed the shunt resistor; you must provide a starting charge so that remainining charge can be estimated
+
+However these downsides can be managed:
+1) ESP32 is computationally capable to meet the coludSmoker demands
+2) The power bank provides far more power than required so deep sleep is not necessarry
+3) The coloumb counting figure can be written to the IoT dashboard and retrieved if the system is interrupted
+4) Starting battery SoC (for example, full 10,000 mAh) can be user provided at cook setup.
+
+### Shunt Resistor Selection
+
+The INA226 measures voltage through a shunt resistor that has low thermal drift and a specified maximum current limit before the internal ADC is saturated.  
+
+Based on the datasheet and available basic JLCPCB parts, a 100 mOhm shunt resistor was selected in a large 2512 package. 
+
+#### Voltqage / Current analysis
+The TI datasheet specifies a maximum shunt input voltage of 81.92 mV.  As such, the maximum measurable current is 81.92mV/100 mOhm = 8.19 mA which is well above the peak 450mA [estimated for this board](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Power_regulation).
+
+
+####  Power Dissipation 
+
+
+Power dissipation ($P = I^2 \times R$) with the selected 100 mΩ ($0.1\text{ }\Omega$) shunt resistor:  $$P = (0.45\text{ A})^2 \times 0.1\text{ }\Omega = \mathbf{0.02015\text{ W}} \approx \mathbf{0.02\text{ W}}$$
+
+#### Design Verification:
+* Resistor Power Rating: 2 Watts (2512 SMD package)
+* Calculated Peak Dissipation: 0.02 Watts 
+* Safety Margin: >130x overhead
+
+Self heating is completely negligible and prevents thermal resistance drift, ensuring the INA226 maintains accuracy.
+
+
+
