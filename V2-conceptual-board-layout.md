@@ -197,6 +197,14 @@ Especially important because:
 
 ---
 
+# Layer Routing Strategy
+*  L1 (Signal): Put all sensitive Analog (PR1-PR4) and High-Speed (USB) here.
+*  L2 (GND): Solid, unbroken plane.
+*  L3 (Power): Use this for your 3.3V and 5V zones.
+*  L4 (Signal): Put slow-speed digital (Rotary Encoder, LED signals, Display Backlight) here.
+
+---
+
 # Recommended Test Point Regions
 
 ## SPI / Digital
@@ -268,3 +276,4 @@ rather than:
 - Excessive filtering
 - Split grounds
 - Complex routing workarounds
+
