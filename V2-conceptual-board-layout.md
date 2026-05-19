@@ -195,13 +195,24 @@ Especially important because:
 | L3 | Power distribution + secondary routing |
 | L4 | Secondary routing + test points |
 
+
+
 ---
 
 # Layer Routing Strategy
 *  L1 (Signal): Put all sensitive Analog (PR1-PR4) and High-Speed (USB) here.
 *  L2 (GND): Solid, unbroken plane.
 *  L3 (Power): Use this for your 3.3V and 5V zones.
-*  L4 (Signal): Put slow-speed digital (Rotary Encoder, LED signals, Display Backlight) here.
+*  L4 (Signal): Put slow-speed digital  signals or rarely used signals here
+    * slow-speed signals Rotary Encoder, LED signals, Display Backlight) 
+    * Rarely used signals:  UART debug header Tx / Rx signals as these will be idle during normal board operation
+    * I2C signals to completely isolate analog section from I2C digital pulses.  Strategy:  use level shifter to bridge 3V3 5V power plane rails
+
+* [I2C routing tips](https://www.youtube.com/watch?v=sCHK3P5tn7s&list=PLXSyc11qLa1b9VA7nw8-DiLRXVhZ2iUN2&index=25):  
+   * route through devices if possible rather than "stubs" (star routing)
+   * low trace width (~0.2mm) to minimise capacitance
+   * pull up resistor location not critical, usually close to controller
+   * Keep SCL and SDA separated (3H rule); 
 
 ---
 
