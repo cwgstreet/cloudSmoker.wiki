@@ -29,9 +29,10 @@ L3|Inner Copper Weight|0.60|0.0152
 Prepreg|3313 RC57% 4.2mil|3.91|0.0994|
 L4| Outer Copper Weight1oz| 1.38| 0.0350
 
-Routed length:
-D+ routed length: 26.4482 mm
-D- routed length: 26.5359 mm
+**As-Routed length:**
+* D+ routed length: 26.4482 mm
+* D- routed length: 26.5359 mm
+* 0.33% length difference
 
 
 
