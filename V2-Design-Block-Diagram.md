@@ -53,15 +53,16 @@ graph LR
 
 ## Module (Key Component) Details
 * **Power Input Source:**  Commercial Nitecore NB10000 5V Power Bank
-* **USB-C:** USB-C Connector USB2.0 Connector for Power and Flash Programming
-   * **ESD Protetection:** ProTek Devices SRV05-4-P-T7 
+* **USB-C:** USB-C / USB2.0 connector for Power and Flash Programming
+   * **ESD Protection:** ProTek Devices SRV05-4-P-T7 
 * **Power Bank State of Charge Monitoring**  INA2191 (coulomb counting) 
 * **Power Regulation:** TLV76733DGNR LDO regulator for 3V3 rail, 5V rail from power bank input
 * **Thermistors:** Four Maverick ET-732/733 Temperature Probes with 6ft leads (Semitek model GT-2 high impedance thermistor, R25 = 1 Mohm)
+   * 120 kohm 0.1% precision bias resistors designed to optimise thermistor measurements over full cooking temperature ranges
    * Thermistor Signal Conditioning: RF Low Pass Filter designed at 16 Hz cut-off (R = 100k ohm, C = 0.1 mF)
 * **Microcontroller:** ESP32-C3-WROOM-02U module with external U.FL antenna
-* **ADC:**  ADS1115 (four channel / four thermistors) 
+* **ADC:**  ADS1115 (four channel / four thermistors) 16 bit ADC
    * ** Level Shifter (BSS138 mosfet): **   3V3 <--> 5V to protect ESP32 3.3V pins
 * **User Interface:**
-   * **Display:**  Circular GC9A01 TFT 1.28 inch (3.3-5V compatible with LDO and backlight switching transistor)
+   * **Display:**  Circular GC9A01 TFT 1.28 inch (3.3-5V compatible with built-in LDO and backlight switching transistor)
    * **Switch:**   ET-11 Rotary Encoder module
