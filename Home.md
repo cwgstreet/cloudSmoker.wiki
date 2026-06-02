@@ -11,7 +11,7 @@
 
 The **cloudSmoker** is a WiFi-enabled temperature monitor designed to take the guesswork out of low-and-slow cooks. 
 
-Building on the reliable foundation of the original 2022 release, Version 2 modernises the platform with a focus on precision, expanded capability, and a more universal hardware design.
+Building on the reliable foundation of the original 2022 release, Version 2 modernises the platform with a focus on precision, expanded capabilities, and a more comprehensive hardware design.
 
 ### What’s New in V2
 *   **Expanded Monitoring:** Now supports up to four temperature probes.
@@ -21,11 +21,11 @@ Building on the reliable foundation of the original 2022 release, Version 2 mode
 *   **Refined Software:** Features seamless OTA (Over-The-Air) firmware updates, streamlined configuration menus, and robust exception monitoring.
 
 ### How it Works
-The device tracks critical data points—such as pit and internal meat temperatures—and syncs them to an IoT dashboard. This allows for remote monitoring of real-time graphs and gauges from any browser or smartphone. 
+The device tracks critical data points, such as pit and internal meat temperatures, and syncs them to an IoT dashboard. This allows for remote monitoring of real-time graphs and gauges from any browser or smartphone. 
 
 To ensure the cook stays on track, the system sends push notifications if temperatures drift or once the meat reaches its target. The project is designed to be cooker-agnostic, making it a reliable companion for a variety of smokers and BBQ setups.
 
-Note:  this project deliberately does not manage blower control or have PID functionality
+Note:  this project deliberately does not manage blower control or implement PID functionality
 <br>
 
 <p align="center">
