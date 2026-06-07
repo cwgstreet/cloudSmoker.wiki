@@ -17,7 +17,7 @@ The following details this optimisation process.
 #### Maverick Probe Characterisation
 In order to optimise the thermistor, one must first characterise the temperature probe thermistor resistance response over a wide temperature range or, even better, have the manufacturer's datasheet which typically provides the necessary information.  
 
-No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes that I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick! :clap: :thumbsup:
+No datasheet was provided with the retail Maverick brand replacement ET-732 / 733 temperature probes that I bought through Amazon but I crossed my fingers and contacted Maverick Customer Service asking them if they would provide me a copy.  Much to my surprise, they sent me a scan of the thermistor datasheet which I imported into a spreadsheet:  the pdf copy of the datasheet can be found [here](https://github.com/cwgstreet/cloudSmoker/blob/6454d1040dfc533738b9f20584e6b3c86363ff8c/Hardware/Thermistor%20datasheet/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf).  Well done on excellent customer support, Maverick! :clap: :thumbsup:
 
 From the datasheet, we learn that Maverick uses a Semitek Ishizuka Electronics Corporation model GT-2 thermistor in these probes.  There are a couple items of note to be found in the datasheet
 
@@ -92,7 +92,7 @@ $$ \frac{1}{T} = A + B \ln(R) + C (\ln(R))^3 $$
 - **$R$**: Resistance in Ohms ($\Omega$)
 - **$A, B, C$**: Device-specific coefficients
 
-Given the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/main/Hardware/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) is available it is a simple matter of using an [online calculator](https://www.thinksrs.com/downloads/programs/therm%20calc/ntccalibrator/ntccalculator.html) to determine the Steinhart-Hart coefficients over the temperature range of interest.
+Given the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/6454d1040dfc533738b9f20584e6b3c86363ff8c/Hardware/Thermistor%20datasheet/Maverick%20ET-732%20-%20733%20(Semitec%20105GT-2%20Thermistor)%20datasheet.pdf) is available it is a simple matter of using an [online calculator](https://www.thinksrs.com/downloads/programs/therm%20calc/ntccalibrator/ntccalculator.html) to determine the Steinhart-Hart coefficients over the temperature range of interest.
 
 
 <p align="center">
