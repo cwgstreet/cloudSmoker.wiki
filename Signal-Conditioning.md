@@ -17,7 +17,7 @@ During the cloudSmoker2 technical review, it became apparent that the ver1 compo
 
 ## Technical Justification for revising component values to 10k Ohm / 1.0 uF:
 1. Input Loading Protection: The ADS1115 has finite input impedance. High series resistance (100k Ohm in cloudSmoker1) in the filter creates a voltage divider with the ADC's internal resistance, leading to significant temperature measurement offsets. Reducing the filter resistor to 10k Ohm minimizes this error.
-2. Thermal Noise Reduction: Higher resistance generates more Johnson (thermal) noise. Lowering the resistor to 10k Ohm keeps the noise floor lower in the sensitive quieter analog region of the pcb.
+2. Thermal Noise Reduction: Higher resistance generates more Johnson-Nyquist (thermal) noise. Lowering the resistor to 10k Ohm keeps the noise floor lower in the sensitive quieter analog region of the pcb.
 3. Sampling Stability: The ADS1115 multiplexer switches between meat probes. A 1.0 uF capacitor provides a much more stable voltage source for the ADC's internal sampling capacitor than a 0.1 uF capacitor, preventing "sag" during the measurement cycle.
 
 ## Layout Note
