@@ -1,6 +1,8 @@
 # Thermistor Front-End Design
 
-## Background: Ver1 to Ver2 Evolution
+## cloudSmoker1 (ver1)
+
+### Background: Thermistor Design Evolution
 
 In **cloudSmoker1**, the meat probe thermistor front-end was [deliberately optimised](V1-Design-Consideration_Thermistors-Module_optimisation) for a very specific use case: accurately detecting when a brisket reaches its “done” temperature (~95°C / 203°F).
 
@@ -73,23 +75,23 @@ The limitations only became obvious when the system is used more broadly:
 - Operating close to the supply rail increases sensitivity to noise and reference variation  
 - The behaviour is strongly skewed toward a narrow temperature band  
 
+
 This means the measurement effectiveness is much poorer for meats with lower finishing cooking temperatures (such as beef roast with a "done temperature" of 54°C). 
+
 ---
 
-## Ver2 Design Goals
+## cloudSmoker2
+### Ver2 Design Goals
 
-For Ver2, the goal shifts from a single-use optimisation to a more general-purpose measurement system.
-
-In practical terms:
+For cloudSmoker2, the design goal shifts from a single-use optimisation to a more general-purpose measurement system:
 
 1. Support a wider cooking range (~50°C to 95°C)  
 2. Improve resolution at lower temperatures  
 3. Make better use of the full ADC dynamic range  
 4. Keep the analog front-end simple and predictable  
 
----
 
-## Revised Bias Resistor Strategy
+### Revised Bias Resistor Strategy
 
 A useful rule of thumb for thermistor dividers is: **Maximum sensitivity occurs when the bias resistor is approximately equal to the thermistor resistance at the temperature of interest.**
 
@@ -103,9 +105,8 @@ With the [thermistor datasheet](https://github.com/cwgstreet/cloudSmoker/blob/ma
 
 That places the midpoint of interest (around $65\text{--}70^\circ\text{C}$) at roughly: **$R_{thermistor} \approx 120\text{ k}\Omega$**
 
----
 
-## Ver2 Bias Resistor Selection
+### cloudSmoker2 Bias Resistor Selection
 
 Based on that, the revised recommendation is:
 
@@ -115,7 +116,7 @@ Based on that, the revised recommendation is:
 
 ---
 
-## Resulting Behaviour (Ver2)
+### Resulting Behaviour (cloudSmoker2)
 
 With a **$120\text{ k}\Omega$** bias resistor (3.3V system), the voltage distribution becomes much more balanced:
 
@@ -126,11 +127,11 @@ With a **$120\text{ k}\Omega$** bias resistor (3.3V system), the voltage distrib
 | $70^\circ\text{C}$ | $\approx 1.6\text{V}$ |
 | $95^\circ\text{C}$ | $\approx 1.0\text{V}$ |
 
-This gives close to **$1.9\text{V}$ of usable range**, compared to ~0.5V in Ver1.
+This gives close to **$1.9\text{V}$ of usable range**, compared to ~0.5V in Ver1, cloudSmoker1.
 
 ---
 
-## Voltage vs Temperature (Ver2)
+## Voltage vs Temperature (cloudSmoker2)
 
 | Temp (°C) | Voltage (V) |
 |-----------|------------|
@@ -162,7 +163,7 @@ This gives close to **$1.9\text{V}$ of usable range**, compared to ~0.5V in Ver1
 
 ---
 
-## Results: Ver2 vs Ver1 Comparison
+## Results: cloudSmoker2 vs cloudSmoker1 Comparison
 
 Improvement over Ver1:
 
