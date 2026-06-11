@@ -1,16 +1,20 @@
 # cloudSmoker_v2 Modernisation Opportunities
 
 ## Overview
-Modernisation will focus on the three pillars of Efficiency, Observability, and Resilience.
+Modernisation focuses on the three pillars of Efficiency, Observability, and Resilience.
 * Hardware 
-   * Connectivity
    * Measurement expansion to four probes
    * Measurement Precision & Accuracy
+   * Connectivity
    * User Interface
 
 <br>
 
-* Firmware streamlining & improvements
+* Design for fabrication & assembly
+   * 4 layer PCB
+   * outsourced board assembly
+   * custom designed 3D printed enclosure
+   * Firmware streamlining & improvements
 
 <br>
 
@@ -20,8 +24,5 @@ Modernisation will focus on the three pillars of Efficiency, Observability, and 
 
 <br>
 
-* Design for fabrication & assembly
-   * 4 layer PCB
-   * outsourced board assembly
-   * custom designed 3D printed enclosure
+
 
