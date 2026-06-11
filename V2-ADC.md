@@ -1,12 +1,14 @@
-# ADC Design Improvements (Ver1 to Ver2)
+# ADC Selection
 
 ## Overview
 
-In cloudSmoker_ver1, temperature measurement was performed using an ADS1015, a 12-bit I2C ADC.  In practice, this worked adequately in combination with filtering and oversampling.  However, the Ver2 upgrade review identified some ADC limitations - particularly when combined with the Ver1 high impedance thermistor and the bias strategy:
+In cloudSmoker1, temperature measurement was performed using an ADS1015, a 12-bit I2C ADC.  In practice, this worked adequately in combination with filtering and oversampling.  However, the Ver2 upgrade review identified some ADC limitations, particularly when combined with the Ver1 high impedance thermistor and the bias strategy:
 - A compressed voltage range (from the bias resistor choice)
 - Lower ADC resolution
 
 This combination resulted in reduced effective resolution at lower temperatures.
+
+## cloudSmoker1 
 
 ### Ver1 Implementation
 
@@ -35,20 +37,21 @@ To improve measurement quality, Ver1 implemented:
 - Median filtering  
 - Analog low-pass filtering (~16 Hz)  
 
-While helping significantly, in hindsight, these improvements did not fully compensate for the limited dynamic range.
+While helping significantly, in hindsight, these improvements could not fully compensate for the limited dynamic range.
 
 ---
 
+
+## cloudSmoker2 
 ### Ver2 Design Goals
 
-For Ver2, the ADC design goals are:
+For cloudSmoker2, the ADC design goals are:
 
-- Increase effective resolution across the full temperature range  
+- Increase effective resolution across the full temperature range, particularly lower temperatures  
 - Better match ADC range to sensor output  
 - Reduce reliance on aggressive filtering  
 - Maintain simple integration (I2C preferred)  
 
----
 
 ## ADC Selection
 
@@ -87,8 +90,7 @@ Approximate effective resolution:
 | Ver1 (9k + ADS1015) | ~5–10 |
 | Ver2 (150k + ADS1115) | ~40–80 |
 | Ver2 + PGA | ~100–300 |
-
----
+=---
 
 ### Programmable Gain Amplifier (PGA)
 
@@ -96,6 +98,7 @@ The ADS1115 includes a programmable gain amplifier which allows the input range 
 
 ### Benefits
 
+The entire point of optimising the bias resistor is that the thermistor performance curve is not linear but "S shaped" where resolution is reduced away from the optimal bias resistor point.  This alone makes a good argument for PGA implementation on measurement shoulders.  Selective employment of the PGA should lead to:
 - Increased resolution when measuring lower voltages  
 - Better utilisation of ADC range  
 
@@ -111,7 +114,7 @@ The ADS1115 includes a programmable gain amplifier which allows the input range 
 
 ### Design Decision
 
-While considered optional, PGA will be employed in Ver2.
+Althugh considered optional, PGA will be employed in cloudSmoker2.
 
 The combination of:
 - Improved bias resistor selection  
