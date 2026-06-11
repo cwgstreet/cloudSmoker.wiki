@@ -2,7 +2,7 @@
 
 ## Background: Ver1 to Ver2 Evolution
 
-In **cloudSmoker Ver1**, the meat probe thermistor front-end was [deliberately optimised](V1-Design-Consideration_Thermistors-Module_optimisation) for a very specific use case: accurately detecting when a brisket reaches its “done” temperature (~95°C / 203°F).
+In **cloudSmoker1**, the meat probe thermistor front-end was [deliberately optimised](V1-Design-Consideration_Thermistors-Module_optimisation) for a very specific use case: accurately detecting when a brisket reaches its “done” temperature (~95°C / 203°F).
 
 The probes used (Maverick ET-732 / ET-733) contain a **Semitec 105GT-2 thermistor** with a nominal resistance of **1 MΩ at 25°C** and a relatively high **β ≈ 4608 K**. That higher beta value means the resistance drops off more steeply with temperature than many common thermistors, which has a noticeable impact on how the divider behaves.
 
