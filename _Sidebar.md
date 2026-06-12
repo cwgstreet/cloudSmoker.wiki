@@ -1,4 +1,4 @@
-<img src="https://github.com/cwgstreet/cloudSmoker/blob/118f41f30cb55e6f1fae930d72be0eb3ef870305/Images/CloudSmoker2%20graphic.png?raw=true" width="75%" alt="CloudSmoker2 Graphic">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/118f41f30cb55e6f1fae930d72be0eb3ef870305/Images/CloudSmoker2%20graphic.png?raw=true" width="100%" alt="CloudSmoker2 Graphic">
 
 ### Project Wiki Navigation
 
