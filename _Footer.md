@@ -3,7 +3,7 @@
 
 
 
-### cloudSmoker BBQ Temperature Monitor &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;    GPLv3 / CC BY-NC-SA 4.0 Licences
+### cloudSmoker BBQ Temperature Monitor &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp;    Licences: GPLv3 / CC BY-NC-SA 4.0 
 
 ---
 
