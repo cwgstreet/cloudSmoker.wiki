@@ -182,9 +182,23 @@ robustness | ⚠️ moderate | ✅ better
 
 
 
-
-
 | <img width="700" src="https://github.com/cwgstreet/cloudSmoker/blob/226bc7703ad1b60892b3955b25df5ef708e3e787/Images/Ver2-vs-Ver1-voltage-temp-comparison.png">|
 | :---: |
 | Voltage vs Temperature Comparison between cloudSmoker Versions with Different Bias Resistor Selection |
 
+## ADC Pinout
+
+Pinout for U6 (ADS1115IRUGR):
+
+| Pin number | Pin name  | Pin net      |
+|:------------:|-----------|--------------|
+| 10| SCL| I2C\_SCL\_5V|
+| 9          | SDA       | I2C\_SDA\_5V |
+| 8          | VDD       | +5V          |
+| 7          | AIN3      | MEAT3        |
+| 6          | AIN2      | MEAT2        |
+| 5          | AIN1      | MEAT1        |
+| 4          | AIN0      | PIT          |
+| 3          | GND       | GND          |
+| 2          | ALERT/RDY | NC           |
+| 1          | ADDR      | GND          |
