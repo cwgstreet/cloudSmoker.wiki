@@ -2,17 +2,17 @@
 
 ## Background: Design Evolution
 
-For **cloudSmoker1**, the thermistor front-end design was [tuned directly](https://github.com/cwgstreet/cloudSmoker/wiki/V1-Design-Consideration_Thermistors-Module_optimisation) for how a barbecue smoker is actually operated. At the time, the overarching goal was simple: get a clean, confident reading exactly when the cook was hit or maintaining a specific band. For the meat probe, that meant tracking around **95°C (203°F)** for a brisket. For the pit probe, it meant stabilizing a low-and-slow profile around **110–130°C (225–250°F)**. This is illustrated in the plot below.
+For **cloudSmoker1**, the thermistor front-end design was [tuned directly](https://github.com/cwgstreet/cloudSmoker/wiki/V1-Design-Consideration_Thermistors-Module_optimisation) for barbecue smoker operations. During the initial cloudSmoker1 design, the overarching goal was simple: get a clean, confident reading exactly when the cook was hit or maintaining a specific band. For the meat probe, that meant tracking around **95°C (203°F)** for a brisket. For the pit probe, it meant stabilizing a low-and-slow profile around **110–130°C (225–250°F)**. This is illustrated in the plot below.
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Maverick%20probes%20volt%20div%20sensitivity%20optimised.png?raw=true" width="70%">
 
-Although this approach optimised measurement accuracy at the target "brisket done" temperature, it also led to accuracy trade-offs at lower temperatures, both as the brisket went through its cook or if alternative meat cuts (with lower meat done temps) were cooked.   What wasn’t fully appreciated during the cloudSmoker1 design was how dramatically the choice of the voltage divider's bias resistor shapes the **entire behavior of the curve** and too much emphasis was placed on greatest accuracy at the final target temperature. The cloudSmoker2 design revisits this with the benefit of hindsight, a better grasp of the real-world trade-offs, and a broader design intent: **Support a wider variety of low-temp and high-temp cooking styles while making much better use of the ADC's full dynamic range.**
+Although this approach optimised measurement accuracy at the target "brisket done" temperature, it also led to accuracy trade-offs at lower temperatures, both as the brisket went through its cook or if alternative meat cuts (with lower meat done temps) were cooked.   What wasn’t fully appreciated during the cloudSmoker1 design was how dramatically the choice of the voltage divider's bias resistor shapes the **entire behavior of the curve** and too much emphasis was placed on greatest accuracy at the final target temperature. The cloudSmoker2 design revisits this with a broader design intent: **Support a wider variety of low-temp and high-temp cooking styles while making much better use of the ADC's full dynamic range.**
 
 ---
 
 ## The Thermistor Profile
 
-The Maverick ET-732 / ET-733 probes utilize a high-quality **Semitec 105GT-2 thermistor**. Unlike more common 10kΩ retail temperature probes, this component has unique characteristics that complicate broad-range scaling:
+The Maverick ET-732 / ET-733 probes utilize a high-quality **Semitec 105GT-2 thermistor**. Unlike more common 10kΩ retail temperature probes, this component has some advantages (extremely low current draw, low self heating) but also several unique characteristics that complicate broad-range scaling:
 * **R₂₅ = 1,000 kΩ (1 MΩ)** — an exceptionally high baseline resistance at room temperature.
 * **β ≈ 4608 K** — a high beta value, which creates an aggressively steep exponential resistance drop as things heat up.
 
@@ -30,9 +30,9 @@ Because the resistance drops by orders of magnitude across the cooking window, t
 
 ---
 
-## Lessons from cloudSmoker1 
+## cloudSmoker1 Lessons
 
-### cloudSmoker1 Implementation:
+### cloudSmoker1 Bias Resistor Implementation:
 * **Meat Probe Channel:** 75 kΩ (1%) fixed bias resistor.
 * **Pit Probe Channel:** 9.09 kΩ (1%) fixed bias resistor.
 
@@ -45,7 +45,7 @@ The **Pit Probe (75 kΩ)** design was focused on the typical pit temperature tar
 
 This choice meant accepting lower raw voltage sensitivity inside the active pit range, but it bough a smooth, flattened, and highly linear response curve through the target temperature band; eg an engineering compromise to swap maximum possible $dV/dT$ sensitivity for smoother control loop predictability. 
 
-### cloudSmoker1 limitations
+### cloudSmoker1 Limitations
 As the project evolved to handle a wider scope of cooking profiles (such as tracking low-temperature beef roasts that finished down around **50–60°C**, much lower than brisket done temps of ~90°C), the drawbacks of the split cloudSmoker1 bias resistor configuration became evident:
 1. Low-temperature cooks suffered from a noticeable lack of analog resolution.
 2. The ADC's full dynamic window was poorly utilized, leading to flat voltage clipping across long stretches of the scale.
@@ -57,7 +57,7 @@ As the project evolved to handle a wider scope of cooking profiles (such as trac
 
 Maximum analog sensitivity across a voltage divider occurs when the value of the fixed bias resistor is equal to the resistance of the thermistor at the specific temperature you care about most ($R_{bias} \approx R_{ntc}$). 
 
-Instead of choosing a narrow target or forcing a compromised control profile like in cloudSmoker1, cloudSmoker2 aims to employ a more balanced, high-resolution approach across the full breadth of the cooking envelope. 
+Instead of choosing a narrow target or forcing a compromised control profile like in cloudSmoker1, cloudSmoker2 aims to deploy a more balanced, high-resolution approach across the full breadth of the cooking envelope. 
 
 ### Met Probe(s) Bias Resistor Selection
 
@@ -82,14 +82,13 @@ Based on this design review, it was decided not to continue the ver1 approach of
 
 ## ADC Voltage
 
-The cloudSmoker2 design has dual 3V3 and 5V power rails but it is more optimal to power the ADC with the 5V rail for increased measurement resolution.  The trade off is that the ADS1115 I2C signals must be level shifted before reaching the 5V intolerant ESP32 microcontroller.
+The cloudSmoker2 design has both dual 3V3 and 5V power rails available but powering the ADC with the 5V rail provides increased measurement resolution (greater mv/ADC reading).  The trade off is that the ADS1115 I2C signals must be voltage level shifted before reaching the 5V intolerant ESP32 microcontroller.
 
-]
-The unified 120 kΩ hardware layout running on a **5.0V system rail**, the voltage division behaves beautifully across the ADC inputs:
+Using an unified 120 kΩ hardware layout running on a **5.0V system rail**, the voltage division behaves well across the ADC inputs:
 
 $$\text{V}_{out} = 5.0\text{V} \times \left( \frac{R_{ntc}}{R_{bias} + R_{ntc}} \right)$$
 
-| Temperature | $R_{ntc}$ Value | $V_{out}$ (Assuming 5.0V ADC Rail) |
+| Temperature | $R_{ntc}$ Value | $V_{out}$ (5.0V ADC Rail) |
 | :---: | :---: | :---: |
 | **25°C** | 1,000 kΩ | ~4.46 V |
 | **54°C** | 240 kΩ | ~3.33 V |
@@ -97,8 +96,8 @@ $$\text{V}_{out} = 5.0\text{V} \times \left( \frac{R_{ntc}}{R_{bias} + R_{ntc}} 
 | **95°C** | 50 kΩ | ~1.47 V |
 | **130°C** | 25 kΩ | ~0.86 V |
 
-### Performance Breakthroughs
-* **Dynamic Range Maximization:** We now utilize a vast **~2.5V swing** across the active cooking range, compared to the cramped fractions of a volt seen in V1's worst-case profiles.
+### Performance Improvements
+* **Dynamic Range Maximization:** the device now utilises a larger **~2.5V swing** across the active cooking range, compared to the cramped fractions of a volt seen in V1's worst-case profiles.
 * **Hardware Harmonization:** All analog channels on the PCB are completely identical. Any probe jack can handle a pit or meat probe interchangeably, with scaling handled cleanly and uniformly by the core firmware.
 
 ---
@@ -116,10 +115,3 @@ $$\text{V}_{out} = 5.0\text{V} \times \left( \frac{R_{ntc}}{R_{bias} + R_{ntc}} 
 
 ---
 
-## Final Design Position
-
-Ver2 adopts **a single, high-precision 120 kΩ resistor across all thermistor channels**. 
-
-Revisiting the layout wasn't about trying to improve raw system math accuracy—with a modern external ADC and solid firmware filtering, any of these setups can compute a number. Instead, selecting 120 kΩ is about choosing exactly where to drop our real-world resolution. This layout simplifies the PCB routing, unifies the firmware scaling engine, and opens up the full dynamic scale of the ADC exactly where the physics of the cook demand it most.
-
----
