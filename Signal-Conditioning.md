@@ -22,3 +22,13 @@ During the cloudSmoker2 technical review, it became apparent that the ver1 compo
 
 ## Layout Note
 The RF Filter, particularly the **1.0 uF capacitor** should be placed as physically close to the ADS1115 input pins (AIN0, AIN1, AIN2, AIN3) as possible to ensure maximum filtering efficiency.
+
+---
+
+> [!NOTE]
+> **Component Substitution: Low-Pass Filter Modification**
+>
+> Due to a JLCPCB parts shortfall during the cloudSmoker2 (Ver2f) board assembly run, the analog signal conditioning low-pass filter resistors were changed from **10kΩ** to **9.1kΩ** (0603). 
+> * **Original Cutoff Frequency ($f_c$):** 15.9 Hz
+> * **New Cutoff Frequency ($f_c$):** 17.5 Hz
+> * **Impact:** Minor 1.6 Hz shift. High-frequency noise rejection remains excellent for the ADS1115 ADC, and no firmware averaging changes are required.
