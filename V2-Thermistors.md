@@ -182,8 +182,6 @@ robustness | ⚠️ moderate | ✅ better
 
 
 
-
-
 | <img width="700" src="https://github.com/cwgstreet/cloudSmoker/blob/226bc7703ad1b60892b3955b25df5ef708e3e787/Images/Ver2-vs-Ver1-voltage-temp-comparison.png">|
 | :---: |
 | Voltage vs Temperature Comparison between cloudSmoker Versions with Different Bias Resistor Selection |

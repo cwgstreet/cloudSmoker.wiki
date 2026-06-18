@@ -160,4 +160,22 @@ Upgrading the ADC from the 12-bit ADS1015 to a 16-bit ADS1115 provides a meaning
 
 Combined with the revised thermistor bias strategy, this results in a significantly more capable and balanced measurement system.
 
+## ADC Pinout
+
+Pinout for U6 (ADS1115IRUGR):
+
+| Pin number | Pin name  | Pin net      |
+|:------------:|-----------|--------------|
+| 10| SCL| I2C\_SCL\_5V|
+| 9          | SDA       | I2C\_SDA\_5V |
+| 8          | VDD       | +5V          |
+| 7          | AIN3      | MEAT3        |
+| 6          | AIN2      | MEAT2        |
+| 5          | AIN1      | MEAT1        |
+| 4          | AIN0      | PIT          |
+| 3          | GND       | GND          |
+| 2          | ALERT/RDY | NC           |
+| 1          | ADDR      | GND          |
+
+
 

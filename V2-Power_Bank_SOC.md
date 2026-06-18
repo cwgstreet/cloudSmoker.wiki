@@ -31,7 +31,7 @@ The INA226 measures voltage through a shunt resistor that has low thermal drift 
 Based on available basic JLCPCB parts and datasheet analysis, a suitable 100 mOhm shunt resistor was selected in a large 2512 package which helps minimise thermal drift. 
 
 #### Voltage / Current analysis
-The TI datasheet specifies a maximum shunt input voltage of 81.92 mV.  As such, the maximum measurable current is 81.92mV/100 mOhm = 8.19 mA which is well above the peak 450mA [estimated for this board](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Power_regulation).
+The TI datasheet specifies a maximum shunt input voltage of 81.92 mV.  As such, the maximum measurable current is 81.92mV/0.1 Ohm = 819.2 mA which is well above the peak 450mA [estimated for this board](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Power_regulation).
 
 
 ####  Power Dissipation 

@@ -1,6 +1,9 @@
-# cloudSmoker BBQ Temperature Monitor - Version 2
+# cloudSmoker2 BBQ Temperature Monitor - Version 2
 
-[![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE)
+[![GPLv3](https://img.shields.io/badge/Firmware-GPLv3-blue?logo=gnu&style=flat-square)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/Hardware-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/Enclosure-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 
 # :construction: **Under Development**
 
@@ -11,9 +14,9 @@
 
 The **cloudSmoker** is a WiFi-enabled barbeque temperature monitor designed to take the guesswork out of low-and-slow cooks. 
 
-Building on the reliable foundation of the original 2022 release, Version 2 modernises the platform with a focus on precision, expanded capabilities, and a more comprehensive hardware design.
+Building on the reliable foundation of the original cloudSmoker1 2022 release, Version 2 modernises the platform with a focus on precision, expanded capabilities, and a more comprehensive hardware design.
 
-### What’s New in V2
+### What’s New in cloudSmoker2
 *   **Expanded Monitoring:** Now supports up to four temperature probes for lager cooks.
 *   **Enhanced Precision:** Improved measurement accuracy and response via higher-resolution ADC, optimised bias resistor selection plus improved filtering and ADC management.
 *   **Modern Hardware:** Upgraded to a contemporary microcontroller, a refreshed display, and a custom 3D-printed enclosure.
