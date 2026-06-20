@@ -6,7 +6,7 @@ Datasheets are available through JLCPCB by searching on the part number or just 
 
 ---
 
-# PCB Assembly BOM (JLCPCB)
+## PCB Assembly BOM (JLCPCB)
 
 The following components are supplied and assembled by JLCPCB.
 
@@ -44,7 +44,7 @@ The following components are supplied and assembled by JLCPCB.
 
 ---
 
-# Builder-Supplied Parts
+## Builder-Supplied Parts
 
 The following components are **not supplied by JLCPCB assembly** and must be sourced separately.
 
@@ -62,9 +62,9 @@ The following components are **not supplied by JLCPCB assembly** and must be sou
 
 ---
 
-# Major Functional Blocks
+## Major Functional Blocks
 
-## ESP32-C3 Microcontroller
+### ESP32-C3 Microcontroller
 
 The ESP32-C3-WROOM-02U provides:
 
@@ -74,7 +74,7 @@ The ESP32-C3-WROOM-02U provides:
 - Web server functionality
 - Communication with peripheral devices via I²C
 
-## Thermistor Measurement System
+### Thermistor Measurement System
 
 The temperature sensing subsystem consists of:
 
@@ -88,7 +88,7 @@ The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ 
 :warning: 
 **Do not substitute a lower impedance thermistor, for example, 100k ohm / 10k ohm for the design 1 Mohm thermistor temperature probe!**  Temperature probe substitution requires redesign of bias resistors and firmware revisions.
 
-## Power System
+### Power System
 
 The power subsystem consists of:
 
@@ -100,7 +100,7 @@ The power subsystem consists of:
 
 This arrangement provides both low-noise analogue performance and detailed power monitoring.
 
-## User Interface
+### User Interface
 
 The board provides:
 
