@@ -1,37 +1,112 @@
-# cloudSmoker Ver2 Parts List
+# cloudSmoker2 (Ver2f) Parts List
 
-From project conception, cloudSmoker-Ver2 was designed  to utilise [**JLBPCB**](https://jlcpcb.com/) board fabrication **and** assembly services.  Consequently, part design selection was influenced by JLCPCB current part availability and cost, where (lower cost) _basic parts_ were preferred over _extended parts_ (which attract a USD3 handling fee) and consignment parts were avoided.
+cloudSmoker2 was designed around JLCPCB PCB fabrication and assembly services. Component selection was strongly influenced by JLCPCB part availability and assembly costs. Where practical, JLCPCB "Basic" parts were preferred over "Extended" parts to minimise assembly fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.
 
-In practice, this involved identifying ideal components based upon design criteria and then iteratively investigating substitute components that met design criteria.  
-
-<br>
-
-**JLBPCB Components:**
-|Module |Component|Part| JLCPCB Part Number| Quantity |Cost (USD)| Datasheet
-|---------|----|-------------------|:-------:|:-----:|-----:|------|
-|**Microprocessor / Wireless**|Microcontroller|ESP32-C3-WROOM-02U| C2926676|1| $|   [Esperiff](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Capacitor| Tantalum | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Capacitor| Ceramic| Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Resistors| xx ohm x%/xV | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|**USB-C**|aaa|bbb| Cxxx|1| $|   [source](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Capacitor| xxx | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Resistor| xxx | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |ESD| xxx | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Diode| xxx | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|**Power**|aaa|bbb| Cxxx|1| $|   [source](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Capacitor| xxx | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|**ADC**|aaa|bbb| Cxxx|2| $|   [source](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Capacitor| xxx | Cxxx|1| $|   [xxx](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-
-<br>
-<br>
+Datasheets are available through JLCPCB by searching on the part number or just perform a general search on the component name.
 
 ---
 
-**Off-board Components:**
-|Module |Component|Part| Source| Quantity |Cost (USD)| Datasheet
-|---------|----|-------------------|:-------:|:-----:|-----:|------|
-**Microprocessor / Wireless**|Antenna|xxx| xxx |1| $|   [Source](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Microcontroller|ESP32-C3-WROOM-02U| C2926676|1| $|   [Esperiff](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-**Display & Input**|xx Display|xxx| xxx |1| $|   [Source](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
-|  |Rotary Encoder|KY-40|   [Esperiff](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf)  |
+# PCB Assembly BOM (JLCPCB)
+
+The following components are supplied and assembled by JLCPCB.
+
+- [ ] TODO: Fix component functions below
+- [X] TODO: Fix Builder Supplied parts table below
+
+| Function | Component | Part Number | JLCPCB Part No. | Qty |
+|----------|----------|----------|----------|-----:|
+| Microcontroller | ESP32-C3 Wi-Fi / BLE Module | ESP32-C3-WROOM-02U-N4 | C2926676 | 1 |
+| External ADC | ADS1115 16-bit ADC | ADS1115IRUGR | C2651328 | 1 |
+| Power Monitor | INA226 Current / Voltage Monitor | INA226AIDGSR | C49851 | 1 |
+| 3.3 V Regulator | TLV76733 LDO | TLV76733DGNR | C2873382 | 1 |
+| USB-C Connector | USB-C Receptacle | GT-USB-7010ASV | C2988369 | 1 |
+| ESD Protection | USB / I/O ESD Array | SRV05-4-P-T7 | C85364 | 2 |
+| I²C Level Shifter | N-MOSFET | BSS138 | C7420339 | 2 |
+| Thermistor Bias | 120 kΩ 0.1% Resistor | PTFR0603B120KP9 | C351687 | 4 |
+| Current Sense | 100 mΩ Shunt Resistor | RLP25FEER100 | C160587 | 1 |
+| USB-C CC Resistors | 5.1 kΩ Resistor | 0603WAF5101T5E | C23186 | 4 |
+| I²C Pull-Up | 2.2 kΩ Resistor | 0603WAF2201T5E | C4190 | 1 |
+| Logic Pull-Ups/ Low pass filter | 10 kΩ Resistor | 0603WAF1002T5E | C25804 | 9 |
+| LED Current Limit | 1 kΩ Resistor | 0603WAF1001T5E | C21190 | 1 |
+| Series Protection | 22 Ω Resistor | 0603WAF220JT5E | C23345 | 5 |
+| Series Protection | 10 Ω Resistor | 0603WAF100JT5E | C22859 | 2 |
+| Current Sense Interface | 100 Ω Resistor | 0603WAF1000T5E | C22775 | 1 |
+| Configuration Link | 0 Ω Jumper | 0603WAF0000T5E | C21189 | 1 |
+| Decoupling | 100 nF Capacitor | CC0603KRX7R9BB104 | C14663 | 3 |
+| Signal Filtering | 470 nF Capacitor | CC0603KRX7R9BB474 | C1623 | 2 |
+| Decoupling | 1 µF Capacitor | CL10A105KB8NNNC | C15849 | 6 |
+| Bulk Decoupling | 2.2 µF Capacitor | CL10A225KO8NNNC | C23630 | 1 |
+| Bulk Decoupling | 10 µF Capacitor | CL21A106KAYNNNE | C15850 | 1 |
+| User Button | Tactile Pushbutton | TS-1187A-B-A-B | C318884 | 2 |
+| Status LED | Red LED | KT-0603R | C2286 | 1 |
+| Status LED | White LED | 0603 White LED | C2290 | 1 |
+| Status LED | Yellow LED | FC-1608YXK-585F08 | C89811 | 1 |
+
+---
+
+# Builder-Supplied Parts
+
+The following components are **not supplied by JLCPCB assembly** and must be sourced separately.
+
+| Component | Notes |
+|------------|------------|
+| Temperature Probes | Maverick ET-732 / ET-733 compatible probes :warning: **probes must be based on 1 M ohm thermistor** |
+| Probe Input Jacks | 2.5 mm panel or PCB-mounted audio jacks |
+| External Wi-Fi Antenna | U.FL compatible antenna |
+| USB Cable | USB-A to USB-C or USB-C to USB-C |
+| Power Source | USB power bank (suggest 5-10,000 mAh) or USB power supply |
+| Enclosure | User selected - custom 3D printed PTEG enclosure design provided |
+| Display |GC9A01 Driver IC 1.28" TFT, 240×240px Resolution, RGB Colors: 65K/262K, 4-wire SPI :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone; select carefully as most Chinese clones are not 3.3-5V compatible!)** |
+| Rotary Encoder / Switch | EC11 based module |
+| Mounting Hardware | M3 Screws, inserts, spacers, standoffs as required |
+
+---
+
+# Major Functional Blocks
+
+## ESP32-C3 Microcontroller
+
+The ESP32-C3-WROOM-02U provides:
+
+- Wi-Fi connectivity
+- Bluetooth LE connectivity
+- Main application processing
+- Web server functionality
+- Communication with peripheral devices via I²C
+
+## Thermistor Measurement System
+
+The temperature sensing subsystem consists of:
+
+- ADS1115 16-bit ADC
+- Four precision 120 kΩ bias resistors
+- RC input filtering
+- High-impedance probe interfaces
+
+The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ Semitec 105GT-2 thermistor.  
+
+:warning: 
+**Do not substitute a lower impedance thermistor, for example, 100k ohm / 10k ohm for the design 1 Mohm thermistor temperature probe!**  Temperature probe substitution requires redesign of bias resistors and firmware revisions.
+
+## Power System
+
+The power subsystem consists of:
+
+- USB-C power input
+- TLV76733 low-noise 3.3 V regulator
+- INA226 current and voltage monitor
+- 100 mΩ current shunt resistor
+- ESD protection circuitry
+
+This arrangement provides both low-noise analogue performance and detailed power monitoring.
+
+## User Interface
+
+The board provides:
+
+- Display:  GC9A01 1.28" Round TFT 
+- EC11 Rotary Encoder / Switch module
+- Two push buttons
+- Red, white and yellow status LEDs
+- Browser-based Wi-Fi user interface
+
