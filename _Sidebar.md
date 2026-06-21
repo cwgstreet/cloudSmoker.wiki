@@ -2,6 +2,9 @@
 
 ### Project Wiki Navigation
 
+
+# :construction: **cloudSmoker2 Under Development**
+
 ## 🚀 Version 2 (Current) :new:
 * [**cloudSmoker-Ver2 Overview**](Home)
 * [**Modernisation Opportunities**](V2-Moderisation-Opportunities)
