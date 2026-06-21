@@ -1,15 +1,15 @@
-Note: AI generated recommendations after lengthy discussion:
+:warning:  Note: AI generated recommendations after lengthy collaboration:
 
-# cloudSmoker_v2 — PCB Placement & Routing Strategy Summary
+# cloudSmoker2 — PCB Layout Placement & Routing Strategy 
 
 ## Primary Layout Goals
+Determine optimised ESP32 pinout to:
 
 1. Keep high-impedance analog circuitry quiet
 2. Keep SPI / USB / RF current loops compact
 3. Maintain uninterrupted return-current paths
 4. Minimise coupling between SPI display and thermistor ADC inputs
-5. Respect ESP32 antenna keepout constraints
-6. Minimise routing congestion around ESP32 fanout
+5. Minimise routing congestion around ESP32 fanout
 
 ---
 
@@ -31,23 +31,17 @@ Note: AI generated recommendations after lengthy discussion:
 - Antenna/U.FL facing top board edge
 - GPIO orientation aligned with functional regions
 
-## Antenna Keepout Rules
-- No copper under antenna
-- No traces under antenna
-- No ground pours under antenna
-- No thermistor traces under antenna
-- No SPI routing beneath antenna region
-- Prefer keepout on all layers
+
 
 ---
 
-# Upper Right — USB-C / ESD / Debug Region
+# Upper Right — USB-C / ESD / UART Debug Region
 
 ## Place Here
 - USB-C connector
 - SRV05 USB ESD protection
 - CC resistors
-- Debug header
+- UART Debug header
 - Optional USB test access
 
 ## Layout Notes
@@ -71,7 +65,7 @@ Note: AI generated recommendations after lengthy discussion:
 - Encoder connector
 - Optional display ESD
 
-## SPI GPIO Cluster
+## SPI GPIO Cluster (see 
 | GPIO | Function |
 |---|---|
 | GPIO6 | SPI_SCK |
@@ -80,6 +74,8 @@ Note: AI generated recommendations after lengthy discussion:
 | GPIO9 | DISP_RST |
 | GPIO10 | DISP_DC |
 | GPIO4 | DISP_BL |
+
+:warning: [**Final Pinout here**](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Micontroller-Pin-Out)
 
 ## Layout Notes
 - Place 47Ω series resistors close to ESP32
@@ -170,7 +166,7 @@ Do not:
 
 ---
 
-# Encoder Placement
+# Encoder Header Placement
 
 ## Recommended Region
 - Upper-left or left-centre
