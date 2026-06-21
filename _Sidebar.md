@@ -5,7 +5,7 @@
 ## 🚀 Version 2 (Current) :new:
 * [**cloudSmoker-Ver2 Overview**](Home)
 * [**Modernisation Opportunities**](V2-Moderisation-Opportunities)
-* [**Coding Overview**](V2-Coding)
+* [**Parking Lot**](V2-Coding)
 
 ### 🔌 Hardware Architecture
 * [**Hardware Overview**](Hardware-Overview)
