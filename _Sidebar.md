@@ -32,9 +32,9 @@
 ### 🗺️ Board Layout & Manufacturing
 * [**Board Design Overview**](V2-board-design)
     * [Schematic](V2-Schematic)
+    * [Board Layout Concept](V2-conceptual-board-layout)
     * [PCB](V2-PCB)
     * [Conceptual Routing](V2-conceptual-layout)
-    * [Physical Board Layout](V2-conceptual-board-layout)
 
 ---
 
