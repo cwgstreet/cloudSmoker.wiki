@@ -46,9 +46,8 @@
 *  :iphone:[**Software**](V2-software)
     * [Backend Stack](V2-backend_stack)
 
-### 💻 Enclosure
-* [**Firmware**](V2-firmware)
-    * [State Machine Structure](V2-SM_structure)
+###  :printer:Enclosure
+* :triangular_ruler:[**CAD Design**](V2-firmware)
 
 ---
 
