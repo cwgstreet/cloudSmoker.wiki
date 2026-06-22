@@ -38,12 +38,17 @@
     * [Manufacturing](V2-manufacturing)
 
 ### 💻 Code
-* [**Firmware**](V2-firmware)
+* :hammer_and_wrench:[**Firmware**](V2-firmware)
     * [State Machine Structure](V2-SM_structure)
     * [Unit Tests](V2-unit_tests)
     * [OTA Firmware Updates](V2-OTA)
     * [Debug Mode](V2-debug_mode)
-* [**Software**](V2-software)
+*  :iphone:[**Software**](V2-software)
+    * [Backend Stack](V2-backend_stack)
+
+### 💻 Enclosure
+* [**Firmware**](V2-firmware)
+    * [State Machine Structure](V2-SM_structure)
 
 ---
 
