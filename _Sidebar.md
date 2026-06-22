@@ -16,7 +16,7 @@
     * [Design Block Diagram](V2-Design-Block-Diagram)
     * [Parts-List](V2-Parts-List)
 * 🔋 [**Power System**](V2-Power)
-    * [Power Regulation](V2-Power_regulation)
+    * [Power Budget](V2-Power_regulation)
     * [Power Bank State of Charge](V2-Power_Bank_SOC)
 * 🧠 [**Microcontroller**](V2-Microcontroller)
     * [Pin Out Table](V2-Micontroller-Pin-Out)
