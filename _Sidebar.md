@@ -28,13 +28,22 @@
 * 🎛️ [**Peripherals & Bus**](V2-ADC)
     * [ADC Integration](V2-ADC)
     * [I2C Design & Level Shifting](V2-I2C_level_shifting)
+    * [User Interface](V2-user_interface)
 
 ### 🗺️ Board Layout & Manufacturing
 * [**Board Design Overview**](V2-board-design)
     * [Schematic](V2-Schematic)
     * [Board Layout Concept](V2-conceptual-board-layout)
     * [PCB](V2-PCB)
-    * [Conceptual Routing](V2-conceptual-layout)
+    * [Manufacturing](V2-manufacturing)
+
+### 💻 Code
+* [**Firmware**](V2-firmware)
+    * [State Machine Structure](V2-SM_structure)
+    * [Unit Tests](V2-unit_tests)
+    * [OTA Firmware Updates](V2-OTA)
+    * [Debug Mode](V2-debug_mode)
+* [**Software**](V2-software)
 
 ---
 
