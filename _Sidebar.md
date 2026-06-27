@@ -34,6 +34,7 @@
 * [**Board Design Overview**](V2-board-design)
     * [Schematic](V2-Schematic)
     * [Board Layout Concept](V2-conceptual-board-layout)
+    * [breadboard](V2-breadboard)
     * [PCB](V2-PCB)
     * [Manufacturing](V2-manufacturing)
 
