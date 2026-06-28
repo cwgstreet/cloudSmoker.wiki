@@ -23,9 +23,9 @@ I don't have the exact parts available that are on my cloudSmoker2 board but I a
 | **Display** | **GND** (Power Ground) | **GND** | Row 53, Col A | Row 53, Col B to E |
 | **Display** | **CS** (Chip Select) | **D6** (GPIO13) | Row 53, Col I | Row 53, Col F to H |
 | **Display** | **DC** (Data/Command) | **D7** (GPIO14) | Row 52, Col I | Row 52, Col F to H |
-| **EC11 Knob** | **Pin A** (Encoder Phase) | **D8** (GPIO27) | Row 51, Col I | Row 51, Col F to H |
-| **EC11 Knob** | **Pin B** (Encoder Phase) | **D9** (GPIO2) | Row 50, Col I | Row 50, Col F to H |
-| **EC11 Knob** | **Push Button** (Switch) | **D10** (GPIO0)* | Row 49, Col I | Row 49, Col F to H |
+| **EC11 Knob** | **Pin A (S1)** (Encoder Phase) | **D8** (GPIO27) | Row 51, Col I | Row 51, Col F to H |
+| **EC11 Knob** | **Pin B (S2)** (Encoder Phase) | **D9** (GPIO2) | Row 50, Col I | Row 50, Col F to H |
+| **EC11 Knob** | **Push Button (Key)** (Switch) | **D10** (GPIO0)* | Row 49, Col I | Row 49, Col F to H |
 | **I2C Sensor** | **I2C SCL** (Clock Line) | **D1** (GPIO22) | Row 45, Col I | Row 45, Col F to H |
 | **I2C Sensor** | **I2C SDA** (Data Line) | **D0** (GPIO21) | Row 44, Col I | Row 44, Col F to H |
 | **Display** | **SCL** (SPI Clock) | **D2** (GPIO18) | Row 43, Col A | Row 43, Col B to E |
