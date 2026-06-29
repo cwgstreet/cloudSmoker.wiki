@@ -13,22 +13,17 @@ I don't have the exact parts available that are on my cloudSmoker2 board but I a
 
 ## Breadboard pinout
 
-
-| Component | Pin Function | FireBeetle V4 Pin | BB Location | BB Jumper Target |
+| Component | Pin Function | FireBeetle Pin | Row (from VCC=56) | Side |
 | :--- | :--- | :--- | :--- | :--- |
-| **Display** | **VCC** (5V Supply) | **VCC** (5V Out) | Row 55, Col A | Row 55, Col B to E |
-| **Display** | **RES** (Screen Reset) | **D4** (GPIO17) | Row 55, Col I | Row 55, Col F to H |
-| **Display** | **3V3** (Backlight High) | **3V3** (3.3V Out) | Row 54, Col A | Row 54, Col B to E |
-| **Display** | **BLK** (Backlight PWM) | **D5** (GPIO16) | Row 54, Col I | Row 54, Col F to H |
-| **Display** | **GND** (Power Ground) | **GND** | Row 53, Col A | Row 53, Col B to E |
-| **Display** | **CS** (Chip Select) | **D6** (GPIO13) | Row 53, Col I | Row 53, Col F to H |
-| **Display** | **DC** (Data/Command) | **D7** (GPIO14) | Row 52, Col I | Row 52, Col F to H |
-| **EC11 Knob** | **Pin A (S1)** (Encoder Phase) | **D8** (GPIO27) | Row 51, Col I | Row 51, Col F to H |
-| **EC11 Knob** | **Pin B (S2)** (Encoder Phase) | **D9** (GPIO2) | Row 50, Col I | Row 50, Col F to H |
-| **EC11 Knob** | **Push Button (Key)** (Switch) | **D10** (GPIO0)* | Row 49, Col I | Row 49, Col F to H |
-| **I2C Sensor** | **I2C SCL** (Clock Line) | **D1** (GPIO22) | Row 45, Col I | Row 45, Col F to H |
-| **I2C Sensor** | **I2C SDA** (Data Line) | **D0** (GPIO21) | Row 44, Col I | Row 44, Col F to H |
-| **Display** | **SCL** (SPI Clock) | **D2** (GPIO18) | Row 43, Col A | Row 43, Col B to E |
-| **Display** | **SDA** (SPI MOSI Data) | **D3** (GPIO23) | Row 42, Col A | Row 42, Col B to E |
-
+| **I2C Sensor** | **I2C SDA** | **IO21** | 49 | Right (F-J) |
+| **I2C Sensor** | **I2C SCL** | **IO22** | 50 | Right (F-J) |
+| **Display** | **SDA (MOSI)**| **IO23** | 47 | Right (F-J) |
+| **Display** | **SCL (SCK)** | **IO18** | 46 | Right (F-J) |
+| **Display** | **RES** | **D4 (IO27)** | 43 | Left (A-E) |
+| **Display** | **BLK** | **D5 (IO9)** | 44 | Left (A-E) |
+| **Display** | **CS** | **D6 (IO10)** | 45 | Left (A-E) |
+| **Display** | **DC** | **D7 (IO13)** | 46 | Left (A-E) |
+| **EC11 Knob** | **Pin A** | **D8 (IO5)** | 47 | Left (A-E) |
+| **EC11 Knob** | **Pin B** | **D9 (IO2)** | 48 | Left (A-E) |
+| **EC11 Knob** | **Switch** | **IO0** | 45 | Right (F-J) |
 
