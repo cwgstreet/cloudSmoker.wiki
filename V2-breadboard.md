@@ -27,3 +27,8 @@ I don't have the exact parts available that are on my cloudSmoker2 board but I a
 | **EC11 Knob** | **Pin B** | **D9 (IO2)** | 48 | Left (A-E) |
 | **EC11 Knob** | **Switch** | **IO0** | 45 | Right (F-J) |
 
+
+<div align="left">
+  <img src="https://github.com/cwgstreet/cloudSmoker/blob/10a7beb989517a77dd2e0f1d072d4646a2df39dd/Images/cloudSmoker2_breadboard_with_ESP32.jpg?raw=true" width="100%" alt="breadboard">
+</div>
+<br>
