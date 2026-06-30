@@ -1,15 +1,17 @@
 # Breadboard
 
 ## Background
-Although cloudSmoker1 is proof of concept, I threw together a quick breadboard facsimile of cloudSmoker2 so I could use it as test hardware for porting my code.  The breadboard implementation is not a 1:1 implementation of cloudSmoker2 as I just used the components that I had available at home but I did this in hope that I could get much of the firmware port work done, particularly the display, before the manufactured pcb arrives in the mail.
+Although having cloudSmoker1 successfully working the past five years is clearly proof of concept, I threw together a quick breadboard facsimile of cloudSmoker2 so I could use it as test hardware for porting my code over to the new cloudSmoker2 hardware design.  I find that flashing and quickly testing the firmware makes for faster and more effective firmware iterations.
 
-I don't have the exact parts available that are on my cloudSmoker2 board but I approximated the board by laying out a breadboard with:
-* ESP32 Firebeetle V4 microcontroller (cloudSmoker2 uses ESP32 C3 WROOM 2U 4N)
+The breadboard implementation is not a 1:1 implementation of cloudSmoker2 as I used the components that I had readily available at home but I did this in hope that I could get much of the firmware port work completed, particularly the display, before the manufactured pcb arrives in the mail.
+
+I don't have the exact parts available on hand that are on my cloudSmoker2 board but I approximated the board by laying out a breadboard with:
+* ESP32 Firebeetle V4.0 microcontroller (cloudSmoker2 uses ESP32 C3 WROOM 2U 4N)
 * ADS1015 (cloudsmoker2 uses ADS1115)
-* GC9A01 display - same one I will use for cloudSmoker2
-* EC11 rotary encoder / switch module (same as I use for cloudSmoker2).
+* 1.28" Round TFT GC9A01 display - same one I will use for cloudSmoker2
+* EC11 based rotary encoder / switch module (same module as I will use for cloudSmoker2).
 * 2 audio jacks for two channel thermistors (cloudSmoker2 expands this to four channels)
-* breadboard is completely 3V3 while cloudSmoker2 has dual rails 3V3 (microcontroller) and 5V (display, ADC, thermistors); logic level shifters between ADC and ESP32.
+* breadboard is completely 3V3 while cloudSmoker2 has dual voltage rails: 3V3 (microcontroller) and 5V (display, ADC, thermistors); logic level shifters are used between the ADC and the 5V-intolerant ESP32 pins.
 
 ## Breadboard pinout
 
