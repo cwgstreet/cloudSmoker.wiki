@@ -2,11 +2,15 @@
 
 
 ## Design for Fabrication and Assembly
-Ver2 will be based on professionally manufactured 4-layer PCB with predominantly surface mount components, done through [**JLCPCB**](https://jlcpcb.com/) - a low cost Chinese board manufacturer much loved by prototypers and hobbyists.   
+Ver2 is a professionally manufactured 4-layer PCB with predominantly surface mount components, fabricated and assembled through [**JLCPCB**](https://jlcpcb.com/) - a low cost Chinese board manufacturer much loved by prototypers and hobbyists.   
 
-Consequently, all design was performed to their capabilities upfront and used to optimise design decisions, unless explicitly justified, on lowest cost / standard options.  This impacts everything from board materials, board size, solder mask colour, (fabrication) tolerances through to component selection. 
+Consequently, all design / design decisions were taken with an eye towards aligning with their lower cost capabilities upfront as much as possible.   This meant, unless explicitly justified, I focused on their economic options.  This cost sensitive design approach impacts everything from board materials, board size, solder mask colour, (fabrication) tolerances through to component selection. It isn't the actual component cost that drives total costs up as much as the assembly surcharges for non-standard parts.  
 
-Board fabrication & assembly
+As such, I sought to use "basic" or "preferred extended" parts which do not attract any additional assembly fees.  Basic / extended parts attracts no assembly surcharges while "extended" parts cost an additional US$3 / per each group of non-basic parts.
+
+Nevertheless, cost efficiency is only one facet of component selection, and where technically justified, I selected higher cost non-standard (extended) parts.
+
+### Board fabrication & assembly
 JLCPCB has two cost structures for board fab:  economical and standard
 
 To minimize costs for a one-off hobbyist project (5 boards) using [JLCPCB](https://jlcpcb.com/) fabrication and SMD assembly, cloudSmoker2 was designed specifically for the Economic tier.
