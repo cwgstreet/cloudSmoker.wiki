@@ -4,7 +4,7 @@
 ## Design for Fabrication and Assembly
 Ver2 is a professionally manufactured 4-layer PCB with predominantly surface mount components, fabricated and assembled through [**JLCPCB**](https://jlcpcb.com/) - a low cost Chinese board manufacturer much loved by prototypers and hobbyists.   
 
-Consequently, all design / design decisions were taken with an eye towards aligning with their lower cost capabilities upfront as much as possible.   This meant, unless explicitly justified, I focused on their economic options.  This cost sensitive design approach impacts everything from board materials, board size, solder mask colour, (fabrication) tolerances through to component selection. It isn't the actual component cost that drives total costs up as much as the assembly surcharges for non-standard parts.  
+Consequently, all design / design decisions were taken with an eye towards aligning with their lower cost capabilities upfront as much as possible.   This meant, unless explicitly justified, I focused on their economic options.  This cost sensitive design approach impacts everything from board materials, board size, solder mask colour, fabrication tolerances through to component selection. It isn't the actual component cost that drives total costs up as much as the assembly surcharges for non-standard parts.  
 
 As such, I sought to use "basic" or "preferred extended" parts which do not attract any additional assembly fees.  Basic / extended parts attracts no assembly surcharges while "extended" parts cost an additional US$3 / per each group of non-basic parts.
 
