@@ -1,5 +1,7 @@
 # cloudSmoker_v2 Modernisation Opportunities
 
+:construction: **parking lot ideas**
+
 ## Overview
 Modernisation focuses on the three pillars of Efficiency, Observability, and Resilience.
 * Hardware 
