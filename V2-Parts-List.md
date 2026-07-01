@@ -1,8 +1,10 @@
 # cloudSmoker2 (Ver2f) Parts List
 
-cloudSmoker2 was designed around JLCPCB PCB fabrication and assembly services. Component selection was strongly influenced by JLCPCB part availability and assembly costs. Where practical, JLCPCB "Basic" parts were preferred over "Extended" parts to minimise assembly fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.
+From the outset, cloudSmoker2 was designed around JLCPCB PCB fabrication and assembly services. 
 
-Datasheets are available through JLCPCB by searching on the part number or just perform a general search on the component name.
+Component selection was strongly influenced by JLCPCB part availability and the desire to minimise component assembly costs. Where practical, JLCPCB "Basic" parts were preferred over "Extended" parts to minimise assembly surcharge fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.  Note that JLCPCB also has a "preferred extended" component type where they waive the extra assembly fees charged on extended parts.  
+
+Datasheets are available through JLCPCB by searching on the JLCPCB / LCSC part number (although often in Chinese! :grinning:) or simoply perform a general search on the component name.
 
 ---
 
@@ -50,13 +52,13 @@ The following components are **not supplied by JLCPCB assembly** and must be sou
 
 | Component | Notes |
 |------------|------------|
-| Temperature Probes | Maverick ET-732 / ET-733 compatible probes :warning: **probes must be based on 1 M ohm thermistor** |
-| Probe Input Jacks | 2.5 mm panel or PCB-mounted audio jacks |
-| External Wi-Fi Antenna | U.FL compatible antenna |
+| Temperature Probes | Maverick ET-732 / ET-733 **compatible** probes <br> :warning: **temp probes must be based on 1 MΩ (1E06) NTC thermistor, β (25/85) = 4608K** |
+| Probe Input Jacks | 2.5 mm panel / enclosure mounted audio jacks |
+| External Wi-Fi Antenna | U.FL compatible 2.4 GHz antenna 3dbm minimum|
 | USB Cable | USB-A to USB-C or USB-C to USB-C |
 | Power Source | USB power bank (suggest 5-10,000 mAh) or USB power supply |
-| Enclosure | User selected - custom 3D printed PTEG enclosure design provided |
-| Display |GC9A01 Driver IC 1.28" TFT, 240×240px Resolution, RGB Colors: 65K/262K, 4-wire SPI :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone; select carefully as most Chinese clones are not 3.3-5V compatible!)** |
+| Enclosure | Custom designed 3D-printed PTEG enclosure |
+| Display |GC9A01 Driver IC 1.28" TFT, 240×240px resolution, RGB Colors: 65K/262K, 4-wire SPI <br> :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone); select carefully as majority of Chinese clones are only 3V3, not 3.3 to 5V compatible!)** |
 | Rotary Encoder / Switch | EC11 based module |
 | Mounting Hardware | M3 Screws, inserts, spacers, standoffs as required |
 
@@ -83,16 +85,16 @@ The temperature sensing subsystem consists of:
 - RC input filtering
 - High-impedance probe interfaces
 
-The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ Semitec 105GT-2 thermistor.  
+The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ / β(25/85) = 4608K Semitec 105GT-2 thermistor.  
 
 :warning: 
-**Do not substitute a lower impedance thermistor, for example, 100k ohm / 10k ohm for the design 1 Mohm thermistor temperature probe!**  Temperature probe substitution requires redesign of bias resistors and firmware revisions.
+**Do not substitute a lower impedance thermistor, for example, 100kΩ / 10kΩ for the design 1 MΩ thermistor temperature probe!**  Any temperature probe substitution may require a redesign of bias resistors and firmware revisions.
 
 ### Power System
 
 The power subsystem consists of:
 
-- USB-C power input
+- USB-C 5V power input
 - TLV76733 low-noise 3.3 V regulator
 - INA226 current and voltage monitor
 - 100 mΩ current shunt resistor
