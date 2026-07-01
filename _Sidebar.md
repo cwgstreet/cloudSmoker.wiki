@@ -8,7 +8,6 @@
 ## 🚀 cloudSmoker2  :new:
 * [**cloudSmoker-Ver2 Overview**](Home)
 * [**Modernisation Opportunities**](V2-Moderisation-Opportunities)
-* [**Parking Lot**](V2-Coding)
 
 ### 🔌 Hardware Architecture
 * [**Hardware Overview**](Hardware-Overview)
@@ -31,7 +30,7 @@
     * [User Interface](V2-user_interface)
 
 ### 🗺️ Board Layout & Manufacturing
-* [**Board Design Overview**](V2-board-design)
+* :hammer_and_wrench: [**Board Design Overview**](V2-board-design)
     * [Schematic](V2-Schematic)
     * [Board Layout Concept](V2-conceptual-board-layout)
     * [breadboard](V2-breadboard)
@@ -39,11 +38,12 @@
     * [Manufacturing](V2-manufacturing)
 
 ### 💻 Code
-* :hammer_and_wrench:[**Firmware**](V2-firmware)
+* [**Firmware**](V2-firmware)
     * [State Machine Structure](V2-SM_structure)
     * [Unit Tests](V2-unit_tests)
     * [OTA Firmware Updates](V2-OTA)
     * [Debug Mode](V2-debug_mode)
+    * [**Parking Lot**](V2-Coding)
 *  :iphone:[**Software**](V2-software)
     * [Backend Stack](V2-backend_stack)
 
