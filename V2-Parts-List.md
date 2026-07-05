@@ -4,7 +4,7 @@ From the outset, cloudSmoker2 was designed around JLCPCB PCB fabrication and ass
 
 Component selection was strongly influenced by JLCPCB part availability and the desire to minimise component assembly costs. Where practical, JLCPCB "Basic" parts were preferred over "Extended" parts to minimise assembly surcharge fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.  Note that JLCPCB also has a "preferred extended" component type where they waive the extra assembly fees charged on extended parts.  
 
-Datasheets are available through JLCPCB by searching on the JLCPCB / LCSC part number (although often in Chinese! :grinning:) or simoply perform a general search on the component name.
+Datasheets are available through JLCPCB by searching on the JLCPCB / LCSC part number (although often in Chinese! :grinning:) or simply perform a general search on the component name.
 
 ---
 
@@ -50,16 +50,16 @@ The following components are supplied and assembled by JLCPCB.
 
 The following components are **not supplied by JLCPCB assembly** and must be sourced separately.
 
-| Component | Notes |
-|------------|------------|
+| Component | Notes | Source |
+|------------|------------|-----|
 | Temperature Probes | Maverick ET-732 / ET-733 **compatible** probes <br> :warning: **temp probes must be based on 1 MΩ (1E06) NTC thermistor, β (25/85) = 4608K** |
 | Probe Input Jacks | 2.5 mm panel / enclosure mounted audio jacks |
 | External Wi-Fi Antenna | U.FL compatible 2.4 GHz antenna 3dbm minimum|
 | USB Cable | USB-A to USB-C or USB-C to USB-C |
 | Power Source | USB power bank (suggest 5-10,000 mAh) or USB power supply |
 | Enclosure | Custom designed 3D-printed PTEG enclosure |
-| Display |GC9A01 Driver IC 1.28" TFT, 240×240px resolution, RGB Colors: 65K/262K, 4-wire SPI <br> :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone); select carefully as majority of Chinese clones are only 3V3, not 3.3 to 5V compatible!)** |
-| Rotary Encoder / Switch | EC11 based module |
+| Display |GC9A01 Driver IC 1.28" TFT, 240×240px resolution, RGB Colors: 65K/262K, 4-wire SPI <br> :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone); select carefully as majority of Chinese clones are only 3V3, not 3.3 to 5V compatible!)** | [AliExpress](https://www.aliexpress.com/item/1005012154828592.html?spm=a2g0o.order_list.order_list_main.10.37331802Rh8I5G)
+| Rotary Encoder / Switch | EC11 based module |[AliExpress](https://tinyurl.com/3965aabu)
 | Mounting Hardware | M3 Screws, inserts, spacers, standoffs as required |
 
 ---
