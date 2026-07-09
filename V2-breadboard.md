@@ -29,14 +29,16 @@ I don't have the exact parts available on hand that are on my cloudSmoker2 board
 | **EC11 Knob** | **Pin B** | **D9 (IO2)** | 48 | Left (A-E) |
 | **EC11 Knob** | **Switch** | **IO0** | 45 | Right (F-J) |
 
+<br>
 
 <div align="left">
   <img src="https://github.com/cwgstreet/cloudSmoker/blob/55eecd614ee032b21ecb826e092c222db0d60c78/Images/cloudSmoker2_breadboard_with_ESP32%20annotated.jpg?raw=true" width="100%" alt="breadboard">
 </div>
+
 <br>
 
 <div align="left">
-  <img src="https://github.com/cwgstreet/cloudSmoker/blob/b613537575e130a898f6f15944fa62f33667d4c2/Images/cloudSmoker2_breadboard_powered.jpg?raw=true" width="100%" alt="breadboard powered">
+  <img src="https://github.com/cwgstreet/cloudSmoker/blob/b613537575e130a898f6f15944fa62f33667d4c2/Images/cloudSmoker2_breadboard_powered.jpg?raw=true" width="90%" alt="breadboard powered">
 </div>
 <br>
 
