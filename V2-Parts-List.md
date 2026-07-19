@@ -25,6 +25,7 @@ The following components are supplied and assembled by JLCPCB.
 | ESD Protection | USB / I/O ESD Array | SRV05-4-P-T7 | C85364 | 2 |
 | I²C Level Shifter | N-MOSFET | BSS138 | C7420339 | 2 |
 | Thermistor Bias | 120 kΩ 0.1% Resistor | PTFR0603B120KP9 | C351687 | 4 |
+| State of Charge Monitoring| I2C current shunt and power monitor  |TI INA226| C49851 | 1|
 | Current Sense | 100 mΩ Shunt Resistor | RLP25FEER100 | C160587 | 1 |
 | USB-C CC Resistors | 5.1 kΩ Resistor | 0603WAF5101T5E | C23186 | 4 |
 | I²C Pull-Up | 2.2 kΩ Resistor | 0603WAF2201T5E | C4190 | 1 |
