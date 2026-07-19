@@ -4,7 +4,7 @@
 graph LR
     %% Power Section
     subgraph Power_System [Power Supply]
-    PB[Power Bank] --> USB[USB-C<br><i>Filtering<br>ESD Protection</i>]
+    PB[Power Bank] --> USB[USB-C<br><i>Filtering<br><i>Coloumb Counting<br>ESD Protection</i>]
     USB --> PR[Power Regulation]
     PR --> V33[3.3V Rail]
     PR --> V5[5V Rail]
