@@ -25,6 +25,7 @@ The following components are supplied and assembled by JLCPCB.
 | ESD Protection | USB / I/O ESD Array | SRV05-4-P-T7 | C85364 | 2 |
 | I²C Level Shifter | N-MOSFET | BSS138 | C7420339 | 2 |
 | Thermistor Bias | 120 kΩ 0.1% Resistor | PTFR0603B120KP9 | C351687 | 4 |
+| State of Charge Monitoring| I2C current shunt and power monitor  |TI INA226| C49851 | 1|
 | Current Sense | 100 mΩ Shunt Resistor | RLP25FEER100 | C160587 | 1 |
 | USB-C CC Resistors | 5.1 kΩ Resistor | 0603WAF5101T5E | C23186 | 4 |
 | I²C Pull-Up | 2.2 kΩ Resistor | 0603WAF2201T5E | C4190 | 1 |
@@ -53,8 +54,9 @@ The following components are **not supplied by JLCPCB assembly** and must be sou
 | Component | Notes | Source |
 |------------|------------|-----|
 | Temperature Probes | Maverick ET-732 / ET-733 **compatible** probes <br> :warning: **temp probes must be based on 1 MΩ (1E06) NTC thermistor, β (25/85) = 4608K** |
-| Probe Input Jacks | 2.5 mm panel / enclosure mounted audio jacks |
-| External Wi-Fi Antenna | U.FL compatible 2.4 GHz antenna 3dbm minimum|
+| Probe Input Jacks | Same Sky CP1-2502-ND 2.5mm switched mono panel audio jack <br>(2.5 mm panel / enclosure mounted switched audio jacks) |[Digikey](https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/MJ1-2502/2071259)
+| External Wi-Fi Antenna | TE Connectivity Linx ANT-2.4-LCW-RPS-ND <br> (RP-SMA compatible 2.4 GHz RP-SMA antenna 2dbm minimum)|[Digikey](https://www.digikey.com.au/en/products/detail/te-connectivity-linx/ANT-2-4-LCW-RPS/9607800)
+|Antenna Cable | SparkFun Electronics 1568-18569-ND cable, 150mm <br> (U.Fl to RP-SMA cable, 75 to 150mm)|[Digikey](https://www.digikey.com.au/en/products/detail/sparkfun-electronics/18569/15652895)
 | USB Cable | USB-A to USB-C or USB-C to USB-C |
 | Power Source | USB power bank (suggest 5-10,000 mAh) or USB power supply |
 | Enclosure | Custom designed 3D-printed PTEG enclosure |

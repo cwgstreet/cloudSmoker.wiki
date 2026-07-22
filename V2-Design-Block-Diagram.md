@@ -4,7 +4,7 @@
 graph LR
     %% Power Section
     subgraph Power_System [Power Supply]
-    PB[Power Bank] --> USB[USB-C<br><i>Filtering<br>ESD Protection</i>]
+    PB[Power Bank] --> USB[USB-C<br><i>Filtering<br><i>Coloumb Counting<br>ESD Protection</i>]
     USB --> PR[Power Regulation]
     PR --> V33[3.3V Rail]
     PR --> V5[5V Rail]
@@ -55,9 +55,9 @@ graph LR
 * **Power Input Source:**  Commercial Nitecore NB10000 5V Power Bank
 * **USB-C:** USB-C / USB2.0 connector for Power and Flash Programming
    * **ESD Protection:** ProTek Devices SRV05-4-P-T7 
-* **Power Bank State of Charge Monitoring**  INA2191 (coulomb counting) 
+* **Power Bank State of Charge Monitoring**  INA226 (coulomb counting) 
 * **Power Regulation:** TLV76733DGNR LDO regulator for 3V3 rail, 5V rail from power bank input
-* **Thermistors:** Four Maverick ET-732/733 Temperature Probes with 6ft leads (Semitek model GT-2 high impedance thermistor, R25 = 1 Mohm)
+* **Thermistors:** Four Maverick ET-732/733 (or compatible) Temperature Probes with 6ft leads (Semitek model GT-2 high impedance thermistor, R25 = 1 Mohm)
    * 120 kohm 0.1% precision bias resistors designed to optimise thermistor measurements over full cooking temperature ranges
    * Thermistor Signal Conditioning: RF Low Pass Filter designed at 16 Hz cut-off (R = 100k ohm, C = 0.1 mF)
 * **Microcontroller:** ESP32-C3-WROOM-02U module with external U.FL antenna
