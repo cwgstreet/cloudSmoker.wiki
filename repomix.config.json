@@ -1,0 +1,20 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml"
+  },
+  "ignore": {
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "V1-*",
+      "*.old",
+      "*-old.md",
+      "Home copy.md",
+      "Appendix---Depreciated-work.md",
+      "options.json",
+      "repomix.config.json",
+      "repomix-output.xml"
+    ]
+  }
+}
