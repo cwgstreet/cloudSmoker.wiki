@@ -73,9 +73,9 @@ As much as possible, strapping pins were not given dual use; however,
 
 > [!NOTE]
 > **Component Substitution: GPIO Pull-Up Resistor Strength**
-> The standard pull-up resistors for the ESP32-C3 boot-strapping and I2C logic lines were modified from **10kΩ** to **9.1kΩ** (0603) due to factory inventory availability.
+> The standard pull-up resistors for the ESP32-C3 boot-strapping and I2C logic lines were modified from **10kΩ** design value to **9.1kΩ** actual (0603 package) due to factory inventory availability.
 > * **Impact on Current:** Slightly lowers resistance, allowing marginally more current to flow to the 3.3V rail.
-> * **Circuit Behavior:** This creates a slightly *stronger* pull-up effect. It guarantees a crisp, rapid transition to a logic HIGH state and provides extra protection against electromagnetic noise or accidental floating pin states on critical lines.
+> * **Circuit Behavior:** This creates a slightly *stronger* pull-up effect and improves a crisp, rapid transition to a logic HIGH state while providing extra protection against electromagnetic noise or accidental floating pin states on critical lines.
 
 # cloudSmoker2 Physical Layout & EMI Justification: 
 
