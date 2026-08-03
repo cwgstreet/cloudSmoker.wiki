@@ -62,7 +62,7 @@ graph LR
    * Thermistor Signal Conditioning: RF Low Pass Filter designed at 16 Hz cut-off (R = 100k ohm, C = 0.1 mF)
 * **Microcontroller:** ESP32-C3-WROOM-02U module with external U.FL antenna
 * **ADC:**  ADS1115 (four channel / four thermistors) 16 bit ADC
-   * ** Level Shifter (BSS138 mosfet): **   3V3 <--> 5V to protect ESP32 3.3V pins
+   * **Level Shifter (BSS138 mosfet):**   3V3 <--> 5V to protect ESP32 3.3V (5V intolerant) pins
 * **User Interface:**
    * **Display:**  Circular GC9A01 TFT 1.28 inch (3.3-5V compatible with built-in LDO and backlight switching transistor)
    * **Switch:**   ET-11 Rotary Encoder module
