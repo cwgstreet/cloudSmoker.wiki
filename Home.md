@@ -29,7 +29,7 @@ The device tracks critical data points, such as pit and internal meat temperatur
 
 To ensure the cook stays on track, the system sends push notifications if temperatures drift or once the meat reaches its target. The project is designed to be cooker-agnostic, making it a reliable companion for a variety of smokers and BBQ setups.
 
-Note:  _By design, cloudSmoker2 does not manage blower control or implement PID functionality._
+_By design, cloudSmoker2 does not manage blower control or implement PID functionality._
 <br>
 
 <p align="center">
