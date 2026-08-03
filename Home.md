@@ -13,7 +13,7 @@
 # Project Summary
 
 
-**cloudSmoker** is a WiFi-enabled barbeque temperature monitor designed to take the guesswork out of low-and-slow cooks. 
+**cloudSmoker2** is a WiFi-enabled barbeque temperature monitor designed to take the guesswork out of low-and-slow cooks. 
 
 Building on the reliable foundation of the original cloudSmoker1 2022 release, Version 2 modernises the platform with a focus on precision, expanded capabilities, and a commercial-grade hardware design.
 
