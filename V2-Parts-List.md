@@ -1,8 +1,8 @@
 # Parts List - cloudSmoker2 (Ver2f) 
 
-From the outset, cloudSmoker2 was designed around JLCPCB PCB fabrication and assembly services. 
+From the outset, cloudSmoker2 was designed for JLCPCB PCB fabrication and assembly services. 
 
-Component selection was strongly influenced by JLCPCB part availability and the desire to minimise component assembly costs. Where practical, JLCPCB "Basic" parts were preferred over "Extended" parts to minimise assembly surcharge fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.  Note that JLCPCB also has a "preferred extended" component type where they waive the extra assembly fees charged on extended parts.  
+Component selection was strongly influenced by JLCPCB part availability and the desire to minimise component assembly costs. Where practical, JLCPCB _**Basic**_ parts were preferred over _**Extended**_ parts to minimise assembly surcharge fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.  Note that JLCPCB also has a _**preferred extended**_ component type where they waive the extra assembly fees charged on extended parts so these were selected where possible in preference to _**Extended**_ parts. 
 
 Datasheets are available through JLCPCB by searching on the JLCPCB / LCSC part number (although often in Chinese! :grinning:) or simply perform a general search on the component name.
 
@@ -76,14 +76,14 @@ The ESP32-C3-WROOM-02U provides:
 - Bluetooth LE connectivity
 - Main application processing
 - Web server functionality
-- Communication with peripheral devices via I²C
+- Communication with peripheral devices via I²C and SPI
 
 ### Thermistor Measurement System
 
 The temperature sensing subsystem consists of:
 
 - ADS1115 16-bit ADC
-- Four precision 120 kΩ bias resistors
+- Four 0.1% precision 120 kΩ bias resistors
 - RC input filtering
 - High-impedance probe interfaces
 
@@ -92,15 +92,21 @@ The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ 
 :warning: 
 **Do not substitute a lower impedance thermistor, for example, 100kΩ / 10kΩ for the design 1 MΩ thermistor temperature probe!**  Any temperature probe substitution may require a redesign of bias resistors and firmware revisions.
 
+**Substitution Possibility:** [Stanboil Replacement Meat probes (2), part Z020-72-SR](https://www.amazon.com/Stanbroil-Temperature-Thermometer-Replacement-IVA-WLTHERM/dp/B07RFVDCH8/ref=sr_1_1?dib=eyJ2IjoiMSJ9.ffDlYKP8GbSsrmYjfMhrB4_dGxsKhX07UFusi6icg1YSdBQhCuUa2f0JvEwBkDPfjqPPUIimhBX14Mi4gN4OqQ.F1-G4QpcUxYototltTpqkLDab3AlZ3E0ZWsZahk8tjk&dib_tag=se&keywords=maverick%2Bet-732%2Breplacement%2Bprobes&qid=1785721500&sr=8-1&th=1)
+
+Untested with cloudSmoker2, and I could not obtain a datasheet.  However Stanboil customer support confirmed that the probe thermistor properties are R25 = 1 MΩ and Beta (25/85) = 4608K which should be compatible with the Maverick ET-732/733 probes and a drop-in replacement for cloudSmoker2.  If used, it is highly recommended to undertake a thermistor calibration process. 
+
 ### Power System
 
 The power subsystem consists of:
 
 - USB-C 5V power input
+- ESD protection circuitry
+- PI filter for 5V rail stability 
 - TLV76733 low-noise 3.3 V regulator
 - INA226 current and voltage monitor
 - 100 mΩ current shunt resistor
-- ESD protection circuitry
+
 
 This arrangement provides both low-noise analogue performance and detailed power monitoring.
 
@@ -110,7 +116,7 @@ The board provides:
 
 - Display:  GC9A01 1.28" Round TFT 
 - EC11 Rotary Encoder / Switch module
-- Two push buttons
+- Two on-board PCB push buttons for reset / flash
 - Red, white and yellow status LEDs
 - Browser-based Wi-Fi user interface
 
