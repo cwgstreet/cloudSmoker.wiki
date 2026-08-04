@@ -52,13 +52,13 @@ With such a low bias resistor relative to the thermistor, the divider output ina
 
 In practice, that means the entire cooking range is compressed into roughly **$0.5\text{V}$** of ADC range.
 
-Consequently, excellent sensitivity is achieved near 95°C target range (brisket done temp) — but below about 60°C, the signal is highly compressed.
+Consequently, excellent sensitivity is achieved near 95°C target range (brisket done temp) — but below about 60°C, the signal becomes highly compressed.
 
 ---
 
 ## Strengths & Limitations
 
-### Strengths of Ver1
+### Ver1 Strengths
 
 Ver1 design provides:
 
@@ -66,15 +66,14 @@ Ver1 design provides:
 - Simple and robust analog design  
 - Low output impedance, which is easy for the ADC to sample  
 
-### Limitations Identified
+### Limitations 
 
-The limitations only became obvious when the system is used more broadly:
+The limitations only became obvious when the system was used more broadly:
 
 - Resolution at lower temperatures ($50\text{--}60^\circ\text{C}$) is poor  
 - The ADC range is heavily underutilised  
 - Operating close to the supply rail increases sensitivity to noise and reference variation  
 - The behaviour is strongly skewed toward a narrow temperature band  
-
 
 This means the measurement effectiveness is much poorer for meats with lower finishing cooking temperatures (such as beef roast with a "done temperature" of 54°C). 
 
@@ -83,7 +82,7 @@ This means the measurement effectiveness is much poorer for meats with lower fin
 ## cloudSmoker2
 ### Ver2 Design Goals
 
-For cloudSmoker2, the design goal shifts from a single-use optimisation to a more general-purpose measurement system:
+For cloudSmoker2, the design goal shifts from a single-case optimisation to a more general-purpose measurement system:
 
 1. Support a wider cooking range (~50°C to 95°C)  
 2. Improve resolution at lower temperatures  
@@ -93,7 +92,7 @@ For cloudSmoker2, the design goal shifts from a single-use optimisation to a mor
 
 ### Revised Bias Resistor Strategy
 
-A useful rule of thumb for thermistor dividers is: **Maximum sensitivity occurs when the bias resistor is approximately equal to the thermistor resistance at the temperature of interest.**
+A useful rule of thumb for thermistor dividers is: _**Maximum sensitivity occurs when the bias resistor is approximately equal to the thermistor resistance at the temperature of interest.**_
 
 Instead of optimising for a single temperature, Ver2 aims to balance performance across the full cooking range.
 
@@ -108,7 +107,7 @@ That places the midpoint of interest (around $65\text{--}70^\circ\text{C}$) at r
 
 ### cloudSmoker2 Bias Resistor Selection
 
-Based on that, the revised recommendation is:
+Based on that, the revised bias resistor recommendation is:
 
 - **Selected:** $120\text{ k}\Omega$ (0.1%)  
 - **Acceptable Range:** $100\text{ k}\Omega$ to $150\text{ k}\Omega$  
@@ -116,7 +115,7 @@ Based on that, the revised recommendation is:
 
 ---
 
-### Resulting Behaviour (cloudSmoker2)
+### cloudSmoker2 Behaviour 
 
 With a **$120\text{ k}\Omega$** bias resistor (3.3V system), the voltage distribution becomes much more balanced:
 
