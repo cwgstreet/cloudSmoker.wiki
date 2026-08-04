@@ -5,7 +5,7 @@
 The 5V rail is directly provided by a commercial 5V Power Bank through the USB-C connection, presumably as lower lithium battery voltage is regulated through boost switching power regulation circuitry.  
 
 ### Pi Filter
-Based upon a _Phil's Lab_ circuit design video, I decided to include a [Pi Filter](https://emobility.academy/term/what-is-a-pi-filter/) footprint immediately following ESD protection / TVS diode on the USB-C input. 
+Based upon a _Phil's Lab_ circuit design video, I decided to include a [Pi Filter](https://emobility.academy/term/what-is-a-pi-filter/) footprint immediately following the ESD protection / TVS diode on the USB-C input. 
 
 A Pi Filter  is a simple three-component filter circuit to reduce ripple and high frequency noise,  providing stable voltage to sensitive downstream electronic components.  
 
@@ -19,5 +19,6 @@ However, if noise or ripple problems are later identified, the zero ohm resistor
   
 *    **Low-Value Resistor (e.g., \(1\ \Omega\) to \(10\ \Omega\)** - converting the filter into a CRC filter, basically an RC low pass filter with an extra input cap
 
+It seemed good practice to design in a simple low cost backup if issues later present themselves.  
 
 ## 3V3 Rail
