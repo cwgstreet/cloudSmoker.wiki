@@ -12,7 +12,7 @@
 ### 🔌 Hardware Architecture
 * [**Hardware Overview**](Hardware-Overview)
     * [Design Constraints](V2-Design-Constraints)
-    * [Design Block Diagram](V2-Design-Block-Diagram)
+    * [Block Diagram](V2-Design-Block-Diagram)
     * [Parts-List](V2-Parts-List)
 * 🔋 [**Power System Overview**](V2-Power)
     * [Power Budget](V2-Power_regulation)
