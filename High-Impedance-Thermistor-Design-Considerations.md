@@ -1,6 +1,6 @@
 # High-Impedance Thermistors (1 MΩ) - Design Considerations 
 
-While the **1 MΩ** thermistor (such as the Semitec 103GT-2 used in Maverick probes) solves high-temperature resolution issues, it introduces specific challenges for electrical engineers. In circuit design, high impedance is a double-edged sword: it saves power but makes the signal incredibly fragile.
+While the **1 MΩ** thermistor, such as the Semitec 103GT-2 used in Maverick probes, solves high-temperature resolution issues, it introduces specific design challenges. In circuit design, high impedance is a double-edged sword: it saves power but makes the signal incredibly fragile.
 
 ---
 
@@ -24,7 +24,7 @@ Most microcontrollers use a **Voltage Divider** connected to an Analog-to-Digita
 * **The Conflict:** ADCs have an internal "sampling capacitor" that must charge to take a reading. If the source impedance is $1\text{ M}\Omega$, the capacitor cannot charge fast enough before the ADC triggers.
 * **The Fix:** Designers must either:
     1.  **Slow down the sampling rate** to allow for longer charging times.
-    2.  **Add an Op-Amp Buffer** (Voltage Follower) between the thermistor and the ADC to "drive" the signal.
+    2.  **Add an Op-Amp Buffer** (Voltage Follower) between the thermistor and the ADC to "drive" the signal.  Rather than add components and make the design more complex, cloudSmoker2 employs the first solution as fast sampling speed is not required.
 
 ### 4. Limited Low-Temperature Range
 While the $1\text{ M}\Omega$ thermistor is optimized for $225^\circ\text{F}$ ($107^\circ\text{C}$), it performs poorly near freezing ($32^\circ\text{F} / 0^\circ\text{C}$).
