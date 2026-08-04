@@ -56,9 +56,9 @@ Consequently, excellent sensitivity is achieved near 95°C target range (brisket
 
 ---
 
-## Strengths & Limitations
+## cloudSmoker1 Strengths & Limitations
 
-### Ver1 Strengths
+### Strengths
 
 Ver1 design provides:
 
@@ -68,7 +68,7 @@ Ver1 design provides:
 
 ### Limitations 
 
-The limitations only became obvious when the system was used more broadly:
+The design limitations only became obvious when the system was used more broadly:
 
 - Resolution at lower temperatures ($50\text{--}60^\circ\text{C}$) is poor  
 - The ADC range is heavily underutilised  
@@ -115,54 +115,56 @@ Based on that, the revised bias resistor recommendation is:
 
 ---
 
-### cloudSmoker2 Behaviour 
+---
 
-With a **$120\text{ k}\Omega$** bias resistor (3.3V system), the voltage distribution becomes much more balanced:
+### cloudSmoker2 Behaviour
 
-| Temp | Voltage |
-| :--- | :--- |
-| $25^\circ\text{C}$ | $\approx 2.9\text{V}$ |
-| $54^\circ\text{C}$ | $\approx 2.2\text{V}$ |
-| $70^\circ\text{C}$ | $\approx 1.6\text{V}$ |
-| $95^\circ\text{C}$ | $\approx 1.0\text{V}$ |
+With a **120 kΩ** precision bias resistor and a **5.0V ADC reference**, the voltage distribution is much more balanced across the cooking temperature range.
 
-This gives close to **$1.9\text{V}$ of usable range**, compared to ~0.5V in Ver1, cloudSmoker1.
+| Temperature | Thermistor Voltage |
+| :--- | :---: |
+| **25°C** | **≈ 4.46 V** |
+| **54°C** | **≈ 3.40 V** |
+| **70°C** | **≈ 2.62 V** |
+| **95°C** | **≈ 1.53 V** |
+
+This provides approximately **2.93 V of usable signal swing** (4.46 V → 1.53 V), compared with roughly **0.5 V** in cloudSmoker1. The larger voltage span significantly improves effective ADC resolution and reduces temperature quantization error.
 
 ---
 
 ## Voltage vs Temperature (cloudSmoker2)
 
-| Temp (°C) | Voltage (V) |
-|-----------|------------|
-| 25 | 2.9 |
-| 40 | 2.6 |
-| 54 | 2.2 |
-| 70 | 1.6 |
-| 85 | 1.2 |
-| 95 | 1.0 |
+| Temperature (°C) | Thermistor Resistance (kΩ) | Voltage (V) |
+|-----------------:|---------------------------:|------------:|
+| 25 | 1000 | 4.46 |
+| 40 | 477 | 3.99 |
+| 54 | 254 | 3.40 |
+| 70 | 132 | 2.62 |
+| 85 | 75 | 1.92 |
+| 95 | 53 | 1.53 |
 
 ### Approximate Response Curve
 
-    Voltage (V)
-    3.3 ┤
-    3.0 ┤ *
-    2.7 ┤  *
-    2.4 ┤    *
-    2.1 ┤      *
-    1.8 ┤         *
-    1.5 ┤            *
-    1.2 ┤               *
-    0.9 ┤                  *
-        └──────────────────────────────
-         25   40   54   70   85   95   Temp (°C)
+```text
+Voltage (V)
 
-### Interpretation
-
+5.0 ┤
+4.5 ┤ *
+4.0 ┤    *
+3.5 ┤         *
+3.0 ┤
+2.5 ┤               *
+2.0 ┤                     *
+1.5 ┤                           *
+1.0 ┤
+    └──────────────────────────────────────
+      25    40    54    70    85    95   Temperature (°C)
+```
 
 
 ---
 
-## Results: cloudSmoker2 vs cloudSmoker1 Comparison
+## cloudSmoker2 vs cloudSmoker1 Comparison
 
 Improvement over Ver1:
 
@@ -183,5 +185,5 @@ robustness | ⚠️ moderate | ✅ better
 
 | <img width="700" src="https://github.com/cwgstreet/cloudSmoker/blob/226bc7703ad1b60892b3955b25df5ef708e3e787/Images/Ver2-vs-Ver1-voltage-temp-comparison.png">|
 | :---: |
-| Voltage vs Temperature Comparison between cloudSmoker Versions with Different Bias Resistor Selection |
+| Voltage vs Temperature Comparison between cloudSmoker Versions with Different Bias Resistor Selection (3V3 ref voltage) |
 
