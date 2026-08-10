@@ -4,9 +4,9 @@
 ## Design for Fabrication and Assembly
 Ver2 is a professionally manufactured 4-layer PCB with predominantly surface mount components, fabricated and assembled through [**JLCPCB**](https://jlcpcb.com/), a low cost Chinese board manufacturer much loved by prototypers and hobbyists.   
 
-All design / design decisions were taken with an eye towards aligning with their lower cost capabilities upfront as much as possible.   This meant, unless explicitly justified, I focused on JLCPCB's _economic_ options.  This cost aware design approach impacts everything from board materials, board size, solder mask colour, fabrication tolerances through to component selection. It is important to note for an assembled board, it isn't the actual component cost that drives total costs up as much as the assembly surcharges for non-standard parts.  
+All design / design decisions were taken with an eye towards aligning with their lower cost capabilities upfront as much as possible.   This meant, unless explicitly justified, I focused on JLCPCB's _**economic**_ options.  This cost aware design approach impacts everything from board materials, board size, solder mask colour, fabrication tolerances through to component selection. It is important to note for an assembled board, it isn't the actual component cost that drives total costs up as much as the assembly surcharges for non-standard parts.  
 
-To minimise assembly costs, I sought to use "basic" or "preferred extended" parts which do not attract any additional assembly fees while "extended" parts cost an additional US$3 / per each group of non-basic parts.  Nevertheless, cost efficiency is only one facet of component selection, and where technically justified, I selected higher cost non-standard (extended) parts.
+To minimise assembly costs, I sought to use "basic" or "preferred extended" parts which do not attract any additional assembly fees while "extended" parts cost an additional US$3 / per each group of non-basic parts.  Nevertheless, cost efficiency is only one facet of component selection, and where technically justified, I selected higher cost non-standard (extended) parts to ensure adequate performance.
 
 ### Board fabrication & assembly
 JLCPCB has two cost structures for board fab:  **_economical_** and _**standard**_.
