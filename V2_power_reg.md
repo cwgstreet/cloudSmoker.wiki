@@ -44,5 +44,5 @@ The main negatives with this LDO are
 
 ### Status LEDs
 
-To help with board bring up and troubleshooting, I added status LEDs for both the the input 5V and output 3V3 sides of the LDO. Once the board function is verified, these LEDs are surplus and a minor addition power draw.  Despite cloudSmoker2's large power bank supply, I added solder jumpers below each LED so that, if desired, the jumper can be cut to disable the LEDs to further reduce the power supply.  This might be handy if a user wanted to modify the design for an internal battery where power draw becomes more critical. 
+To help with board bring up and troubleshooting, I added status LEDs for both the the input 5V and output 3V3 sides of the LDO. Once the board function is verified, these LEDs are surplus and a minor addition power draw.  Despite cloudSmoker2's large power bank supply, I added solder jumpers below each LED so that, if desired, the jumper can be cut to disable the LEDs to further reduce the power supply.  This might be handy if a user wanted to modify the design for an internal battery where minimal power draw becomes more critical. 
 
