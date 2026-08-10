@@ -17,9 +17,9 @@ However, if noise or ripple problems are later identified, the zero ohm resistor
 
 *    **Ferrite Bead** - converting the filter into a high frequency low pass CLC filter, blocking high frequency noise while letting DC flow cleanly;
   
-*    **Low-Value Resistor (e.g., \(1\ \Omega\) to \(10\ \Omega\)** - converting the filter into a CRC filter, basically an RC low pass filter with an extra input cap
+*  **Low-Value Resistor** (e.g., 1 Ω to 10 Ω) - converting the filter into a CRC filter, basically an RC low pass filter with an extra input cap
 
-It seemed good practice to design in a simple low cost backup if issues later present themselves.  
+It seemed good practice to design in a simple low cost power filtering backup if issues later present themselves.  
 
 ## 3V3 Rail
 
