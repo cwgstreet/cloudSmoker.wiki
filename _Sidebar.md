@@ -20,7 +20,7 @@
     * [Power Bank State of Charge Monitoring](V2-Power_Bank_SOC)  
 * 🧠 [**Microcontroller**](V2-Microcontroller)
     * [Pin Out Table](V2-Micontroller-Pin-Out)
-* 🌡️ [**Analog Measurement Front-End**](V2-Thermistors)
+* 🌡️ [**Analog Measurement**](V2-Thermistors)
     * [Bias Resistor Selection](Ver2-Bias-Resistor-Selection)
     * [High-Impedance Design Considerations](High-Impedance-Thermistor-Design-Considerations)
     * [Signal Conditioning](Signal-Conditioning)
