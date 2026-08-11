@@ -102,7 +102,7 @@ As much as possible, strapping pins were not given dual use; however,
 
 
 
-**Disclaimer:**  _I used AI to assist me with iterating the ESP32 pinout with priority placed on ease of routing and segmenting the board for signal integrity._
+**Disclaimer:**  _I used AI as a thought partner to assist me with iterating the flexible (matrix) ESP32 pinout with priority placed on for segmenting the board for signal integrity and ease of routing._
 
 
 
