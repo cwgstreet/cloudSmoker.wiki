@@ -63,27 +63,27 @@ The **WROOM-02U** variant was selected because it provides an external antenna c
 
 The C3 also provides the peripherals needed by the Ver2 design, including the interfaces required for the external ADC, display and user controls. The temperature calculations are computationally trivial for the device, even though the ESP32-C3 does not provide hardware floating-point support. The Steinhart-Hart calculation uses `double`, but temperature calculations are performed at a very low rate compared with the processor's available capacity, so software floating-point is not a practical limitation.
 
-Finally, the more contemporary C3 has many nice to have features like improved power performance, USB-C and integrated debugging / JTAG over USB. 
+Finally, the more contemporary C3 has many nice-to-have features like improved power performance, USB-C and integrated debugging / JTAG over USB. 
 
 ### C3 Selection 
 
-The decision was therefore less about choosing the most powerful ESP32 and more about choosing the smallest device that comfortably meets the cloudSmoker2 design requirements.
+The decision was less about choosing the most powerful ESP32 and more about choosing the smallest device that comfortably meets the cloudSmoker2 design requirements.
 
 In summary, the ESP32-C3-WROOM-02U provides:
 
 * Wi-Fi connectivity inherited from the ESP32 family
 * Sufficient GPIO for the Ver2 hardware
 * SPI capability for the local display
-* I²C for the external ADS1115 ADC
+* I²C for the external ADS1115 ADC and INA226 current monitor 
 * USB connectivity through the supporting hardware
-* External antenna capability through the WROOM-02U module
+* External antenna capability (U.Fl) through the WROOM-02U module
 * More than enough processing capacity for the temperature calculations and user interface
-* A small module suitable for the 70 × 70 mm PCB
+* A small module suitable for the planned 70 × 70 mm PCB
 * A current and well-supported Espressif platform
 
-In comparison with the Ver1 ESP8266, the C3 is not being used because cloudSmoker suddenly requires substantially more processing power. It is being used because the Ver2 hardware has evolved into a more complete instrument, and the C3 provides the required interfaces and connectivity in a small modern module.
+The C3 provides the required interfaces and connectivity in a small modern and readily available module.
 
-The final choice was therefore a balance between **capability, physical size, power consumption, peripheral availability and cost**, rather than simply selecting the highest-performance ESP32 available.
+The final choice is a balance between **capability, physical size, power consumption, peripheral availability and cost**, rather than simply selecting the highest-performance ESP32 available.
 
 
 
