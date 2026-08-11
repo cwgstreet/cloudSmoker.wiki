@@ -9,7 +9,7 @@
 
 The original cloudSmoker was built around an **ESP8266** NodeMCU development board. At that time this was a good fit for the project. It provided Wi-Fi connectivity, enough processing power for the temperature monitoring and web interface, and could be readily obtained on a small and inexpensive development module.
 
-The cloudSmoker1 hardware was deliberately simple. The ESP8266 was essentially the centre of a small temperature-monitoring system, with the thermistors connected through an external **ADS1115 ADC** with the ESP8266 handling the temperature calculations, control and Wi-Fi communications.
+The cloudSmoker1 hardware was deliberately simple - cobbled together development boards and peripheral modules. The ESP8266 was essentially the centre of a small temperature-monitoring system, with the thermistors connected through an external **ADS1115 ADC** with the ESP8266 handling the temperature calculations, control and Wi-Fi communications.
 
 There was therefore no compelling reason to replace the ESP8266 simply because a newer microcontroller was available as it was doing the job.
 
