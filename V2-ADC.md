@@ -1,181 +1,252 @@
-# ADC Selection
+
+# ADC
 
 ## Overview
 
-In cloudSmoker1, temperature measurement was performed using an ADS1015, a 12-bit I2C ADC.  In practice, this worked adequately in combination with filtering and oversampling.  However, the Ver2 upgrade review identified some ADC limitations, particularly when combined with the Ver1 high impedance thermistor and the bias strategy:
-- A compressed voltage range (from the bias resistor choice)
-- Lower ADC resolution
+cloudSmoker1 used an ADS1015 12-bit I2C ADC. It worked adequately, but the combination of the high-impedance 1 MΩ thermistors and the selected bias resistors did not make particularly good use of the full ADC input range.
 
-This combination resulted in reduced effective resolution at lower temperatures.
+CloudSmoker2 design addresses this with:
 
-## cloudSmoker1 
+- A better choice of thermistor bias resistor
+- A higher resolution ADS1115 ADC
+- Use of the ADS1115 programmable gain amplifier (PGA)
+- Retaining the same basic analog filtering and oversampling approach used in cloudSmoker1
 
-### Ver1 Implementation
-
-_ADC Selection_
-
-|Device|Resolution|Input range|Effective step size|
-|---  |---  |----  |---  |
-| ADS1015  |12-bit  |~0–3.3V  |~0.8 mV  |
-
-
-#### Observed Behaviour
-
-With the selected meat probe bias resistor (9.09 kΩ), the usable voltage range was only ~0.5V.
-
-This meant:
-- Only a fraction of the ADC range was used  
-- Effective resolution at low temperatures was limited  
-- Quantisation effects became noticeable in some regions  
-
-
-#### ADC Measurement Optimisation
-
-To improve measurement quality, Ver1 implemented:
-
-- Oversampling  
-- Median filtering  
-- Analog low-pass filtering (~16 Hz)  
-
-While helping significantly, in hindsight, these improvements could not fully compensate for the limited dynamic range.
+Both versions power the ADC from the **5V rail**, which also provides a secondary benefit of enhancing resolution.  
 
 ---
 
+## cloudSmoker1
 
-## cloudSmoker2 
-### Ver2 Design Goals
+### Ver1 Implementation
 
-For cloudSmoker2, the ADC design goals are:
+cloudSmoker1 used an ADS1015.
 
-- Increase effective resolution across the full temperature range, particularly lower temperatures  
-- Better match ADC range to sensor output  
-- Reduce reliance on aggressive filtering  
-- Maintain simple integration (I2C preferred)  
+| Device | Resolution | ADC supply |
+| ------- | ---------- | ---------- |
+| ADS1015 | 12-bit | 5 V |
 
+The two thermistor channels used different bias resistors:
 
-## ADC Selection
+| Probe | Bias resistor |
+| ----- | ------------- |
+| PIT | 9.09 kΩ |
+| MEAT | 75 kΩ |
 
-### Chosen Device
+The resistor values were selected for the original cloudSmoker1 implementation, but the 9.09 kΩ pit resistor in particular resulted in a relatively small voltage change over the useful pit-temperature range.
 
-ADS1115 (16-bit I2C ADC)
+The ADC therefore used only part of its available input range.
 
+### Filtering and Oversampling
 
+Ver1 used several techniques to improve the temperature readings:
 
-#### Key Improvements
+- Analog input low-pass filtering at approximately 16 Hz 
+- Oversampling
+- Median filtering
+
+These worked well in practice, but they cannot recover resolution that is not present in the ADC measurement.
+
+---
+
+## cloudSmoker2
+
+### Design Goals
+
+The Ver2 ADC design was intended to improve the measurement chain without making it unnecessarily complicated.
+
+The main goals were:
+
+- Increase ADC resolution
+- Make better use of the available ADC input range
+- Select a bias resistor better suited to the 1 MΩ thermistors and optimised over full cook temperature range, not just "done" temperature as implemented in Ver1
+- Allow the ADC gain to be adjusted for different parts of the thermistor curve
+- Retain I2C for simple connection to the ESP32
+
+### ADC Selection
+
+cloudSmoker2 uses an ADS1115 16-bit I2C ADC.
 
 | Feature | ADS1015 | ADS1115 |
-|--------|--------|--------|
+| ------- | ------- | ------- |
 | Resolution | 12-bit | 16-bit |
-| Step size | ~0.8 mV | ~0.125 mV |
-| Dynamic range usage | Limited (Ver1) | Improved (Ver2) |
+| ADC supply | 5 V | 5 V |
+| Interface | I2C | I2C |
+| PGA | *Yes | Yes |
 
+_*note ADS1015 PGA capabilities not implemented in cloudSmoker1_
 
-### Practical Impact
+The nominal ADC step size is determined by the selected PGA range, rather than simply by the ADC supply voltage.
 
-With improved bias resistor selection (~150 kΩ) and ADS1115:
+For example, the ADS1115 has the following nominal full-scale ranges:
 
-- Larger usable voltage span (~1.7V vs ~0.5V)  
-- Higher resolution per °C  
-- Reduced quantisation error  
-- Smoother readings without excessive filtering  
+| PGA setting | Full-scale range | LSB |
+| ----------- | ---------------- | --- |
+| ±6.144 V | 12.288 V | 187.5 µV |
+| ±4.096 V | 8.192 V | 125 µV |
+| ±2.048 V | 4.096 V | 62.5 µV |
+| ±1.024 V | 2.048 V | 31.25 µV |
+| ±0.512 V | 1.024 V | 15.625 µV |
+| ±0.256 V | 0.512 V | 7.8125 µV |
 
+The ±6.144 V range is a nominal ADC range; with a 5 V supply the actual input voltage must still remain within the ADC supply rails.
 
+The important point is that **ADC resolution is determined by the selected PGA range, not by assuming a 0–3.3 V ADC input range**.
 
-### Resolution Comparison
+---
 
-Approximate effective resolution:
+## Bias Resistor
 
-| Configuration | Counts per °C (low temp) |
-|--------------|--------------------------|
-| Ver1 (9k + ADS1015) | ~5–10 |
-| Ver2 (150k + ADS1115) | ~40–80 |
-| Ver2 + PGA | ~100–300 |
-=---
+cloudSmoker2 standardised on a single **120 kΩ precision bias resistor** value with the 1 MΩ, β ≈ 4608 K thermistors.
 
-### Programmable Gain Amplifier (PGA)
+This is a substantial change from the Ver1 values:
 
-The ADS1115 includes a programmable gain amplifier which allows the input range to be reduced.  The PGA was not utilised in the Ver1 design.
+| Version | Probe | Bias resistor |
+| ------- | ----- | ------------- |
+| cloudSmoker1 | PIT | 9.09 kΩ |
+| cloudSmoker1 | MEAT | 75 kΩ |
+| cloudSmoker2 | 4 Thermistor channels | 120 kΩ |
 
-### Benefits
+The higher resistance provides a much larger voltage swing from the thermistor over the useful temperature range.
 
-The entire point of optimising the bias resistor is that the thermistor performance curve is not linear but "S shaped" where resolution is reduced away from the optimal bias resistor point.  This alone makes a good argument for PGA implementation on measurement shoulders.  Selective employment of the PGA should lead to:
-- Increased resolution when measuring lower voltages  
-- Better utilisation of ADC range  
+The optimum value is not simply the largest possible resistor. The thermistor resistance changes by a large amount with temperature, so the voltage sensitivity of the divider also changes across the operating range.
 
+The 120 kΩ value is a compromise between:
 
+- Voltage sensitivity
+- ADC input range
+- Thermistor operating range
+- Self-heating
+- ADC/source impedance considerations
+
+---
+
+## PGA
+
+The ADS1115 includes a programmable gain amplifier which allows the ADC full-scale range to be selected in firmware.
+
+This is useful because the thermistor divider does not have constant sensitivity over its temperature range. At some temperatures a small change in temperature produces a relatively large voltage change, while at others the voltage change is much smaller.
+
+Using the PGA allows the ADC range to be reduced where appropriate, increasing the number of ADC counts available for a given voltage change.
+
+The PGA therefore provides another way of matching the ADC to the thermistor rather than relying solely on the bias resistor.
 
 ### Considerations
 
-- Gain switching introduces complexity  
-- Requires careful handling to avoid instability  
-- Adds firmware overhead  
+Gain switching adds some firmware complexity.
 
+The selected gain must also provide sufficient headroom for the measured voltage. The ADC must never be driven outside its valid input range.
 
+For this reason, PGA selection will be based on the expected thermistor voltage at each measurement point rather than simply selecting the highest available gain.
 
 ### Design Decision
 
-Althugh considered optional, PGA will be employed in cloudSmoker2.
+The PGA will be used in cloudSmoker2.
 
 The combination of:
-- Improved bias resistor selection  
-- Higher native resolution  
 
-already provides sufficient performance for the application.
+- 120 kΩ bias resistors
+- 16-bit ADS1115 conversion
+- Appropriate PGA selection
+- Oversampling and filtering
+
+provides substantially more measurement resolution than the Ver1 arrangement.
 
 ---
 
 ## Channel Configuration
 
-Each ADS1115 provides 4 input channels.
+Each ADS1115 provides four single-ended input channels.
 
-Planned usage:
+The current design uses:
 
-- 4 × thermistor probes (via 2 ADCs)  
-- 1 × battery voltage measurement  
+- AIN0 — PIT
+- AIN1 — MEAT1
+- AIN2 — MEAT2
+- AIN3 — MEAT3
 
-This allows clean separation and avoids multiplexing complexity within a single device.
+This avoids multiplexing the thermistors through an external analog multiplexer.
 
 ---
 
 ## Filtering Strategy
 
-Ver1 filtering approach is retained:
+The basic filtering approach from Ver1 is retained.
 
-- Analog low-pass filter (~10–20 Hz)  
-- Oversampling  
-- Median filtering  
+### Analog filtering
 
-The ADS1115 also provides internal digital filtering, further improving stability.  As a consequence, the ADC should no longer be the primary limitation in the measurement system where performance is now dominated 
-- Thermistor characteristics  
-- Bias resistor selection  
-- Analog signal integrity  
+Each thermistor input uses an RC low-pass filter:
 
+- R = 10 kΩ
+- C = 1 µF
+- Cutoff ≈ 16 Hz
 
+The goal is to remove ~230V mains hum as the high impedance 1 MΩ (1x10E6 ohms) thermistor combined with a long 1.83m cable acts like an antenna. 
 
-Upgrading the ADC from the 12-bit ADS1015 to a 16-bit ADS1115 provides a meaningful improvement:
+### Digital processing
 
-- Higher resolution  
-- Better utilisation of sensor output  
-- Reduced need for aggressive filtering  
+The firmware also uses:
 
-Combined with the revised thermistor bias strategy, this results in a significantly more capable and balanced measurement system.
+- Oversampling
+- Median filtering
+
+The ADS1115 provides its own internal conversion filtering as part of its delta-sigma architecture.
+
+The purpose of the filtering is primarily to reduce noise and short-term fluctuations. It is not intended to compensate for inadequate ADC resolution.
+
+With the Ver2 ADC, bias resistor and PGA selection, ADC quantisation should no longer be the dominant limitation in the temperature measurement.
+
+The remaining limitations are more likely to come from:
+
+- Thermistor characteristics
+- Bias resistor selection
+- ADC/source impedance
+- Analog noise
+- Thermistor and cable construction
+- Calibration accuracy
+
+---
+
+## Summary
+
+The move from the ADS1015 to the ADS1115 is only part of the Ver2 improvement.
+
+The more important change is improved treatment of the thermistor, bias resistor and ADC as a single measurement system.
+
+cloudSmoker1 used:
+
+- 12-bit ADS1015
+- 9.09 kΩ bias resistor for the PIT channel
+- 75 kΩ bias resistor for the MEAT channel
+- 5 V ADC supply
+- Filtering and oversampling
+
+cloudSmoker2 uses:
+
+- 16-bit ADS1115
+- 120 kΩ bias resistors
+- 5 V ADC supply
+- Programmable gain
+- Filtering and oversampling
+
+The higher-resolution ADC provides more available counts, while the 120 kΩ bias resistor and PGA allow those counts to be used more effectively across the thermistor's operating range.
+
+---
 
 ## ADC Pinout
 
 Pinout for U6 (ADS1115IRUGR):
 
-| Pin number | Pin name  | Pin net      |
-|:------------:|-----------|--------------|
-| 10| SCL| I2C\_SCL\_5V|
-| 9          | SDA       | I2C\_SDA\_5V |
-| 8          | VDD       | +5V          |
-| 7          | AIN3      | MEAT3        |
-| 6          | AIN2      | MEAT2        |
-| 5          | AIN1      | MEAT1        |
-| 4          | AIN0      | PIT          |
-| 3          | GND       | GND          |
-| 2          | ALERT/RDY | NC           |
-| 1          | ADDR      | GND          |
-
-
+| Pin number | Pin name | Pin net |
+| :--------: | -------- | ------- |
+| 10 | SCL | I2C_SCL_5V |
+| 9 | SDA | I2C_SDA_5V |
+| 8 | VDD | +5V |
+| 7 | AIN3 | MEAT3 |
+| 6 | AIN2 | MEAT2 |
+| 5 | AIN1 | MEAT1 |
+| 4 | AIN0 | PIT |
+| 3 | GND | GND |
+| 2 | ALERT/RDY | NC |
+| 1 | ADDR | GND |
 
