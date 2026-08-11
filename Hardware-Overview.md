@@ -10,6 +10,14 @@ And so it is with cloudSmoker2.  With temperature monitoring channel expansion a
 
 Having always admired the Japanese artisan practice of **Kodawari (こだわり)** - pursuit of excellence for its own sake - I set myself the goal to apply the highest level of craftsmanship and forethought into cloudSmoker2 that my current skill levels will allow. My intent is to make a device that works and feels like a professional tool versus a crude hobbyist project like cloudSmoker1. I'll leave it up to you to judge if I met that standard. 
 
-The wiki's Hardware Section provides an overview of the hardware selection, design choices and optimisation.  
+Rather than just detailing my final design (the _**what**_), the intent of the wiki's Hardware Section is to document the _**why**_ behind my choices on hardware selection, design and optimisation. 
+
+It's organised into the following sections
+* Power
+* Microcontroller  
+* Analog Measurement (Thermistors / ADC)
+* UI and Peripherals 
+
+
 
  
