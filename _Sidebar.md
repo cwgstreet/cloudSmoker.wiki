@@ -25,7 +25,7 @@
     * [Bias Resistor Selection](Ver2-Bias-Resistor-Selection)
     * [High-Impedance Design Considerations](High-Impedance-Thermistor-Design-Considerations)
     * [Signal Conditioning](Signal-Conditioning)
-    * [Calibration](Calibration)
+    * [Probe Calibration](Calibration)
     * [ADC](V2-ADC)
 * 🎛️ [**Peripherals, UI & Bus**](V2-ADC)
     * [I2C Design & Level Shifting](V2-I2C_level_shifting)
