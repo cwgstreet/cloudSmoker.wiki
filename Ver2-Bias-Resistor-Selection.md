@@ -2,11 +2,13 @@
 
 ## Background: Design Evolution
 
-For **cloudSmoker1**, the thermistor front-end design was [tuned directly](https://github.com/cwgstreet/cloudSmoker/wiki/V1-Design-Consideration_Thermistors-Module_optimisation) for barbecue smoker operations. During the initial cloudSmoker1 design, the overarching goal was simple: get a clean, confident reading exactly when the cook was hit or maintaining a specific band. For the meat probe, that meant tracking around **95°C (203°F)** for a brisket. For the pit probe, it meant stabilizing a low-and-slow profile around **110–130°C (225–250°F)**. This is illustrated in the plot below.
+For **cloudSmoker1**, the temperature measurement front-end design was [tuned directly](https://github.com/cwgstreet/cloudSmoker/wiki/V1-Design-Consideration_Thermistors-Module_optimisation) for barbecue smoker operations. During the initial cloudSmoker1 design, the overarching goal was simple: get a clean, confident reading exactly when the cook target temperature was hit or, in the case of the pit probe, maintaining temperature within a specific band. For the meat probe, that meant tracking around **95°C (203°F)** for a brisket. For the pit probe, it meant stabilizing a low-and-slow profile around **110–130°C (225–250°F)**. This is illustrated in the plot below.
 
 <img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Maverick%20probes%20volt%20div%20sensitivity%20optimised.png?raw=true" width="70%">
 
-Although this approach optimised measurement accuracy at the target "brisket done" temperature, it also led to accuracy trade-offs at lower temperatures, both as the brisket went through its cook or if alternative meat cuts (with lower meat done temps) were cooked.   What wasn’t fully appreciated during the cloudSmoker1 design was how dramatically the choice of the voltage divider's bias resistor shapes the **entire behavior of the curve** and too much emphasis was placed on greatest accuracy at the final target temperature. The cloudSmoker2 design revisits this with a broader design intent: **Support a wider variety of low-temp and high-temp cooking styles while making much better use of the ADC's full dynamic range.**
+Although this approach optimised measurement accuracy at the target "brisket done" temperature, it also led to accuracy trade-offs at lower temperatures, both as the brisket went through its cook or if alternative meat cuts (with lower final _**meat done**_ temps) were cooked.   
+
+What wasn’t fully appreciated during the cloudSmoker1 design was how dramatically the choice of the voltage divider's bias resistor shapes the **entire behavior of the curve** and too much emphasis was placed on greatest accuracy at the final target temperature. The cloudSmoker2 design revisits this with a broader design intent: **Support a wider variety of low-temp and high-temp cooking styles while making much better use of the ADC's full dynamic range.**
 
 ---
 
@@ -80,27 +82,6 @@ Based on this design review, it was decided not to continue the ver1 approach of
 
 ---
 
-## ADC Voltage
-
-The cloudSmoker2 design has both dual 3V3 and 5V power rails available but powering the ADC with the 5V rail provides increased measurement resolution (greater mv/ADC reading).  The trade off is that the ADS1115 I2C signals must be voltage level shifted before reaching the 5V intolerant ESP32 microcontroller.
-
-Using an unified 120 kΩ hardware layout running on a **5.0V system rail**, the voltage division behaves well across the ADC inputs:
-
-$$\text{V}_{out} = 5.0\text{V} \times \left( \frac{R_{ntc}}{R_{bias} + R_{ntc}} \right)$$
-
-| Temperature | $R_{ntc}$ Value | $V_{out}$ (5.0V ADC Rail) |
-| :---: | :---: | :---: |
-| **25°C** | 1,000 kΩ | ~4.46 V |
-| **54°C** | 240 kΩ | ~3.33 V |
-| **70°C** | 120 kΩ | ~2.50 V |
-| **95°C** | 50 kΩ | ~1.47 V |
-| **130°C** | 25 kΩ | ~0.86 V |
-
-### Performance Improvements
-* **Dynamic Range Maximization:** the device now utilises a larger **~2.5V swing** across the active cooking range, compared to the cramped fractions of a volt seen in V1's worst-case profiles.
-* **Hardware Harmonization:** All analog channels on the PCB are completely identical. Any probe jack can handle a pit or meat probe interchangeably, with scaling handled cleanly and uniformly by the core firmware.
-
----
 
 ## Summary Comparison
 
