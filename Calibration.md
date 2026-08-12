@@ -2,9 +2,13 @@
 
 ## Overview
 
-This document describes a lightweight calibration method for thermistor probes used in **cloudSmoker Ver2**.
+Up to now, the design process focused on the analog subcircuit front-end signal chain to optimise measurement utility and accuracy.  This done, the final measurement accuracy now becomes dependent on the individual probe manufacturing variation and tolerances. 
 
-The approach applies a simple **2-point calibration** on top of the existing Steinhart–Hart calculation to remove probe-to-probe variation while keeping implementation and user workflow simple.
+These errors can be reduced, if desired, by implementing a probe calibration procedure where the cloudSmoker user can enter and store in firmware, probe-specific calibration factors to further correct out any manufacturing measurement variation. 
+
+This section describes a lightweight calibration procedure for thermistor probes used in **cloudSmoker2**.
+
+The approach applies a simple **2-point linear calibration** on top of the existing Steinhart–Hart calculation to remove probe-to-probe variation while keeping implementation and user workflow simple.
 
 ---
 
@@ -32,9 +36,13 @@ Where:
 - `a` = gain correction  
 - `b` = offset correction  
 
-These values are stored **per probe**.
+Once measured, these values are entered in the firmware setup and stored **per probe**.  Consequently, it becomes important to tag probes as these values are unique to each probe.  
+
+If the user does not wish to calibrate the specific probes, the initial calibration firmware assumption (a=1 and b=0) makes this calibration calculation null. 
 
 ---
+
+# Calibration Procedure
 
 ## Required Equipment
 
@@ -43,6 +51,7 @@ These values are stored **per probe**.
 - Container for immersion  
 - Stirring implement  
 - Timer or stable reading observation  
+- some method to tag (suggest coloured tube or tag near plug) and identify each probe as the calibration factors are unique to that probe
 
 ---
 
@@ -87,6 +96,9 @@ T_true_2 = 100°C
 ```
 
 > Note: Optional altitude correction can be applied but is not critical for this application.
+
+
+You may want to take six measurements 15 seconds apart and average results.
 
 ---
 
