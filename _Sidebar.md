@@ -21,7 +21,7 @@
 * 🧠 [**Microcontroller**](V2-Microcontroller)
     * [Pin Out Table](V2-Micontroller-Pin-Out)
 * 🌡️ [**Analog Subcircuit**](V2-Analog-subcurcuit)
-    * [Thermistors Front-End](V2-Thermistors)
+    * [Thermistors Selection](V2-Thermistors)
     * [Bias Resistor Selection](Ver2-Bias-Resistor-Selection)
     * [High-Impedance Design Considerations](High-Impedance-Thermistor-Design-Considerations)
     * [Signal Conditioning](Signal-Conditioning)
