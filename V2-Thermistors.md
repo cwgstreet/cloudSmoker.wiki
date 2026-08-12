@@ -6,7 +6,7 @@
 
 In **cloudSmoker1**, the meat probe thermistor front-end was [deliberately optimised](V1-Design-Consideration_Thermistors-Module_optimisation) for a very specific use case: accurately detecting when a brisket reaches its “done” temperature (~95°C / 203°F).
 
-The probes used (Maverick ET-732 / ET-733) contain a **Semitec 105GT-2 thermistor** with a nominal resistance of **1 MΩ at 25°C** and a relatively high **β ≈ 4608 K**. That higher beta value means the resistance drops off more steeply with temperature than many common thermistors, which has a noticeable impact on how the divider behaves.
+The probes used (Maverick ET-732 / ET-733) contain a **Semitec 105GT-2 thermistor** with a very high nominal resistance of **1 MΩ at 25°C** and a relatively high **β ≈ 4608 K**. That higher beta value means the resistance drops off more steeply with temperature than many common thermistors, which has a noticeable impact on how the divider behaves.
 
 ### Typical Probe Resistance
 
@@ -23,7 +23,7 @@ The wide range indicates that the choice of **bias resistor** ($R_{bias}$) is go
 
 ## Ver1 Design Approach
 
-For the meat probe in Ver1, a **$9.09\text{ k}\Omega$ (1%)** bias resistor was selected.
+For the meat probe in cloudSmoker1, a **$9.09\text{ k}\Omega$ (1%)** bias resistor was selected.
 
 This was an [intentional design decision](https://github.com/cwgstreet/cloudSmoker/wiki/V1-Design-Consideration_Thermistors-Module_optimisation).  In hindsight, it resulted in performance trade-offs that were not recognised at the time of Ver1 development.
 
@@ -32,8 +32,8 @@ This was an [intentional design decision](https://github.com/cwgstreet/cloudSmok
 The goal was to maximise sensitivity right where it mattered most:
 
 - Maximise $dV/dT$ near $\approx 95^\circ\text{C}$  
-- Stretch the voltage response in the “brisket done” region  
-- Accept compression elsewhere as a trade-off  
+- Stretch the voltage response in the “brisket done” region (95 degC / 203 degF) 
+- Accept measurement compression elsewhere as a trade-off  
 
 The pit probe, by contrast, used a **$75\text{ k}\Omega$** resistor, which produced a much more balanced response simply because it was closer to the thermistor resistance at the intended pit operating temperature range.
 
@@ -110,10 +110,7 @@ That places the midpoint of interest (around $65\text{--}70^\circ\text{C}$) at r
 Based on that, the revised bias resistor recommendation is:
 
 - **Selected:** $120\text{ k}\Omega$ (0.1%)  
-- **Acceptable Range:** $100\text{ k}\Omega$ to $150\text{ k}\Omega$  
-
-
----
+- **Acceptable Range:** $100\text{ k}\Omega$ to $150\text{ k}\
 
 ---
 
