@@ -7,7 +7,7 @@ cloudSmoker1 used an ADS1015 12-bit I2C ADC. It worked adequately, but the combi
 
 CloudSmoker2 design addresses this with:
 
-- A better choice of thermistor bias resistor
+- further optimising thermistor bias resistor selection
 - A higher resolution ADS1115 ADC
 - Use of the ADS1115 programmable gain amplifier (PGA)
 - Retaining the same basic analog filtering and oversampling approach used in cloudSmoker1
@@ -18,15 +18,9 @@ Both versions power the ADC from the **5V rail**, which also provides a secondar
 
 ## cloudSmoker1
 
-### Ver1 Implementation
+### cloudSmoker1 ADC implementation 
 
-cloudSmoker1 used an ADS1015.
-
-| Device | Resolution | ADC supply |
-| ------- | ---------- | ---------- |
-| ADS1015 | 12-bit | 5 V |
-
-The two thermistor channels used different bias resistors:
+cloudSmoker1 used a 12 bit ADS1015 ADC powered from the 5V rail.  As discussed in previous sections, cloudSmoker1 implemented different bias resistors optimised for each of the two thermistor channels:
 
 | Probe | Bias resistor |
 | ----- | ------------- |
@@ -39,13 +33,13 @@ The ADC therefore used only part of its available input range.
 
 ### Filtering and Oversampling
 
-Ver1 used several techniques to improve the temperature readings:
+cloudSmoker1 also employed several techniques to improve the temperature readings, including:
 
 - Analog input low-pass filtering at approximately 16 Hz 
 - Oversampling
 - Median filtering
 
-These worked well in practice, but they cannot recover resolution that is not present in the ADC measurement.
+While these worked well in practice, they cannot recover resolution that is not present in the ADC measurement.
 
 ---
 
@@ -53,7 +47,7 @@ These worked well in practice, but they cannot recover resolution that is not pr
 
 ### Design Goals
 
-The Ver2 ADC design was intended to improve the measurement chain without making it unnecessarily complicated.
+The Ver2 ADC design is intended to improve the measurement chain without making it unnecessarily complicated.
 
 The main goals were:
 
@@ -74,9 +68,9 @@ cloudSmoker2 uses an ADS1115 16-bit I2C ADC.
 | Interface | I2C | I2C |
 | PGA | *Yes | Yes |
 
-_*note ADS1015 PGA capabilities not implemented in cloudSmoker1_
+_*note ADS1015 PGA capabilities available not implemented in cloudSmoker1_
 
-The nominal ADC step size is determined by the selected PGA range, rather than simply by the ADC supply voltage.
+The nominal ADC step size is best determined by the selected PGA range, rather than simply by the ADC supply voltage.
 
 For example, the ADS1115 has the following nominal full-scale ranges:
 
@@ -91,13 +85,13 @@ For example, the ADS1115 has the following nominal full-scale ranges:
 
 The ±6.144 V range is a nominal ADC range; with a 5 V supply the actual input voltage must still remain within the ADC supply rails.
 
-The important point is that **ADC resolution is determined by the selected PGA range, not by assuming a 0–3.3 V ADC input range**.
+The important point is that **ADC resolution is determined by the selected PGA range, not by assuming a 0–3.3 or 5V ADC input range**.
 
 ---
 
 ## Bias Resistor
 
-cloudSmoker2 standardised on a single **120 kΩ precision bias resistor** value with the 1 MΩ, β ≈ 4608 K thermistors.
+cloudSmoker2 design standardised on a single **120 kΩ precision bias resistor** value with the 1 MΩ, β ≈ 4608 K thermistors.
 
 This is a substantial change from the Ver1 values:
 
@@ -146,7 +140,7 @@ $$\text{V}_{out} = 5.0\text{V} \times \left( \frac{R_{ntc}}{R_{bias} + R_{ntc}} 
 
 The ADS1115 includes a programmable gain amplifier which allows the ADC full-scale range to be selected in firmware.
 
-This is useful because the thermistor divider does not have constant sensitivity over its temperature range. At some temperatures a small change in temperature produces a relatively large voltage change, while at others the voltage change is much smaller.
+This is useful because the thermistor divider does not have constant sensitivity over its temperature range; eg the classic thermistor response S-curve. At some temperatures a small change in temperature produces a relatively large voltage change, while at others the voltage change is much smaller.
 
 Using the PGA allows the ADC range to be reduced where appropriate, increasing the number of ADC counts available for a given voltage change.
 
