@@ -51,6 +51,7 @@
 
 ###  :printer:Enclosure
 * :triangular_ruler:[**CAD Design**](V2-firmware)
+* [**3D Printing**](V2-3D_printing)
 
 ---
 
