@@ -2,6 +2,9 @@
 
 ## Overview
 
+<img align="right" width="350"  src="https://github.com/cwgstreet/cloudSmoker/blob/8a35bdf7d8cb45599fa66301b9d69fc0da21d485/Images/cloudSmoker2_top_enclosure_multi-colour_print.jpg">
+
+
 The cloudSmoker2 custom enclosure is designed to be 3D printed with the tools I had available:
 * Prusa Mk3s+ 3D Printer
 * PTEG Filament (generally Prusament but also lower cost PTEG manufacture in Australia - filament profiles matter so choose carefully and tune as required)
@@ -22,7 +25,6 @@ Unlike more modern Prusa, Bamboo and other popular printers, my Prusa Mk3s+ prin
 :warning: **Disclaimer:  _AI used to summarise and document multi-colour print workflow (based on an earlier, non-AI, project I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_**
 ### cloudSmoker2 Top Enclosure Logo
 
-<img align="right" width="350"  src="https://github.com/cwgstreet/cloudSmoker/blob/8a35bdf7d8cb45599fa66301b9d69fc0da21d485/Images/cloudSmoker2_top_enclosure_multi-colour_print.jpg">
 
 
 ### 1. System Presets (starting point)
