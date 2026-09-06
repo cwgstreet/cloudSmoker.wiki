@@ -1,9 +1,25 @@
 # 3D Printing
 
+## Overview
+
+The cloudSmoker2 custom enclosure is designed to be 3D printed with the tools I had available:
+* Prusa Mk3s+ 3D Printer
+* PTEG Filament (generally Prusament but also lower cost PTEG manufacture in Australia - filament profiles matter so choose carefully and tune as required)
+* PrusaSlicer Ver 2.9.6
+
+My printer, although superseded by various newer models, prints reliably and fairly accurately, from original assembly to now - which is why I am a fan of Prusa gear.  As such, I have not performed any special calibration tests nor modified the printer from the kit version I purchased.  
+
+Print quality and accuracy do matter to me so I do pay attention to my slicer settings.  
+
+Print files and settings are available both in the repository and will also be shared through the Prusa Printables website.
 
 
 
 ## Manual Multi-Colour Logo Print — PrusaSlicer 2.9.6 / MK3S+ / Prusament PETG
+
+Unlike more modern Prusa, Bamboo and other popular printers, my Prusa Mk3s+ printer (without the MMU upgrade) is a single filament / single colour printer.  However, if you are willing to jump through hoops, this limitation can be overcome in the slicer.  The following section documents this convoluted process.
+
+:warning: **Disclaimer:  _AI used to summarise and document multi-colour print workflow (based on an earlier, non-AI, project I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_**
 ### cloudSmoker2 Top Enclosure Logo
 
 ### 1. System Presets (starting point)
@@ -88,4 +104,3 @@ Before committing filament, scrub the sliced Preview and confirm:
 5. Unattended from there.
 
 
-Disclaimer:  AI used to develop print workflow (based on earlier non-AI projects I have done) and workflow summarised by AI
