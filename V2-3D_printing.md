@@ -105,7 +105,7 @@ Before committing filament, scrub the sliced Preview and confirm:
 1. Shell + logo layer 1 print (visible face, shared bed layer).  Ensure first layer z-height is optimum.
 2. M600 pause/beep for the manual colour change into the logo region.  Make sure to wipe off any blobs or oozing filament as nozzle moves to print after colour change - I just use a paper towel or brass nozzle toothbrush
 3. Logo layer 2 (hidden bonding layer) completes.
-4. Final M600 back to shell colour.  Again, make sure nozzle is clear as printer starts up again.
+4. Final M600 manual filament colour change back to shell colour.  Again, make sure nozzle is clear as printer starts up again.
 5. Unattended from there.
 
 
