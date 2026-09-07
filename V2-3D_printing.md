@@ -12,15 +12,15 @@ The cloudSmoker2 custom enclosure is designed to be 3D printed with the tools I 
 
 My printer, although superseded by various newer models, prints reliably and fairly accurately, from original assembly to now - which is why I am a fan of Prusa gear.  As such, I have not performed any special calibration tests nor modified the printer from the kit version I purchased.  
 
-Print quality and accuracy do matter to me so I do pay attention to my slicer settings.  
+Print quality and accuracy matter to me so I pay attention to my slicer settings.  
 
-Print files and settings are available both in the repository and will also be shared through the Prusa Printables website.
+Print files and settings are available both in the [cloudSmoker2 repository](https://github.com/cwgstreet/cloudSmoker/tree/main/Enclosure) and will also be shared through the Prusa Printables website once the project is complete.
 
 
 
 ## Manual Multi-Colour Logo Print — PrusaSlicer 2.9.6 / MK3S+ / Prusament PETG
 
-Unlike more modern Prusa, Bamboo and other popular printers, my Prusa Mk3s+ printer (without the MMU upgrade) is a single filament / single colour printer.  However, if you are willing to jump through hoops, this limitation can be overcome in the slicer.  The following section documents this convoluted process.
+Unlike modern Prusa, Bamboo and other mainstream printers, my older Prusa Mk3s+ printer (without the MMU upgrade) is a single filament / single colour printer.  Regardless, if you are willing to jump through hoops, this limitation can be overcome in the slicer.  The following section documents the convoluted process to achieve multi-colour prints.
 
 :warning: **Disclaimer:  _AI used to summarise and document multi-colour print workflow (based on an earlier, non-AI, project I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_**
 ### cloudSmoker2 Top Enclosure Logo
@@ -32,12 +32,12 @@ Unlike more modern Prusa, Bamboo and other popular printers, my Prusa Mk3s+ prin
 | Setting  | Preset |
 |----------|--------|
 | Printer  | Original Prusa MK3S & MK3S+ — 0.4mm nozzle |
-| Print    | 0.20mm QUALITY @MK3S |
+| Print    | 0.20mm **QUALITY** @MK3S |
 | Filament | Prusament PETG (default ~250°C nozzle, 85°C bed, all layers) |
 
 The logo part is 0.4mm tall (modelled in FreeCAD) ÷ 0.2mm layer height = **2 layers automatically** — no manual "layer count" setting exists or is needed. Confirm in the sliced Preview that the logo's top surface lands exactly on the layer-2/layer-3 boundary (not partway into layer 3). If it doesn't, fix the pad/pocket depth in FreeCAD to be dead-on 0.400mm — don't try to compensate in the slicer.
 
-### 2. Manual MMU (Virtual Extruder) Setup — one-time printer profile
+### 2. Manual MMU (Virtual Extruder) Setup — one-time printer profile modification
 
 **Printer Settings → General**
 - Extruders: `2`
@@ -54,7 +54,7 @@ The logo part is 0.4mm tall (modelled in FreeCAD) ÷ 0.2mm layer height = **2 la
 - Filament parking position: `0`
 - Extra loading distance: `0`
 
-(These stop filament retracting into the heatsink and eliminate the blob normally caused in the wipe tower after a change.)
+(These changes stop filament retracting into the heatsink and eliminate the blob normally caused in the wipe tower after a change.)
 
 **Print Settings → Multiple Extruders (Wipe tower)**
 - Disable the wipe tower entirely, **or** if enabled, disable "Prime all printing extruders."
@@ -83,7 +83,7 @@ Because the logo is only 2 layers thick, the print preset's normal top/bottom so
 
 To remove an override later: hover the setting row under the part in the object tree and click the small revert icon that appears, or right-click the row → Remove.
 
-### 5. Print Quality Settings
+### 5. Recommended Print Quality Settings
 
 | Setting | Location (PrusaSlicer 2.9.6) | Value | Note |
 |---|---|---|---|
@@ -102,10 +102,10 @@ Before committing filament, scrub the sliced Preview and confirm:
 
 ### 7. At Print Time
 
-1. Shell + logo layer 1 print (visible face, shared bed layer).
-2. M600 pause/beep for the colour change into the logo region.
+1. Shell + logo layer 1 print (visible face, shared bed layer).  Ensure first layer z-height is optimum.
+2. M600 pause/beep for the manual colour change into the logo region.  Make sure to wipe off any blobs or oozing filament as nozzle moves to print after colour change - I just use a paper towel or brass nozzle toothbrush
 3. Logo layer 2 (hidden bonding layer) completes.
-4. Final M600 back to shell colour.
+4. Final M600 back to shell colour.  Again, make sure nozzle is clear as printer starts up again.
 5. Unattended from there.
 
 
