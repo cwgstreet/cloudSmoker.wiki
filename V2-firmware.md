@@ -15,7 +15,9 @@ An MCAD (mechanical CAD) design process was followed where each component (pcb, 
     * Lanyard Loop - suspend cloudSmoker2 off grill handles, etc.
 * Multi-colour logo integrated into enclosure top and text embossing for jacks 
 
-## FreeCad Design Approach Overview
+## FreeCad Design 
+
+### Overview
 
 My FreeCad modelling predominantly uses the Part Design workbench workflow.  As much as possible I followed a best practice modelling workflows to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  For example, I avoided referencing sketches to earlier model feature faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This should improve model robustness and better facilitate future customisation although major edits will still likely cause TNP errors that will have to be resolved.
 
@@ -26,6 +28,16 @@ Finally, I delayed adding small scale chamfers and fillet features to the end of
 
 ### Model Features
 
+#### Antenna Cutout
+
+#### Lid to Base Snapfit 
+
+#### SMP-RP coax cable guides
+
+#### Display capture and retention
+
+#### cloudSmoker2 logo
+
 
 #### Magnetic Base
    * fully encased magnet in base (pockets) 
@@ -34,3 +46,22 @@ Finally, I delayed adding small scale chamfers and fillet features to the end of
    * Use slicer settings to pause printer once pocket is fully printed, mnually place magnets and resume to encapsulate
    * number magnets / layout pattern tbc
    * Corner layout pattern example (dual magnets closely spaced together to increase strength)
+
+
+
+### Model Export
+
+Once the enclosure model was complete, I had four bodies that required exporting and printing:
+1. Top Enclosure
+2. Logo
+3. Display Clip
+4. Base Enclosure
+
+Parts 1 and 2 (Top Enclosure and Logo) are printed together as part of a manual multi-colour hack so that the logo can be printed in a contrasting colour on my single filament Mk3s+ printer - see [here](https://github.com/cwgstreet/cloudSmoker/wiki/V2-3D_printing).
+
+Prior to export, the following QC steps were taken on each part body
+  * Part Workbench / Part / Check Geometry - ensure that zero errors are reported before continuing.  If errors are reported, which is common for fillet and chamfer issues, go back and fix before proceeding
+  * Part Workbench / Part /  Copy / Simple Copy
+  * Part Workbench / Part /  Copy / Refine Shape
+
+The refined shape copies were then exported for printing and retention in the Repository.
