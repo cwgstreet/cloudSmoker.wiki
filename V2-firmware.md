@@ -1,6 +1,8 @@
 # Enclosure Design
 
-The enclosure was designed using FreeCAD v1.1.1
+The enclosure was designed using FreeCAD v1.1.1 for 3D printing by my Prusa Mk3s+ printer.
+
+## Design Parameters
 
 
 * Filament: PTEG for heat stability, strength and flexibility
