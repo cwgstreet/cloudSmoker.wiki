@@ -2,7 +2,7 @@
 
 The custom enclosure was designed using FreeCad v1.1.3 for 3D printing on my Prusa Mk3s+ printer.   
 
-An MCAD (mechanical CAD) design process was followed where each component (pcb, thermistor jacks, rotary encoder, round GC9A01 TFT display, 2.4 Mhz folding antenna and SMP-PR coax cable) were first individually modelled to allow geometry to be projected onto the enclosure for accurate cutouts and also to ensure component fits / clearances.  This level of modelling detail also greatly helped with minimising the enclosure size.
+An mechanical CAD (MCAD) design process was followed where each component (pcb, thermistor jacks, rotary encoder, round GC9A01 TFT display, 2.4 Mhz folding antenna and SMP-PR coax cable) were first individually modelled to allow geometry to be projected onto the enclosure for accurate cutouts and also to ensure component fits / clearances.  This level of modelling detail also greatly helped with minimising the enclosure size.
 
 ## Design Features
 
@@ -19,7 +19,7 @@ An MCAD (mechanical CAD) design process was followed where each component (pcb, 
 
 ### Overview
 
-My FreeCad modelling predominantly uses the Part Design workbench workflow.  As much as possible I followed a best practice modelling workflows to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  For example, I avoided referencing sketches to earlier model feature faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This should improve model robustness and better facilitate future customisation although major edits will still likely cause TNP errors that will have to be resolved.
+My FreeCad modelling process  uses the Part Design workbench workflow.  I predominantly followed a best practice modelling workflows to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  For example, I avoided referencing sketches to earlier model feature faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This should improve model robustness and better facilitate future customisation although major edits will still likely cause TNP errors that will have to be resolved.
 
 I took a parametric design approach, using FreeCad's VarSet feature, to better facilitate future model changes.  A VarSet is a dedicated object in FreeCad that stores custom user-defined parameters to drive parametric models directly from the project tree. Not only does this make model dimensions more explicit, this should facilitate tweaking of the model dimensions and tolerances to suit other 3D printers.  
 
@@ -28,9 +28,14 @@ Finally, I delayed adding small scale chamfers and fillet features to the end of
 
 ### Model Features
 
+#### Lid to Base Snapfit 
+
+
+
 #### Antenna Cutout
 
-#### Lid to Base Snapfit 
+
+
 
 #### SMP-RP coax cable guides
 
