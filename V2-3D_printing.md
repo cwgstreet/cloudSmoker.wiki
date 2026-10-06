@@ -5,14 +5,14 @@
 <img align="right" width="350"  src="https://github.com/cwgstreet/cloudSmoker/blob/8a35bdf7d8cb45599fa66301b9d69fc0da21d485/Images/cloudSmoker2_top_enclosure_multi-colour_print.jpg">
 
 
-The cloudSmoker2 custom enclosure is designed to be 3D printed with the tools I had available:
+The cloudSmoker2 custom enclosure is designed to be 3D printed using the tools I have available:
 * Prusa Mk3s+ 3D Printer
 * PTEG Filament (generally Prusament but also lower cost PTEG manufacture in Australia - filament profiles matter so choose carefully and tune as required)
 * PrusaSlicer Ver 2.9.6
 
-My printer, although superseded by various newer models, prints reliably and fairly accurately, from original assembly to now - which is why I am a fan of Prusa gear.  As such, I have not performed any special calibration tests nor modified the printer from the kit version I purchased.  
+My printer, although now superseded by various newer models, prints reliably and accurately, from assembly through to now - which is why I am a fan of Prusa gear.  As such, I have not performed any special calibration tests nor modified the printer from the kit version I purchased.  
 
-Print quality and accuracy matter to me so I pay attention to my slicer settings.  
+Print quality and accuracy matter to me so I do pay attention to my slicer settings.  
 
 Print files and settings are available both in the [cloudSmoker2 repository](https://github.com/cwgstreet/cloudSmoker/tree/main/Enclosure) and will also be shared through the Prusa Printables website once the project is complete.
 
