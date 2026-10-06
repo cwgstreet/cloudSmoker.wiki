@@ -20,9 +20,13 @@ Print files and settings are available both in the [cloudSmoker2 repository](htt
 
 ## Manual Multi-Colour Logo Print — PrusaSlicer 2.9.6 / MK3S+ / Prusament PETG
 
-Unlike modern Prusa, Bamboo and other mainstream printers, my older Prusa Mk3s+ printer (without the MMU upgrade) is a single filament / single colour printer.  Regardless, if you are willing to jump through hoops, this limitation can be overcome in the slicer.  The following section documents the convoluted process to achieve multi-colour prints.
+Unlike modern Prusa, Bamboo and other mainstream multi-filament printers, my older Prusa Mk3s+ printer (without the MMU upgrade) is a single filament / single colour printer.  Regardless, if you are willing to jump through a few setting hoops, this limitation can be overcome in the slicer.  
 
-:warning: **Disclaimer:  _AI used to summarise and document multi-colour print workflow (based on an earlier, non-AI, project I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_**
+The following section documents the convoluted process to achieve multi-colour prints with a single nozzle 3D printer like the Prusa Mk3S+.
+
+:warning: **Disclaimer:  _AI used to summarise and document the multi-colour print workflow (based on an earlier, non-AI, project workflow I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_**
+
+
 ### cloudSmoker2 Top Enclosure Logo
 
 
