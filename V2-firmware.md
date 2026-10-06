@@ -1,14 +1,14 @@
 # Enclosure Design
 
-The custom enclosure was designed using FreeCad v1.1.3 for 3D printing on my Prusa Mk3s+ printer.   
+The custom enclosure was designed using FreeCad v1.1.3 (and later v1.1.4) for 3D printing on my Prusa Mk3s+ printer.   
 
-An mechanical CAD (MCAD) design process was followed where each component (pcb, thermistor jacks, rotary encoder, round GC9A01 TFT display, 2.4 Mhz folding antenna and SMP-PR coax cable) were first individually modelled to allow geometry to be projected onto the enclosure for accurate cutouts and also to ensure component fits / clearances.  This level of modelling detail also greatly helped with minimising the enclosure size.
+A mechanical CAD (MCAD) design process was followed where each component (pcb, thermistor jacks, rotary encoder, round GC9A01 TFT display, 2.4 Mhz folding antenna and SMP-PR coax cable) were first individually modelled to allow geometry to be projected onto the enclosure for accurate cutouts and also to optimise component fits / clearances.  This level of modelling detail also greatly helped with minimising the enclosure size.
 
 ## Design Features
 
 * Filament: PTEG for heat stability, strength and flexibility
 * Shell thickness: 3mm
-* Snapfit top and bottom enclosure shells
+* Snapfit top and bottom enclosure shells with single pry notch opening designed for a plastic splodge pry-tool
 * Brass heatset insert nuts for PCB standoff and display clip fasteners
 * Mounting options:  
     * Magnetic Base - adhere to non-heated metallic surfaces like pellet hopper 
@@ -19,29 +19,48 @@ An mechanical CAD (MCAD) design process was followed where each component (pcb, 
 
 ### Overview
 
-My FreeCad modelling process  uses the Part Design workbench workflow.  I predominantly followed a best practice modelling workflows to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  For example, I avoided referencing sketches to earlier model feature faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This should improve model robustness and better facilitate future customisation although major edits will still likely cause TNP errors that will have to be resolved.
+My FreeCad modelling process primarily uses the Part Design workbench workflow.  I predominantly follow a best-practice FreeCad modelling workflows to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  
 
 I took a parametric design approach, using FreeCad's VarSet feature, to better facilitate future model changes.  A VarSet is a dedicated object in FreeCad that stores custom user-defined parameters to drive parametric models directly from the project tree. Not only does this make model dimensions more explicit, this should facilitate tweaking of the model dimensions and tolerances to suit other 3D printers.  
 
-Finally, I delayed adding small scale chamfers and fillet features to the end of the modelling process as these features commonly break models if added early.  If you want to customise the enclosure model beyond tweaking the VarSet dimensions, it may be a good idea to delete the chamfer / fillet features first, make your customisations and then add these features back in at the end.
+I avoid referencing sketches to model faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This should improve model robustness and better facilitate future customisation although major edits may still cause TNP errors or other model breakage that will have to be resolved.  Take your time here and fix errors by working sequentially down the tree.  The dependency graph may be useful. 
+
+Finally, I delay adding small scale final features, such as chamfers and fillet, until the end of the modelling process as these features commonly break models if added early.  If you want to customise the enclosure model beyond tweaking the VarSet dimensions, it may be a good idea to delete all the chamfer / fillet features from the tree first, then make your customisations and then manually add these features back in at the end.
 
 
 ### Model Features
+This section discusses some key elements of the design features.
 
-#### Lid to Base Snapfit 
+#### Enclosure Snap-fit Calibration
+I use brass heat-set insert nuts and M3 screws for both the display clip and also to affix the PCB onto the base enclosure standoffs.  
+Rather than use fasteners to join the top and base enclosure shells, I alternatively employed a Snap-fit approach.  This hides any fasteners and gives the enclosure a cleaner look.  
 
+Following initial assembly, the enclosure will rarely, if ever, need to be re-opened which also lends itself to a snap-fit approach. I deliberately designed closely fitting snap-fit joins which holds the shells very tightly together but also makes it a bit difficult to separate the first few times although a pry bar notch was added to make the shells easier to break apart without damaging the enclosure.  I did find that after breaking the shells apart two or three times, it became easier where I could even break them with a fingernail.  
 
+The snap-fit catch and pocket design can be a little tricky to achieve a tight "snap" fit and may need to be adjusted for your 3-D printer.  The snap fit parameters captured in the FreeCad model VarSet are what worked best for me but many need to be adjusted for your situation.  To speed up this calibration process and to save on filament, I have provided a reduced sized snap-fit test model that will print out in 30 minutes versus the full enclosure which will take in excess of ten hours to print.  I suggest to start with the dimensions I have in the model but if they are too loose / tight, use the test snap-fit model to quickly work out the best catch and pocket dimensions for your printer.
 
 #### Antenna Cutout
-
-
-
+The antenna I chose folds 90 degrees, so I added a cut-out in the enclosure to mount the antenna so that it will fold flat onto the top of the enclosure for storage.  If you use a different antenna, you may need to adjust the enclosure dimensions for this.
 
 #### SMP-RP coax cable guides
 
-#### Display capture and retention
+The antenna is connected by a 150mm long SMP-RP coax cable that terminates in a U.fl connector that affixes to the ESP32 module.  The base enclosure has three cable guides (small vertical pins) that were careful placed to ensure that bending radius of the cable were never tighter than datasheet maximums.
+
+#### Display capture and retention  (**move this to assembly?**)
+
+Accurately modelling the round 1.28" TFT (GC9A01 Driver IC) display was critical so that the multi-profiled display would lie flush against the top enclosure bevel.  These displays are notoriously fragile and the fit is accurate but tight so care is needed to avoid breakage
+  1) use 1 mm OD / 0.5 mm ID silicon tubing as a display protection gasket (I have modelled a small gasket capture channel in the bezel lip)
+  2) carefully push the display into the profiled cut-out - the fit will be tight but the display will not break if even firm pressure is applied
+  3) be cautious in tightening the display clip down as you want to firmly capture the display, not break it.
 
 #### cloudSmoker2 logo
+
+The cloudSmoker2 logo is modelled as an aligned but fully separate object / step file to facilitate multi-colour printing with my aging single nozzle printer.
+
+
+#### Thermal Management & Enclosure Ventilation
+
+The TLV76733 LDO is the only significant heat source, dissipating approximately 170mW typical (5V-to-3.3V at 100mA average) and 680mW during peak WiFi transmission bursts. With measurements occurring every 90–180 seconds, the device in standby most of the time so the average dissipation remains low. The LDO's thermal design is adequate: the exposed pad and ground stitching to the internal plane provide effective passive heat dissipation. The ~25mm air gap above the PCB, combined with outdoor operation and the PTEG enclosure material, support sufficient convection without forced ventilation. As such, ventilation holes are not required and it is best to seal the enclosure completely to prevent moisture and dust ingress. The device should not thermally throttle under normal BBQ monitoring conditions.
 
 
 #### Magnetic Base
@@ -58,15 +77,15 @@ Finally, I delayed adding small scale chamfers and fillet features to the end of
 
 Once the enclosure model was complete, I had four bodies that required exporting and printing:
 1. Top Enclosure
-2. Logo
+2. Logo 
 3. Display Clip
 4. Base Enclosure
 
 Parts 1 and 2 (Top Enclosure and Logo) are printed together as part of a manual multi-colour hack so that the logo can be printed in a contrasting colour on my single filament Mk3s+ printer - see [here](https://github.com/cwgstreet/cloudSmoker/wiki/V2-3D_printing).
 
 Prior to export, the following QC steps were taken on each part body
-  * Part Workbench / Part / Check Geometry - ensure that zero errors are reported before continuing.  If errors are reported, which is common for fillet and chamfer issues, go back and fix before proceeding
-  * Part Workbench / Part /  Copy / Simple Copy
-  * Part Workbench / Part /  Copy / Refine Shape
+  1) Part Workbench / Part / Check Geometry - ensure that zero errors are reported before continuing.  If errors are reported, which is common for fillet and chamfer issues, go back and fix before proceeding
+  2) Part Workbench / Part /  Copy / Simple Copy
+  3) Part Workbench / Part /  Copy / Refine Shape
 
-The refined shape copies were then exported for printing and retention in the Repository.
+The refined shape copies were then exported for printing and retention in the Repository.  If you change or customise the model, it is recommended that you repeat these steps, particularly the critical step of checking the model geometry to avoid exporting a model with manifold errors that will fail to print correctly.  Fillets and chamfers are the most common source of manifold errors so if Check Geometry reveals errors, you may need to adjust settings or remove these finish features entirely.
