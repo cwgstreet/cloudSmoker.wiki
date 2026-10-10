@@ -19,13 +19,13 @@ A mechanical CAD (MCAD) design process was followed where each component (pcb, t
 
 ### Overview
 
-My FreeCad modelling process primarily uses the Part Design workbench workflow.  I predominantly follow a best-practice FreeCad modelling workflows to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  
+My FreeCad modelling process primarily uses the Part Design workbench workflow.  I predominantly follow a best-practice FreeCad modelling workflow to make the model as robust as possible and particularly to avoid the Topological Naming Problem (TNP) which can easily break models during subsequent editing and future customisation.  
 
-I took a parametric design approach, using FreeCad's VarSet feature, to better facilitate future model changes.  A VarSet is a dedicated object in FreeCad that stores custom user-defined parameters to drive parametric models directly from the project tree. Not only does this make model dimensions more explicit, this should facilitate tweaking of the model dimensions and tolerances to suit other 3D printers.  
+FreeCad's VarSet features were used to provide an easily customisable parametric design approach to facilitate future model customisation.  A VarSet is a dedicated object in FreeCad that stores custom user-defined parameters to drive parametric models directly from the project tree. Not only does this make model dimensions more explicit, this approach should facilitate tweaking of the model dimensions and tolerances to suit other 3D printers.  
 
-I avoid referencing sketches to model faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This should improve model robustness and better facilitate future customisation although major edits may still cause TNP errors or other model breakage that will have to be resolved.  Take your time here and fix errors by working sequentially down the tree.  The dependency graph may be useful. 
+In general, I avoid referencing sketches directly to model faces, preferring to use Attachment Offsets instead, where possible linked to VarSet dimensions.  This will improve model robustness (avoid TNP issues) and better facilitate future customisation although major edits may still cause TNP errors or other model breakages that will have to be resolved.  Take your time here and fix errors by working sequentially down the tree.  The dependency graph may be useful. 
 
-Finally, I delay adding small scale final features, such as chamfers and fillet, until the end of the modelling process as these features commonly break models if added early.  If you want to customise the enclosure model beyond tweaking the VarSet dimensions, it may be a good idea to delete all the chamfer / fillet features from the tree first, then make your customisations and then manually add these features back in at the end.
+Finally, I mostly delay adding small scale final features, such as chamfers and fillet, until the end of the modelling process as these features commonly break models when added early.  If you want to customise the enclosure model beyond tweaking the VarSet dimensions, it may be a good idea to delete all the chamfer / fillet features from the tree first, make your customisations and then manually add these features back in at the end.
 
 
 ### Model Features
@@ -33,18 +33,18 @@ This section discusses some key elements of the design features.
 
 #### Enclosure Snap-fit Calibration
 I use brass heat-set insert nuts and M3 screws for both the display clip and also to affix the PCB onto the base enclosure standoffs.  
-Rather than use fasteners to join the top and base enclosure shells, I alternatively employed a Snap-fit approach.  This hides any fasteners and gives the enclosure a cleaner look.  
+Rather than use fasteners to join the top and base enclosure shells, I alternatively employed a Snap-fit approach.  This hides fasteners to give the enclosure a cleaner look.  Snap-fit works particularly well when, like cloudSmoker2, the enclosure will only need to be rarely disassembled.
 
-Following initial assembly, the enclosure will rarely, if ever, need to be re-opened which also lends itself to a snap-fit approach. I deliberately designed closely fitting snap-fit joins which holds the shells very tightly together but also makes it a bit difficult to separate the first few times although a pry bar notch was added to make the shells easier to break apart without damaging the enclosure.  I did find that after breaking the shells apart two or three times, it became easier where I could even break them with a fingernail.  
+I deliberately designed closely fitting snap-fit joins which binds the top and base shells very tightly together but also makes it a bit difficult to separate the first few times - a pry bar notch was added to make the shells easier to break apart without damaging the enclosure.  I did find that after breaking the shells apart two or three times, it became easier where I could even break them with a fingernail.  
 
-The snap-fit catch and pocket design can be a little tricky to achieve a tight "snap" fit and may need to be adjusted for your 3-D printer.  The snap fit parameters captured in the FreeCad model VarSet are what worked best for me but many need to be adjusted for your situation.  To speed up this calibration process and to save on filament, I have provided a reduced sized snap-fit test model that will print out in 30 minutes versus the full enclosure which will take in excess of ten hours to print.  I suggest to start with the dimensions I have in the model but if they are too loose / tight, use the test snap-fit model to quickly work out the best catch and pocket dimensions for your printer.  Note the snap_fit test model also has a magnet pocket to work out setting depth that will best work for your magnet size (see magnet discussion below)
+The snap-fit catch and pocket design can be a little tricky to achieve a tight "snap" fit and may need to be adjusted for your 3-D printer.  The snap fit parameters captured in the FreeCad model VarSet are what worked best for me and a recommended starting point.  To speed up this calibration process and to save on filament, I have provided a small sized snap-fit test model that will print out in 30 minutes versus the full enclosure which will take in excess of ten hours to print.  I suggest to start with the dimensions I have in the model but if they are too loose / tight, use the test snap-fit model to quickly work out the best catch and pocket dimensions for your printer.  Note the snap_fit test model also contains a magnet pocket to work out setting depth that will best work for your magnets given variations in magnet size and strength (see magnet discussion below)
 
 #### Antenna Cutout
-The antenna I chose folds 90 degrees, so I added a cut-out in the enclosure to mount the antenna so that it will fold flat onto the top of the enclosure for storage.  If you use a different antenna, you may need to adjust the enclosure dimensions for this.
+The antenna I chose folds 90 degrees, so I added a cut-out notch in the enclosure to mount the antenna so that it will fold flat onto the top of the enclosure for storage.  If you use a different antenna, you may need to adjust the enclosure dimensions for this.
 
 #### SMP-RP coax cable guides
 
-The antenna is connected by a 150mm long SMP-RP coax cable that terminates in a U.fl connector that affixes to the ESP32 module.  The base enclosure has three cable guides (small vertical pins) that were careful placed to ensure that bending radius of the cable were never tighter than datasheet maximums.
+The antenna is connected by a 150mm long SMP-RP coax cable that terminates on the pcb (U.fl connector as part of the ESP32 module).  The base enclosure has three small vertical pins that act as cable guides.  These were careful placed to ensure that maximum bending radius of the cable (per datasheet) is never exceeded.
 
 #### Display capture and retention  (**move this to assembly?**)
 
@@ -55,12 +55,14 @@ Accurately modelling the round 1.28" TFT (GC9A01 Driver IC) display was critical
 
 #### cloudSmoker2 logo
 
-The cloudSmoker2 logo is modelled as an aligned but fully separate object / step file to facilitate multi-colour printing with my aging single nozzle printer.
+The cloudSmoker2 logo is modelled as an **aligned** but fully separate object (and separate step file) to facilitate multi-colour printing with my aging single nozzle printer.
 
 
 #### Thermal Management & Enclosure Ventilation
 
-The TLV76733 LDO is the only significant heat source, dissipating approximately 170mW typical (5V-to-3.3V at 100mA average) and 680mW during peak WiFi transmission bursts. With measurements occurring every 90–180 seconds, the device in standby most of the time so the average dissipation remains low. The LDO's thermal design is adequate: the exposed pad and ground stitching to the internal plane provide effective passive heat dissipation. The ~25mm air gap above the PCB, combined with outdoor operation and the PTEG enclosure material, support sufficient convection without forced ventilation. As such, ventilation holes are not required and it is best to seal the enclosure completely to prevent moisture and dust ingress. The device should not thermally throttle under normal BBQ monitoring conditions.
+The device should not thermally throttle under normal BBQ monitoring conditions and enclosure ventilation holes are not required.
+
+The TLV76733 LDO is the only significant heat source, dissipating approximately 170mW typical (5V-to-3.3V at 100mA average) and 680mW during peak WiFi transmission bursts. With measurements and transmissions only occurring every 90–180 seconds, the device in standby most of the time so the average dissipation remains low. As such, the LDO's thermal design is adequate where the exposed pad and ground stitching to the internal ground plane provide effective passive heat dissipation. Additionally, the ~25mm air gap above the PCB, combined with outdoor operation and the PTEG enclosure material, support sufficient convection without forced ventilation. As such, enclosure ventilation holes are not required and it is best to seal the enclosure completely to prevent moisture and dust ingress. 
 
 
 #### Magnetic Base
