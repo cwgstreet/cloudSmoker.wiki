@@ -37,7 +37,7 @@ Rather than use fasteners to join the top and base enclosure shells, I alternati
 
 Following initial assembly, the enclosure will rarely, if ever, need to be re-opened which also lends itself to a snap-fit approach. I deliberately designed closely fitting snap-fit joins which holds the shells very tightly together but also makes it a bit difficult to separate the first few times although a pry bar notch was added to make the shells easier to break apart without damaging the enclosure.  I did find that after breaking the shells apart two or three times, it became easier where I could even break them with a fingernail.  
 
-The snap-fit catch and pocket design can be a little tricky to achieve a tight "snap" fit and may need to be adjusted for your 3-D printer.  The snap fit parameters captured in the FreeCad model VarSet are what worked best for me but many need to be adjusted for your situation.  To speed up this calibration process and to save on filament, I have provided a reduced sized snap-fit test model that will print out in 30 minutes versus the full enclosure which will take in excess of ten hours to print.  I suggest to start with the dimensions I have in the model but if they are too loose / tight, use the test snap-fit model to quickly work out the best catch and pocket dimensions for your printer.
+The snap-fit catch and pocket design can be a little tricky to achieve a tight "snap" fit and may need to be adjusted for your 3-D printer.  The snap fit parameters captured in the FreeCad model VarSet are what worked best for me but many need to be adjusted for your situation.  To speed up this calibration process and to save on filament, I have provided a reduced sized snap-fit test model that will print out in 30 minutes versus the full enclosure which will take in excess of ten hours to print.  I suggest to start with the dimensions I have in the model but if they are too loose / tight, use the test snap-fit model to quickly work out the best catch and pocket dimensions for your printer.  Note the snap_fit test model also has a magnet pocket to work out setting depth that will best work for your magnet size (see magnet discussion below)
 
 #### Antenna Cutout
 The antenna I chose folds 90 degrees, so I added a cut-out in the enclosure to mount the antenna so that it will fold flat onto the top of the enclosure for storage.  If you use a different antenna, you may need to adjust the enclosure dimensions for this.
@@ -64,12 +64,15 @@ The TLV76733 LDO is the only significant heat source, dissipating approximately 
 
 
 #### Magnetic Base
-   * fully encased magnet in base (pockets) 
-   * neodymium magnets: 3mm diameter x 2mm thick (nominal); 2.95mm x 1.65mm actual (calipers)
-   * Magnet Pocket 3.15 mm diameter x 1.75 mm deep  blind cylindrical pocket; flat bottom with 0.2-0.3mm chamfer on top edge to make magnet placement easier; pocket begins 0.8mm from bottom (outer face)
-   * Use slicer settings to pause printer once pocket is fully printed, mnually place magnets and resume to encapsulate
-   * number magnets / layout pattern tbc
-   * Corner layout pattern example (dual magnets closely spaced together to increase strength)
+The base enclosure is designed for magnetic attachment which is useful if you have a _**cool**_ metal surface near your smoker setup; for example, my son uses a Traeger pellet smoker and the pellet hopper does not heat up so makes a perfect attachment point for the cloudSmoker2 enclosure. 
+
+   * magnet array in base (pockets) - fully encased to exposed, depending on your VarSet magnet values
+   * neodymium magnets: 6mm diameter x 2mm thick (nominal); 2.95mm x 1.65mm actual (calipers)
+   * Magnet Pocket 6.3 mm diameter x 2 mm deep  blind cylindrical pocket; flat bottom; 
+   * Manually set slicer to pause printer once pocket is fully printed, thern, during print, place magnets during pause, then restart print to fully encapsulate
+   * 2-magnet array set along a 45 deg from each corner of the enclosure; Corner layout pattern example (dual magnets closely spaced together to increase strength)
+   * 5 corners (includes antenna notch) * 2 magnets = 10 magnets total
+  
 
 
 
