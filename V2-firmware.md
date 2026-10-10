@@ -86,17 +86,17 @@ I have added a single magnet pocket into the quick printing snap-fit_test model,
 
 ### Model Export
 
-Once the enclosure model was complete, I had four bodies that required exporting and printing:
+Once the enclosure model was complete, I had four bodies to export for print:
 1. Top Enclosure
 2. Logo 
 3. Display Clip
 4. Base Enclosure
 
-Parts 1 and 2 (Top Enclosure and Logo) are printed together as part of a manual multi-colour hack so that the logo can be printed in a contrasting colour on my single filament Mk3s+ printer - see [here](https://github.com/cwgstreet/cloudSmoker/wiki/V2-3D_printing).
+Parts 1 and 2 (Top Enclosure and Logo) effectively comprise the top enclosure and are intended to be printed together as part of a manual multi-colour hack so that the logo can be printed in a contrasting colour on my single filament Mk3s+ printer - see [here](https://github.com/cwgstreet/cloudSmoker/wiki/V2-3D_printing).
 
 Prior to export, the following QC steps were taken on each part body
-  1) Part Workbench / Part / Check Geometry - ensure that zero errors are reported before continuing.  If errors are reported, which is common for fillet and chamfer issues, go back and fix before proceeding
+  1) Part Workbench / Part / Check Geometry - ensure that zero errors are reported before continuing.  If errors are reported, which is common due to fillet and chamfer issues, go back and fix errors before proceeding
   2) Part Workbench / Part /  Copy / Simple Copy
   3) Part Workbench / Part /  Copy / Refine Shape
 
-The refined shape copies were then exported for printing and retention in the Repository.  If you change or customise the model, it is recommended that you repeat these steps, particularly the critical step of checking the model geometry to avoid exporting a model with manifold errors that will fail to print correctly.  Fillets and chamfers are the most common source of manifold errors so if Check Geometry reveals errors, you may need to adjust settings or remove these finish features entirely.
+The refined shape copies were then exported for printing and retention in the Repository ~enclosure/Print Files section.  If you change or customise the model, it is recommended that you repeat these QC steps, particularly the critical step of checking the model geometry to avoid exporting a model with manifold errors that may fail to print correctly.  Fillets and chamfers are the most common source of manifold errors so if Check Geometry reveals errors, you may need to tweak settings or remove these finish features entirely.
