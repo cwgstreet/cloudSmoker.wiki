@@ -68,12 +68,18 @@ The TLV76733 LDO is the only significant heat source, dissipating approximately 
 #### Magnetic Base
 The base enclosure is designed for magnetic attachment which is useful if you have a _**cool**_ metal surface near your smoker setup; for example, my son uses a Traeger pellet smoker and the pellet hopper does not heat up so makes a perfect attachment point for the cloudSmoker2 enclosure. 
 
+The magnet size and setting depth is easily changed within the VarSet parameters however changing the magnet array placement or numbers will require editing the underlying sketch.  I originally intended to have the magnets full encased within the base enclosure 3mm shell where the distance between the magnet and the outer enclosure face is a VarSet parameter (_**magnet_to_face_setting_depth**_).  I started with a 0.6mm setting depth and found that this gap was too great to preserve a strong magnetic attraction with the small neodymium magnets I have on hand.  
+
+To achieve strong holding, I ended up changing the setting depth to zero; where one face of the magnet is now fully exposed on the base enclosure and, unlikely embedded magnets, requires that the magnets are super glued into place (note my magnets are 1.65mm thickness vs a 2mm magnet pocket, so once glued, they are still marginally recessed into base).
+
+I have added a single magnet pocket into the quick printing snap-fit_test model, which may be useful in quickly tuning magnet setting depth as well as the snap fit parameters.
+
    * magnet array in base (pockets) - fully encased to exposed, depending on your VarSet magnet values
-   * neodymium magnets: 6mm diameter x 2mm thick (nominal); 2.95mm x 1.65mm actual (calipers)
-   * Magnet Pocket 6.3 mm diameter x 2 mm deep  blind cylindrical pocket; flat bottom; 
-   * Manually set slicer to pause printer once pocket is fully printed, thern, during print, place magnets during pause, then restart print to fully encapsulate
-   * 2-magnet array set along a 45 deg from each corner of the enclosure; Corner layout pattern example (dual magnets closely spaced together to increase strength)
-   * 5 corners (includes antenna notch) * 2 magnets = 10 magnets total
+   * neodymium magnets: I used 6mm diameter x 2mm thick (nominal); 6mm x 1.65mm actual (calipers)
+   * Magnet Pocket with tolerances: 6.3 mm diameter x 2 mm deep  blind cylindrical pocket with flat bottom
+   * Manually configure slicer to pause printer once pocket is fully printed, place magnets during print pause, then restart print to fully encapsulate
+   * Magnet array:  2-magnets set along a 45 deg line radiating from each corner of the enclosure; dual magnets closely spaced together to increase holding strength
+   * 5 corners (5th corner from antenna cut-out) * 2 magnets = 10 magnets total required
   
 
 
