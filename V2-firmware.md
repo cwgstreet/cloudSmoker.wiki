@@ -66,22 +66,25 @@ The TLV76733 LDO is the only significant heat source, dissipating approximately 
 
 
 #### Magnetic Base
-The base enclosure is designed for magnetic attachment which is useful if you have a _**cool**_ metal surface near your smoker setup; for example, my son uses a Traeger pellet smoker and the pellet hopper does not heat up so makes a perfect attachment point for the cloudSmoker2 enclosure. 
+The base enclosure is designed for magnetic attachment which is useful if you have a _**cool**_ metal surface near your smoker setup; for example, my son uses a Traeger pellet smoker and the pellet hopper does not heat up so the hopper makes a perfect attachment point for the cloudSmoker2 enclosure. 
 
-The magnet size and setting depth is easily changed within the VarSet parameters however changing the magnet array placement or numbers will require editing the underlying sketch.  I originally intended to have the magnets full encased within the base enclosure 3mm shell where the distance between the magnet and the outer enclosure face is a VarSet parameter (_**magnet_to_face_setting_depth**_).  I started with a 0.6mm setting depth and found that this gap was too great to preserve a strong magnetic attraction with the small neodymium magnets I have on hand.  
+Getting the magnets right was surprisingly tricky and highly dependent on your magnet type, size and holding strength.  The neodymium magnets I had on hand were low cost magnets sourced from  AliExpress so probably not the best quality and rather undersized at 6mm diameter x 1.65mm thickness.  To compensate for smaller / weaker magnets, my design used a magnet array as several closely spaced magnets will act as a larger magnet.  
 
-To achieve strong holding, I ended up changing the setting depth to zero; where one face of the magnet is now fully exposed on the base enclosure and, unlikely embedded magnets, requires that the magnets are super glued into place (note my magnets are 1.65mm thickness vs a 2mm magnet pocket, so once glued, they are still marginally recessed into base).
+The FreeCad base enclosure model's magnet size and setting depth is easily changed within the VarSet parameters however changing the magnet array placement, significantly increasing their size or number of magnets used will likely require editing the underlying sketch.  I originally intended to have the magnets full encased within the base enclosure 3mm PTEG shell; where the distance between the magnet and the outer enclosure face is specified as a VarSet parameter (_**magnet_to_face_setting_depth**_).  I initially started with a 0.6mm setting depth and found that this gap was too great to achieve a strong magnetic attraction with the small neodymium magnets I have on hand.  
 
-I have added a single magnet pocket into the quick printing snap-fit_test model, which may be useful in quickly tuning magnet setting depth as well as the snap fit parameters.
+To achieve stronger holding forces, I ended up changing the setting depth to zero; where the magnets are no longer fully enclosed.  Now one face of the magnet is now exposed on the base enclosure bottom face and, unlikely embedded magnets, requires that the magnets are super glued into place (note my magnets are 1.65mm thickness vs a 2mm magnet pocket, so once glued, they are still marginally recessed into base).
 
-   * magnet array in base (pockets) - fully encased to exposed, depending on your VarSet magnet values
-   * neodymium magnets: I used 6mm diameter x 2mm thick (nominal); 6mm x 1.65mm actual (calipers)
+I have added a single magnet pocket into the quick printing snap-fit_test model, which may be useful in quickly tuning magnet setting depth as well as the snap fit parameters although I found the test print only marginally useful to determine my magnet setting parameters.
+
+Magnet Design:
+   * magnet array in base enclosure (pockets) - can be fully encased to exposed, depending on your VarSet magnet values.  Note that since enclosure shell thickness is 3mm, maximum magnet thickness is recommended to 2.2mm which will allow 0.4 mm (two layers at 0.2mm/layer QUALITY print settings).
+   * neodymium magnets: I used 6mm diameter x 2mm thick (nominal / advertised); 6mm x 1.65mm actual (measured - calipers)
+    * Magnet array:  2-magnets set along a 45 deg line radiating from each corner of the enclosure; dual magnets closely spaced together to increase holding strength
+   * 5 corners (the 5th corner due to antenna cut-out) * 2 magnets = 10 magnets total required
    * Magnet Pocket with tolerances: 6.3 mm diameter x 2 mm deep  blind cylindrical pocket with flat bottom
-   * Manually configure slicer to pause printer once pocket is fully printed, place magnets during print pause, then restart print to fully encapsulate
-   * Magnet array:  2-magnets set along a 45 deg line radiating from each corner of the enclosure; dual magnets closely spaced together to increase holding strength
-   * 5 corners (5th corner from antenna cut-out) * 2 magnets = 10 magnets total required
+   * If encasing magnets:  Requires you to manually configure the slicer to pause printer once pocket is fully printed, then manually place magnets during print pause ensuring consistent polarity and, once all magnets are placed, restart print to fully encapsulate magnets within the enclosure shell.
+   * If you choose to fully expose one side of the magnets on the bottom face of the enclosure as I ended up doing, you need to make sure supports are enabled and check sliced model to confirm supports are printing.  Once the print is complete, remove support material and super-glue magnets into base, ensuring consistent magnet polarity. 
   
-
 
 
 ### Model Export
@@ -100,3 +103,18 @@ Prior to export, the following QC steps were taken on each part body
   3) Part Workbench / Part /  Copy / Refine Shape
 
 The refined shape copies were then exported for printing and retention in the Repository ~enclosure/Print Files section.  If you change or customise the model, it is recommended that you repeat these QC steps, particularly the critical step of checking the model geometry to avoid exporting a model with manifold errors that may fail to print correctly.  Fillets and chamfers are the most common source of manifold errors so if Check Geometry reveals errors, you may need to tweak settings or remove these finish features entirely.
+
+### Test Prints
+
+With a good, well-maintained printer - **and no model or component changes** -  you may get lucky and find that the model prints perfectly straight from the repository.  More likely, you may have to print it a few times to achieve success; each time tweaking problem areas.  Despite careful CAD modelling, I had to print it three times to get to my final version:
+
+#### Print Iterations
+1) Test Print 1
+2) Test Print 2
+     * changed antenna notch dimensions as may initially modelled antenna component was dimensionally incorrect and the antenna did not lie flat onto the top case once folded
+     * magnetic base too weak so went from 0.6mm to 0.4mm (minimum two layers) magnet_to_face_setting_depth
+     * adjusted snap-lock parameters as first attempt failed to snap-lock
+3) Test Print 3 (final version)
+     * added dual snap lock catch / receptacles on each side and tweaked parameters further to achieve a stronger snap-lock fit
+     * added a "splodge tool" pry bar notch to assist snap-lock dis-assembly
+     * tweaked RP-SMP cable guides both locations and adding a second guide pin so cable threads between them.
