@@ -65,4 +65,4 @@ graph LR
    * **Level Shifter (BSS138 mosfet):**   3V3 <--> 5V to protect ESP32 3.3V (5V intolerant) pins
 * **User Interface:**
    * **Display:**  Circular GC9A01 TFT 1.28 inch (3.3-5V compatible with built-in LDO and backlight switching transistor)
-   * **Switch:**   ET-11 Rotary Encoder module
+   * **Selection/Switch:**   ET-11 Rotary Encoder module
