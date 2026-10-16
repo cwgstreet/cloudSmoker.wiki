@@ -39,6 +39,15 @@
     * [PCB](V2-PCB)
     * [Manufacturing](V2-manufacturing)
 
+
+###  :printer: Enclosure
+* :triangular_ruler:[**CAD Design**](V2-firmware)
+* [**3D Printing**](V2-3D_printing)
+
+###  :hammer_and_wrench: Assembly
+*  [**Assembly**](V2-assembly)
+*  [**PCB Bring-up and Trouble-Shooting**](V2-bring_up)
+
 ### 💻 Code
 * [**Firmware**](V2-firmware)
     * [State Machine Structure](V2-SM_structure)
@@ -49,9 +58,6 @@
 *  :iphone:[**Software**](V2-software)
     * [Backend Stack](V2-backend_stack)
 
-###  :printer:Enclosure
-* :triangular_ruler:[**CAD Design**](V2-firmware)
-* [**3D Printing**](V2-3D_printing)
 
 ---
 
