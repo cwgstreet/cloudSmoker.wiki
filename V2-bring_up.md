@@ -1,4 +1,4 @@
-# cloudSmoker2 PCB Bring-Up Procedure (v2)
+# PCB Bring-Up Procedure / Troubleshooting 
 
 # 0. Do you need to do this?
 
