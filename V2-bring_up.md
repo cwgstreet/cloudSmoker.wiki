@@ -1,6 +1,18 @@
 # cloudSmoker2 PCB Bring-Up Procedure (v2)
 
-:warning:  Claude-AI generated
+# 0. Do you need to do this?
+
+The cloudSmoker2 pcb is my first commercially fabricated pcb and my first four-layer board (before this it was simple veroboard or roll your own single sided pcbs).  I understand it's common for Board Designers to make errors in their initial PCB spins but given board, component and assembly costs, I was incentivised to try my best to get it right first time through careful methodical work and liberal use of ERC, DRC and AI checks.  
+
+However, in case I had done something stupid like a board short or perhaps introducing a more subtle error, I worked with AI to develop a systematic bring-up procedure and trouble-shooting guide using my DMM, oscilloscope and bench power supply.  My goal was to protect the pcb from unintended damage so I could rework it if necessary and to validate the board functionality. 
+
+**Do you need to do this?. Probably not,** if you aren't making changes to the board, unless you want to check for unlikely fabrication or assembly flaws. 
+
+🎊 **My result?  Everything worked perfectly!** 🎊
+
+----
+
+:warning:  following is Claude-AI generated
 
 **Board:** cloudSmoker_ver2f (schematic rev 2f, 2026-06-16)<br>
 **Source:** schematic PDF, V2 Micontroller Pin Out wiki page, owner comments.<br>
