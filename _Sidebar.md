@@ -41,7 +41,7 @@
 
 
 ###  :printer: Enclosure
-* :triangular_ruler:[**CAD Design**](V2-CAD_Design
+* :triangular_ruler:[**CAD Design**](V2-CAD_Design)
 * [**3D Printing**](V2-3D_printing)
 
 ###  :hammer_and_wrench: Assembly
