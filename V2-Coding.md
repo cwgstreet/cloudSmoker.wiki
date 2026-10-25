@@ -1,5 +1,44 @@
-Parking Lot - delete later
+**Parking Lot - delete later**
 
+# cloudSmoker2 Firmware To-Do (Parking Lot)
+
+Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the power and battery track, which can run in parallel. Items 8 to 11 are connectivity and housekeeping.
+
+## Priority
+
+1. [ ] Four thermistor channels: PIT (AIN0), MEAT1 (AIN1), MEAT2 (AIN2), MEAT3 (AIN3)
+2. [ ] ADC PGA gain: choose from the measured channel voltage range
+3. [ ] Probe insert detection: confirm the jack switch behaviour on hardware (raw ADC with probe in and out)
+4. [ ] SteinhartHart: per-probe coefficients from calibration
+5. [ ] INA226 driver: live readout of current and bus voltage
+6. [ ] Settings and persistence (NVS): nominal capacity, correction factor, start charge, coulomb-count checkpoints
+7. [ ] Coulomb counting: state of charge with a 5 V capacity correction from a measured full discharge
+8. [ ] Test WiFiManager (portal, saved credentials, offline fallback)
+9. [ ] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
+10. [ ] OTA firmware updates (depends on item 9)
+11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
+
+## Housekeeping
+
+- [ ] Review the breadboard `USE_ADS1015` code path, now the only remaining ADS1015 reference
+- [ ] Silence the TOUCH_CS warning with `-D TOUCH_CS=-1`, if the build noise is unwanted
+- [ ] Fix the `[env:native]` section so it doesn't inherit the Arduino framework and ESP32 libraries (before unit tests)
+- [ ] Unit tests: start once pure-logic functions exist (SteinhartHart, state machine, capacity maths)
+- [ ] Check TFT_eSPI issue #3454 and the upstream C3 fix. Remove `patch_tft_c3.py` and its `extra_scripts` line once a fixed release is in use
+- [ ] Revisit the display library choice (LovyanGFX) only if TFT_eSPI stays inactive
+
+## Done
+
+- [x] PCB display working (SPI_PORT workaround via pre-build script)
+- [x] Display rotation set to 180 degrees
+- [x] Pin defines renamed to schematic net names (both environments)
+- [x] Debug printf and AI debug comment removed from lcd.cpp
+- [x] ADS1115 object renamed to `ads1115`; both environments compile
+- [x] CWG_ADS1115 constructor passes address and wire through to base class
+- [x] Supply-voltage ADC measurement dropped (obsolete from ver1)
+
+--------
+## Other
 
 Because USB provides excellent software visibility:
 
