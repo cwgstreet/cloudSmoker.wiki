@@ -1,8 +1,6 @@
 # Power Bank State of Charge Monitoring
 
----
-:warning: This page is a duplication of previous page.  Check, update and delete one
----
+
 
 ## Background
 In cloudSmoker1, I used an ADC channel to monitor the incoming Power Bank voltage as (what I thought was) a rough measure of State of Charge (SoC) of the power bank.  This was done despite recognising that voltage is a poor proxy for power bank SoC as lithium battery voltages have a very flat discharge curve. The flat curve ranges from fully charged (~4.4V) to fully discharged (3.1V, where the battery management system will disable battery to prevent over-discharge battery damage), with a full discharge range of little over 1V.    Nevertheless, it was thought at the time that monitoring this voltage range might provide some visibility into the Powerbank State of Charge.
