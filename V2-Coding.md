@@ -17,6 +17,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 9. [ ] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
 10. [ ] OTA firmware updates (depends on item 9)
 11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
+12. [ ] Bench Verify ADC firmaware fixes: Tie AIN0 to GND and AIN1 to a known voltage, such as 3.3 V through a divider. Then read the two channels alternately, printing each raw value, with the old code and then the new one. With the old code, the first value after each switch should show the other channel’s voltage. With the new code, every value should match its own channel.
 
 ## Housekeeping
 
