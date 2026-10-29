@@ -6,10 +6,10 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 
 ## Priority
 
-1. [ ] Four thermistor channels: PIT (AIN0), MEAT1 (AIN1), MEAT2 (AIN2), MEAT3 (AIN3)
+1. [X] Four thermistor channels: PIT (AIN0), MEAT1 (AIN1), MEAT2 (AIN2), MEAT3 (AIN3)
 2. [ ] ADC PGA gain: choose from the measured channel voltage range
-3. [ ] Probe insert detection: confirm the jack switch behaviour on hardware (raw ADC with probe in and out)
-4. [ ] SteinhartHart: per-probe coefficients from calibration
+3. [X] Probe insert detection: confirm the jack switch behaviour on hardware (raw ADC with probe in and out)
+4. [ ] SteinhartHart: per-probe coefficient modifiers from calibration
 5. [ ] INA226 driver: live readout of current and bus voltage
 6. [ ] Settings and persistence (NVS): nominal capacity, correction factor, start charge, coulomb-count checkpoints
 7. [ ] Coulomb counting: state of charge with a 5 V capacity correction from a measured full discharge
@@ -18,6 +18,8 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 10. [ ] OTA firmware updates (depends on item 9)
 11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
 12. [ ] Bench Verify ADC firmaware fixes: Tie AIN0 to GND and AIN1 to a known voltage, such as 3.3 V through a divider. Then read the two channels alternately, printing each raw value, with the old code and then the new one. With the old code, the first value after each switch should show the other channel’s voltage. With the new code, every value should match its own channel.
+13. [ ] Notifications via nfty?
+14. [ ] Exceptions:  no probe, Meat Done, potentially food poisoning range risk flags?
 
 ## Housekeeping
 
