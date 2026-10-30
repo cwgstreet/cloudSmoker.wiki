@@ -51,6 +51,7 @@
 ### 💻 Code
 * [**Firmware**](V2-firmware)
     * [State Machine Structure](V2-SM_structure)
+    * [Notifications](V2-firmaware_notifications)
     * [Unit Tests](V2-unit_tests)
     * [OTA Firmware Updates](V2-OTA)
     * [Debug Mode](V2-debug_mode)
