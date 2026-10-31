@@ -213,3 +213,7 @@ This calibration approach:
 - Integrates cleanly into firmware  
 
 It represents the most effective accuracy improvement available without increasing hardware complexity.
+
+# Probe calibration: entering factors
+
+Each cloudSmoker2 probe can be calibrated with two numbers, a gain and an offset. The firmware applies them after the Steinhart-Hart calculation, in °F:
