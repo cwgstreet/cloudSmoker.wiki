@@ -217,3 +217,30 @@ It represents the most effective accuracy improvement available without increasi
 # Probe calibration: entering factors
 
 Each cloudSmoker2 probe can be calibrated with two numbers, a gain and an offset. The firmware applies them after the Steinhart-Hart calculation, in °F:
+
+`T_corrected = gain × T_measured + offset`
+
+
+Factors are stored per probe in the ESP32's flash (NVS), so they survive power cycles. Probes are identified by their labels, PIT, MEAT1, MEAT2 and MEAT3, which match jacks 1 to 4 on the enclosure. The probe is the thing being calibrated, so re-calibrate if you swap probes between jacks.
+
+## Entering factors
+
+Factors are entered over the USB serial connection, using the PlatformIO serial monitor.
+
+1. Open the serial monitor (`pio device monitor`, or the plug icon in VS Code).
+2. Type a command and press Enter. The device echoes what you type.
+
+| Command | Action |
+|---|---|
+| `calShow` | Print the gain and offset for all four probes |
+| `cal <probe> <gain> <offset>` | Save a new gain and offset for one probe |
+| `calReset` | Return all four probes to gain 1.0 and offset 0.0 |
+
+Example:
+`cal MEAT1 1.0526 -5.47`
+
+
+Limits are checked before anything is saved. Gain must be between 0.9 and 1.1, and offset between −9 and +9 °F. A rejected value leaves the stored factors unchanged, and the device prints the limits.
+
+
+
