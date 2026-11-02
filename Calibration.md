@@ -74,7 +74,7 @@ The plan is to replace the typed value with the INA226 bus voltage reading. The 
 
 ---
 
-## Procedure: 
+## Procedure: On cloudSmoker2 Device
 
 This is the normal method and done on the **cloudSmoker2** device using the user interface. Everything is done with the encoder and button, before a cook starts.
 
@@ -125,11 +125,9 @@ If the two captures are less than 100 °F apart, the screen shows **Readings too
 
 ---
 
-## Procedure: serial (service and development)
+## Alternative Procedure: Using serial terminal for the command list. 
 
-The same values can be entered over USB, using the PlatformIO serial monitor. This is useful for bench work and for setting a value directly.
-
-Type `help` into the serial terminal for the command list. The device echoes what you type.
+The terminal echoes commands that you type.
 
 | Command | Action |
 |---|---|
