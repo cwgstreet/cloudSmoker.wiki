@@ -178,6 +178,8 @@ Each probe has a tag, and each jack has a label:
 | 3 | MEAT2 | Meat probe 2 |
 | 4 | MEAT3 | Meat probe 3 |
 
+:warning: Jack names on 3D printed enclosure to be updated to read P, M1, M2, & M3.  (:TODO: not yet done!)
+
 Calibration is saved against the probe's name, which is set by its jack. Put the probe with the matching tag in the matching jack, every time. If probes are swapped, the calibration follows the jack, so recalibrate.
 
 ---
