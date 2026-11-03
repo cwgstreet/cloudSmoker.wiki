@@ -14,12 +14,13 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 6. [ ] Settings and persistence (NVS): nominal capacity, correction factor, start charge, coulomb-count checkpoints
 7. [ ] Coulomb counting: state of charge with a 5 V capacity correction from a measured full discharge
 8. [ ] Test WiFiManager (portal, saved credentials, offline fallback)
-9. [ ] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
+9. [X] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
 10. [ ] OTA firmware updates (depends on item 9)
 11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
 12. [ ] Bench Verify ADC firmaware fixes: Tie AIN0 to GND and AIN1 to a known voltage, such as 3.3 V through a divider. Then read the two channels alternately, printing each raw value, with the old code and then the new one. With the old code, the first value after each switch should show the other channel’s voltage. With the new code, every value should match its own channel.
-13. [ ] Notifications via nfty?
+13. [x] Notifications via nfty?
 14. [ ] Exceptions:  no probe, Meat Done, potentially food poisoning range risk flags?
+15. [ ] Write small ESP32-C3 firmware routine to map incoming and outgoing hardware serial data to a BLE characteristic; want to be able to field debug device using iPhone 16 Pro and 
 
 ## Housekeeping
 
