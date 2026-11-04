@@ -114,7 +114,7 @@ As much as possible, strapping pins were not given dual use; however,
 
 ## Logic-Level Shifters
 
-**Q1 BSS138
+**Q1 BSS138**
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
 |1 | Gate|+3V3 | |
@@ -122,7 +122,7 @@ As much as possible, strapping pins were not given dual use; however,
 |3 |Drain | I2C_SDA_5V | pulled up to 3V3 by R19 (10 kΩ)|
 
 
-**Q1 BSS138
+**Q2 BSS138**
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
 |1 | Gate|+3V3 | |
