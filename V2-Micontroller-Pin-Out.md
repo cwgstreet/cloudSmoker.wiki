@@ -3,6 +3,12 @@
 :warning: TODO - add in-document links to these sections
 
 This page documents the pin-outs and pin-out logic for key components:
+  * [ESP32-C3 Microcontroller](#esp32-c3-microcontroller)
+  * [ADC1115 ADC](#adc1115-adc)
+  * [INA226](#ina226)
+  * [LDO](#tlv776)
+
+This page documents the pin-outs and pin-out logic for key components:
   * [ESP32-C3 Microcontroller](##esp32-c3-microcontroller)
   * [ADC1115 ADC](##adc1115-adc)
   * [INA226](##ina226)
@@ -102,7 +108,7 @@ text
 text
 
 
-## TLV766
+## TLV776
 text
 
 
