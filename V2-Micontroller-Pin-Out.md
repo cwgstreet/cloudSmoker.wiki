@@ -105,6 +105,8 @@ As much as possible, strapping pins were not given dual use; however,
 |6 |AIN2 |MEAT2 | thermistor temp probe|
 |7 |AIN3 |MEAT3 | thermistor temp probe|
 |8 | VDD|+5V Rail | higher resolution using 5V over 3V3 rail|
+|9 | VDD|I2C_SCL_5V | to level shifter|
+|10 | VDD|I2C_SDA_5V | to level shifter|
 
 ## INA226
 
