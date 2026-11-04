@@ -1,6 +1,20 @@
-# cloudSmoker_v2 Master Pinout 
+# cloudSmoker2 Pinout 
 
-Pinout for U4 (ESP32-C3-WROOM-02U-N4):
+:warning: TODO - add in-document links to these sections
+
+This page documents the pin-outs and pin-out logic for key components:
+  * [ESP32-C3 Microcontroller](##esp32-c3-microcontroller)
+  * [ADC1115 ADC](##adc1115-adc)
+  * [INA226](##ina226)
+  * [LDO](##tlv776)
+
+## ESP32-C3 Microcontroller
+
+One of the great features of modern Esperiff ESP32 microcontrollers is the [**GPIO Matrix**](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/io_mux.html).  This feature allows a User to map almost any digital peripheral function (such as UART, I2C, SPI, or PWM) to nearly any flexible GPIO pin in software.
+
+I iterated back and forth with AI tools to optimise the ESP32 pinout from a **physical** on-board perspective to make actual component placement and routing as optimal as possible to achieve my goals of performance (in particular, avoid high speed noise leaking into analog measurements) and layout simplicity.
+
+**Pinout for U4 (ESP32-C3-WROOM-02U-N4):**
 
 
 | Pin # | Pin Name | Signal Name | Component | Logic Type | Hardware / Layout Notes |
@@ -36,39 +50,39 @@ Pinout design is intended to provide functional partioning; that is the layout i
 * **The Static Buffer (Center Right):** Pins 15 and 16 (Rotary Encoder) act as a "Quiet Shield." Because these pins are mechanically switched and electrically static during temperature sampling, they provide a physical barrier between the High-Speed USB data (Pins 13/14) and the I2C bus.
 
 
-# 2. Placement Justification: JST-XH Thermistor Headers (Bottom)
+### 2. Placement Justification: JST-XH Thermistor Headers (Bottom)
 
-## 1. Minimal Loop Area & Signal Integrity
+#### 1. Minimal Loop Area & Signal Integrity
 * **Trace Compression:** Placing the JST-XH headers in the bottom allows for the shortest possible traces between the board entry point, the **SRV05-4-P-17** ESD protection, and the **PR1–PR4** precision resistors.
 *  **Noise Reduction:** Concentrating these components in the "Analog Sanctuary" minimizes the risk of high-impedance traces acting as antennas for digital noise from the USB-C or ESP32-C3 high-speed pins.
 
-## 2. Mechanical Integration & Enclosure Wiring
+#### 2. Mechanical Integration & Enclosure Wiring
 *  **Proximity to Panel Jacks:** Placing headers in the bottom minimizes the internal wire harness length to the enclosure-mounted 2.5mm audio jacks. Shorter wiring reduces EMI pickup in the high-sensitivity 1MΩ circuit.
 * **Serviceability:** Grouping off-board thermistor connections on bottom edge simplifies cable management, keeping analog wires away from UI display cables and power input.
 
-## 3. Grounding and Shielding
+#### 3. Grounding and Shielding
 * **Localized Analog Ground:** This placement supports a dedicated "quiet" analog ground pour. All thermistor returns and 1µF filter capacitors (**C5–C8**) can tie to this local plane before a single-point connection to system ground.
 * **ESD Discharge Path:** The **SRV05-4-P-17** can be placed immediately adjacent to the JST-XH headers, shunting static discharge from probes to ground at the board edge before it reaches the **ADS1115**.
 
-## 4. Signal Chain Landing Zone
+#### 4. Signal Chain Landing Zone
 1. **Corner Entry:** JST-XH Connectors.
 2. **Protection:** SRV05-4-P-17 ESD Array.
 3. **Bias Stage:** PR1, PR2, PR3, PR4 (120k 0.1% Precision Resistors).
 4. **Filtering:** 16Hz RC Low-Pass Filters (R8, R9, R11, R12 & C5, C6, C7, C8).
 5. **ADC Landing:** ADS1115 (AIN0-AIN3).
 
-# Hardware Justification: Shared BOOT / DISP_RST (IO09)
+### Hardware Justification: Shared BOOT / DISP_RST (IO09)
 
 As much as possible, strapping pins were not given dual use; however, 
 
-## 1. GPIO Efficiency
+#### 1. GPIO Efficiency
 * **Resource Preservation:** Using IO09 for both the physical Boot/Flash button and the Display Reset saves a precious GPIO for other functional tasks, such as the I2C bus or Rotary Encoder.
 
-## 2. Power-On Sequence
+#### 2. Power-On Sequence
 * **Synchronous Start:** By tying the Display Reset to the system's Boot/Flash line, the GC9A01 based display is guaranteed a clean hardware reset whenever the system is prepared for a firmware flash or a manual restart.
 * **Strapping Safety:** IO09 is naturally pulled HIGH for normal boot; this matches the GC9A01's requirement for a "High" state to remain active, preventing the display from being stuck in reset during normal power-up.
 
-## 3. Implementation Note
+#### 3. Implementation Note
 * **External Pull-up:** Ensure a 10kΩ resistor is present on this net to keep the line stable and HIGH during boot, preventing floating states from entering the ROM Bootloader accidentally.
 
 > [!NOTE]
@@ -77,35 +91,19 @@ As much as possible, strapping pins were not given dual use; however,
 > * **Impact on Current:** Slightly lowers resistance, allowing marginally more current to flow to the 3.3V rail.
 > * **Circuit Behavior:** This creates a slightly *stronger* pull-up effect and improves a crisp, rapid transition to a logic HIGH state while providing extra protection against electromagnetic noise or accidental floating pin states on critical lines.
 
-# cloudSmoker2 Physical Layout & EMI Justification: 
+**Disclaimer:**  _I used AI as a thought-partner to assist me with iterating the flexible (matrix) ESP32 pinout with priority placed on for segmenting the board for signal integrity and ease of routing._
+
+## ADC1115 ADC
+
+text
 
 
-## 2. Layout & Routing Guidelines
-
-### Precision Bias Circuit (PR1–PR4)
-* **Trace Impedance:** With 1MΩ thermistors, even fingerprints or flux residue can cause leakage. Route the connections between the precision resistors (**PR1–PR4**) and the ADC with the shortest possible traces on the Top Layer.
-* **Guard Ringing:** If board space allows, surround the traces from the thermistor JST connectors to the ADS1115 with a Ground Guard Ring to prevent surface leakage.
-
-### High-Speed Differential Pairs (USB)
-* **Route Geometry:** USB_D- (Pin 13) and USB_D+ (Pin 14) must be routed as a 90Ω differential pair. 
-* **Exit Path:** These should exit the module and travel vertically toward the top edge of the PCB. This keeps the high-speed USB data bursts away from the sensitive bias voltage rails.
-
-### Grounding and EMI
-* **The Bridge:** Ensure a solid, unbroken Ground Plane (Layer 2) exists under the entire ESP32-C3 module. 
-* **Stitching:** Use at least four thermal vias on the GND pad (Pin 9) to provide a low-impedance path for return currents, preventing them from wandering into the analog ground section.
-
-## 3. Component Placement Map
-* **Top Left:** Display Header, Reset/Boot Switches.
-* **Top Right:** USB-C Connector (GT-USB-7010A5V), UART Debug Header.
-* **Bottom Right:** ADS1115 ADC, PR1–PR4 Precision Resistors, and 16Hz Low-Pass Filter capacitors.
-* **Right Edge:** JST-XH Thermistor Connectors.
+## INA226
+text
 
 
-
-**Disclaimer:**  _I used AI as a thought partner to assist me with iterating the flexible (matrix) ESP32 pinout with priority placed on for segmenting the board for signal integrity and ease of routing._
-
-
-
+## TLV766
+text
 
 
 
