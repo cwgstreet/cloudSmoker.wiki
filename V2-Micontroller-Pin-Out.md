@@ -110,6 +110,10 @@ As much as possible, strapping pins were not given dual use; however,
 |10 | SDA|I2C_SDA_5V | to level shifter|
 
 ## INA226
+
+
+## Logic-Level Shifters
+
 **Q1 BSS138
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
@@ -124,9 +128,6 @@ As much as possible, strapping pins were not given dual use; however,
 |1 | Gate|+3V3 | |
 |2 |Source |I2C_SCL_3V3 | pulled up to 3V3 by R20 (5.1 kΩ)|
 |3 |Drain | I2C_SCL_5V | pulled up to 3V3 by R21 (10 kΩ)|
-
-
-## Logic-Level Shifters
 
 
 
