@@ -284,3 +284,31 @@ rather than:
 - Split grounds
 - Complex routing workarounds
 
+
+------
+
+:warning: ToDO:  need to integrate the following with above text and clean up
+
+# cloudSmoker2 Physical Layout & EMI Justification: 
+
+
+## 2. Layout & Routing Guidelines
+
+### Precision Bias Circuit (PR1–PR4)
+* **Trace Impedance:** With 1MΩ thermistors, even fingerprints or flux residue can cause leakage. Route the connections between the precision resistors (**PR1–PR4**) and the ADC with the shortest possible traces on the Top Layer.
+* **Guard Ringing:** If board space allows, surround the traces from the thermistor JST connectors to the ADS1115 with a Ground Guard Ring to prevent surface leakage.
+
+### High-Speed Differential Pairs (USB)
+* **Route Geometry:** USB_D- (Pin 13) and USB_D+ (Pin 14) must be routed as a 90Ω differential pair. 
+* **Exit Path:** These should exit the module and travel vertically toward the top edge of the PCB. This keeps the high-speed USB data bursts away from the sensitive bias voltage rails.
+
+### Grounding and EMI
+* **The Bridge:** Ensure a solid, unbroken Ground Plane (Layer 2) exists under the entire ESP32-C3 module. 
+* **Stitching:** Use at least four thermal vias on the GND pad (Pin 9) to provide a low-impedance path for return currents, preventing them from wandering into the analog ground section.
+
+## 3. Component Placement Map
+* **Top Left:** Display Header, Reset/Boot Switches.
+* **Top Right:** USB-C Connector (GT-USB-7010A5V), UART Debug Header.
+* **Bottom Right:** ADS1115 ADC, PR1–PR4 Precision Resistors, and 16Hz Low-Pass Filter capacitors.
+* **Right Edge:** JST-XH Thermistor Connectors.
+
