@@ -109,8 +109,22 @@ As much as possible, strapping pins were not given dual use; however,
 |9 | SCL|I2C_SCL_5V | to level shifter|
 |10 | SDA|I2C_SDA_5V | to level shifter|
 
-## INA226
+<br>
 
+## INA226
+| Pin # | Pin Name | Signal Name | Comment|
+| :--- | :--- | :--- | :--- |
+|1 | | | |
+|2 | | | |
+|3 | | | |
+|4 | | | |
+|5 | | | |
+|6 | | | |
+|7 | | | |
+|8 | | | |
+
+
+<br>
 
 ## Logic-Level Shifters
 
@@ -129,6 +143,8 @@ As much as possible, strapping pins were not given dual use; however,
 |2 |Source |I2C_SCL_3V3 | pulled up to 3V3 by R20 (5.1 kΩ)|
 |3 |Drain | I2C_SCL_5V | pulled up to 5V by R21 (10 kΩ)|
 
+
+<br>
 
 
 ## TLV776 3V3 LDO Voltage Regulator
