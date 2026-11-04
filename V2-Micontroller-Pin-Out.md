@@ -5,14 +5,10 @@
 This page documents the pin-outs and pin-out logic for key components:
   * [ESP32-C3 Microcontroller](#esp32-c3-microcontroller)
   * [ADC1115 ADC](#adc1115-adc)
-  * [INA226](#ina226)
-  * [LDO](#tlv776)
+  * [INA226 Power Monitor](#ina226)
+  * [TLV776 LDO Voltage Regulator](#tlv776-3v3-ldo-voltage-regulator)
 
-This page documents the pin-outs and pin-out logic for key components:
-  * [ESP32-C3 Microcontroller](##esp32-c3-microcontroller)
-  * [ADC1115 ADC](##adc1115-adc)
-  * [INA226](##ina226)
-  * [LDO](##tlv776)
+---
 
 ## ESP32-C3 Microcontroller
 
@@ -101,15 +97,43 @@ As much as possible, strapping pins were not given dual use; however,
 
 ## ADC1115 ADC
 
-text
-
+| Pin # | Pin Name | Signal Name | Comment|
+| :--- | :--- | :--- | :--- |
+|1 | | | |
+|2 | | | |
+|3 | | | |
+|4 | | | |
+|5 | | | |
+|6 | | | |
+|7 | | | |
+|8 | | | |
 
 ## INA226
-text
+
+| Pin # | Pin Name | Signal Name | Comment|
+| :--- | :--- | :--- | :--- |
+|1 | | | |
+|2 | | | |
+|3 | | | |
+|4 | | | |
+|5 | | | |
+|6 | | | |
+|7 | | | |
+|8 | | | |
 
 
-## TLV776
-text
+## TLV776 3V3 LDO Voltage Regulator
+
+| Pin # | Pin Name | Signal Name | Comment|
+| :--- | :--- | :--- | :--- |
+|1 | | | |
+|2 | | | |
+|3 | | | |
+|4 | | | |
+|5 | | | |
+|6 | | | |
+|7 | | | |
+|8 | | | |
 
 
 
