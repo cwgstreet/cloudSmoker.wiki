@@ -116,19 +116,7 @@ The 120 kΩ value is a compromise between:
 ---
 ## ADC Voltage
 
-The cloudSmoker2 design has both dual 3V3 and 5V power rails available but powering the ADC with the 5V rail provides increased measurement resolution (greater mv/ADC reading).  The trade off is that the ADS1115 I2C signals must be voltage level shifted before reaching the 5V intolerant ESP32 microcontroller.
-
-Using an unified 120 kΩ hardware layout running on a **5.0V system rail**, the voltage division behaves well across the ADC inputs:
-
-$$\text{V}_{out} = 5.0\text{V} \times \left( \frac{R_{ntc}}{R_{bias} + R_{ntc}} \right)$$
-
-| Temperature | $R_{ntc}$ Value | $V_{out}$ (5.0V ADC Rail) |
-| :---: | :---: | :---: |
-| **25°C** | 1,000 kΩ | ~4.46 V |
-| **54°C** | 240 kΩ | ~3.33 V |
-| **70°C** | 120 kΩ | ~2.50 V |
-| **95°C** | 50 kΩ | ~1.47 V |
-| **130°C** | 25 kΩ | ~0.86 V |
+The ADS1115 runs from the 5 V rail for two reasons. First, the thermistor dividers are biased from the 5 V rail, so they produce readings up to about 4.5 V. The ADS1115’s input limit is VDD + 0.3 V, so a 3.3 V supply would be exceeded at normal cold readings. Second, the larger divider swing gives more ADC counts per degree than a 3.3 V bias would, for the same ADC LSB. The ADC’s own resolution is set by its gain setting and does not change with supply voltage. Because VDD is 5 V, the I2C bus runs at 5 V and needs level shifting to the 3.3 V ESP32.
 
 ### Performance Improvements
 * **Dynamic Range Maximization:** the device now utilises a larger **~2.5V swing** across the active cooking range, compared to the cramped fractions of a volt seen in V1's worst-case profiles.
