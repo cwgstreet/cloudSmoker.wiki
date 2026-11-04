@@ -5,7 +5,7 @@ This page documents the pinouts and pinout logic for key components:
   * [ADC1115 ADC](#adc1115-adc)
   * [INA226 Power Monitor](#ina226)
   * [Logic Level Shifters](#logic-level-shifters)
-  * [TLV776 LDO Voltage Regulator](#tlv776-3v3-ldo-voltage-regulator)
+  * [TLV767 LDO Voltage Regulator](#tlv767-3v3-ldo-voltage-regulator)
 
 ---
 
@@ -148,18 +148,18 @@ As much as possible, strapping pins were not given dual use; however,
 <br>
 
 
-## TLV776 3V3 LDO Voltage Regulator
+## TLV767 3V3 LDO Voltage Regulator
 
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
-|1 | | | |
-|2 | | | |
-|3 | | | |
-|4 | | | |
-|5 | | | |
-|6 | | | |
-|7 | | | |
-|8 | | | |
-|9 | | | |
-|10 | | | |
+|1 | OUT|+3V3 | output regulated 3V3 rail|
+|2 |SNS | +3V3 | |
+|3 |NC | n/a| float - not used|
+|4 |GND |GND | |
+|5 |EN | +5V| |
+|6 | GND|GND | |
+|7 | NC | n/a| float - not used|
+|8 | IN| +5V| Input +5V from power bank via USB-C|
+|9 | EP| GND| |
+
 
