@@ -14,7 +14,7 @@
     * [Design Constraints](V2-Design-Constraints)
     * [Block Diagram](V2-Design-Block-Diagram)
     * [Parts-List](V2-Parts-List)
-* [Pin Out Table](V2-Micontroller-Pin-Out)
+* [**Pin Out Table**](V2-Micontroller-Pin-Out)
 * 🔋 [**Power System Overview**](V2-Power)
     * [Power Budget](V2-Power_regulation)
     * [Power Regulation / Filtering](V2_power_reg)
