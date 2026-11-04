@@ -99,7 +99,7 @@ As much as possible, strapping pins were not given dual use; however,
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
 |1 |ADDR | GND| Set slave address 0x48|
-|2 | ALERT| n/a| not used - left floating per data sheet|
+|2 | ALERT| n/a| not used - left floating per datasheet|
 |3 | GND| GND| Power Pin|
 |4 | AIN0|PIT | thermistor temp probe|
 |5 | AIN1| MEAT1 | thermistor temp probe|
@@ -114,15 +114,16 @@ As much as possible, strapping pins were not given dual use; however,
 ## INA226
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
-|1 | | | |
-|2 | | | |
-|3 | | | |
-|4 | | | |
-|5 | | | |
-|6 | | | |
-|7 | | | |
-|8 | | | |
-
+|1 | A1|GND | slave address 0x40|
+|2 | A2| GND| slave address 0x40|
+|3 |ALERT | n/a| floating per datasheet|
+|4 |SDA |I2C_SDA_3V3 | bypass level shifter|
+|5 | SCL| I2C_SCL_3V3| bypass level shifter|
+|6 |VS |3V3 | can run on 3V3 rail but measure 5V rail|
+|7 |GND |GND | |
+|8 |VBUS | 5V LOAD| |
+|9 | VIN-|5V LOAD | Kelvin connection to load side of shunt|
+|10 |VIN+ | 5V SUPPLY| Kelvin connection to supply side of shunt|
 
 <br>
 
@@ -159,6 +160,6 @@ As much as possible, strapping pins were not given dual use; however,
 |6 | | | |
 |7 | | | |
 |8 | | | |
-
-
+|9 | | | |
+|10 | | | |
 
