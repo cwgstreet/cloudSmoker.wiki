@@ -119,7 +119,7 @@ As much as possible, strapping pins were not given dual use; however,
 | :--- | :--- | :--- | :--- |
 |1 | Gate|+3V3 | |
 |2 |Source |I2C_SDA_3V3 | pulled up to 3V3 by R18 (5.1 kΩ)|
-|3 |Drain | I2C_SDA_5V | pulled up to 3V3 by R19 (10 kΩ)|
+|3 |Drain | I2C_SDA_5V | pulled up to 5V by R19 (10 kΩ)|
 
 
 **Q2 BSS138**
@@ -127,7 +127,7 @@ As much as possible, strapping pins were not given dual use; however,
 | :--- | :--- | :--- | :--- |
 |1 | Gate|+3V3 | |
 |2 |Source |I2C_SCL_3V3 | pulled up to 3V3 by R20 (5.1 kΩ)|
-|3 |Drain | I2C_SCL_5V | pulled up to 3V3 by R21 (10 kΩ)|
+|3 |Drain | I2C_SCL_5V | pulled up to 5V by R21 (10 kΩ)|
 
 
 
