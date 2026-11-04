@@ -1,8 +1,6 @@
-# cloudSmoker2 Pinout 
+# cloudSmoker2 Pinouts
 
-:warning: TODO - add in-document links to these sections
-
-This page documents the pin-outs and pin-out logic for key components:
+This page documents the pinouts and pinout logic for key components:
   * [ESP32-C3 Microcontroller](#esp32-c3-microcontroller)
   * [ADC1115 ADC](#adc1115-adc)
   * [INA226 Power Monitor](#ina226)
@@ -99,14 +97,14 @@ As much as possible, strapping pins were not given dual use; however,
 
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
-|1 | | | |
-|2 | | | |
-|3 | | | |
-|4 | | | |
-|5 | | | |
-|6 | | | |
-|7 | | | |
-|8 | | | |
+|1 |ADDR | GND| Set slave address 0x48|
+|2 | ALERT| n/a| not used - left floating per data sheet|
+|3 | GND| GND| Power Pin|
+|4 | AIN0|PIT | thermistor temp probe|
+|5 | AIN1| MEAT1 | thermistor temp probe|
+|6 |AIN2 |MEAT2 | thermistor temp probe|
+|7 |AIN3 |MEAT3 | thermistor temp probe|
+|8 | VDD|+5V Rail | higher resolution using 5V over 3V3 rail|
 
 ## INA226
 
