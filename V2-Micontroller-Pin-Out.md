@@ -106,8 +106,8 @@ As much as possible, strapping pins were not given dual use; however,
 |6 |AIN2 |MEAT2 | thermistor temp probe|
 |7 |AIN3 |MEAT3 | thermistor temp probe|
 |8 | VDD|+5V Rail | higher resolution using 5V over 3V3 rail|
-|9 | SCL|I2C_SCL_5V | to level shifter|
-|10 | SDA|I2C_SDA_5V | to level shifter|
+|9 | SDA|I2C_SDA_5V | to level shifter|
+|10 | SCL|I2C_SCL_5V | to level shifter|
 
 <br>
 
@@ -115,7 +115,7 @@ As much as possible, strapping pins were not given dual use; however,
 | Pin # | Pin Name | Signal Name | Comment|
 | :--- | :--- | :--- | :--- |
 |1 | A1|GND | slave address 0x40|
-|2 | A2| GND| slave address 0x40|
+|2 | A0| GND| slave address 0x40|
 |3 |ALERT | n/a| floating per datasheet|
 |4 |SDA |I2C_SDA_3V3 | bypass level shifter|
 |5 | SCL| I2C_SCL_3V3| bypass level shifter|
@@ -161,5 +161,6 @@ As much as possible, strapping pins were not given dual use; however,
 |7 | NC | n/a| float - not used|
 |8 | IN| +5V| Input +5V from power bank via USB-C|
 |9 | EP| GND| |
+
 
 
