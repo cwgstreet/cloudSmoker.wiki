@@ -62,3 +62,11 @@ This can help isolate:
 * USB noise
 
 far more effectively than hardware changes alone.  **Create debug library with functions to do this at start up?**
+
+
+
+## enclosure
+1.  [ ] fix magnets - overcome shear.  More magnets or change friction with rubber
+2.  [ ] add case set screw to hold snap fit top and bottom together if device dropped
+3.  [ ] Look at logo - missing grill top
+4.  [ ] Rename jacks P, M1, M2 and M3
