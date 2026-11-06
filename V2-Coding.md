@@ -9,11 +9,11 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 1. [X] Four thermistor channels: PIT (AIN0), MEAT1 (AIN1), MEAT2 (AIN2), MEAT3 (AIN3)
 2. [ ] ADC PGA gain: choose from the measured channel voltage range
 3. [X] Probe insert detection: confirm the jack switch behaviour on hardware (raw ADC with probe in and out)
-4. [ ] SteinhartHart: per-probe coefficient modifiers from calibration
-5. [ ] INA226 driver: live readout of current and bus voltage
-6. [ ] Settings and persistence (NVS): nominal capacity, correction factor, start charge, coulomb-count checkpoints
+4. [X] SteinhartHart: per-probe coefficient modifiers from calibration
+5. [X] INA226 driver: live readout of current and bus voltage
+6. [X] Settings and persistence (NVS): nominal capacity, correction factor, start charge, coulomb-count checkpoints
 7. [ ] Coulomb counting: state of charge with a 5 V capacity correction from a measured full discharge
-8. [ ] Test WiFiManager (portal, saved credentials, offline fallback)
+8. [X] Test WiFiManager (portal, saved credentials, offline fallback)
 9. [X] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
 10. [ ] OTA firmware updates (depends on item 9)
 11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
@@ -21,6 +21,8 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 13. [x] Notifications via nfty?
 14. [ ] Exceptions:  no probe, Meat Done, potentially food poisoning range risk flags?
 15. [ ] Write small ESP32-C3 firmware routine to map incoming and outgoing hardware serial data to a BLE characteristic; want to be able to field debug device using iPhone 16 Pro and 
+16, [ ] Encrypt Flash
+17, [ ] Update ThingSpeak board
 
 ## Housekeeping
 
@@ -30,6 +32,11 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 - [ ] Unit tests: start once pure-logic functions exist (SteinhartHart, state machine, capacity maths)
 - [ ] Check TFT_eSPI issue #3454 and the upstream C3 fix. Remove `patch_tft_c3.py` and its `extra_scripts` line once a fixed release is in use
 - [ ] Revisit the display library choice (LovyanGFX) only if TFT_eSPI stays inactive
+
+## cloudSmoker1
+
+1. [ ] update ThingSpeak To rotated key and reflash
+2. [ ] fix degC settings entry bug
 
 ## Done
 
