@@ -77,3 +77,5 @@ far more effectively than hardware changes alone.  **Create debug library with f
 2.  [ ] add case set screw to hold snap fit top and bottom together if device dropped
 3.  [ ] Look at logo - missing grill top
 4.  [ ] Rename jacks P, M1, M2 and M3
+5.  [ ] print jack plug sleeves
+5.  [ ] print probe spool holders
