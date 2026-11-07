@@ -12,7 +12,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 4. [X] SteinhartHart: per-probe coefficient modifiers from calibration
 5. [X] INA226 driver: live readout of current and bus voltage
 6. [X] Settings and persistence (NVS): nominal capacity, correction factor, start charge, coulomb-count checkpoints
-7. [ ] Coulomb counting: state of charge with a 5 V capacity correction from a measured full discharge
+7. [x] Coulomb counting: state of charge with a 5 V capacity correction from a measured full discharge
 8. [X] Test WiFiManager (portal, saved credentials, offline fallback)
 9. [X] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
 10. [ ] OTA firmware updates (depends on item 9)
@@ -35,7 +35,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 
 ## cloudSmoker1
 
-1. [ ] update ThingSpeak To rotated key and reflash
+1. [ ] update cs1 code to include ThingSpeak rotated key and reflash firmware to old device -> otherwise will not work!
 2. [ ] fix degC settings entry bug
 
 ## Done
