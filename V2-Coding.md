@@ -7,7 +7,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 ## Priority
 
 1. [X] Four thermistor channels: PIT (AIN0), MEAT1 (AIN1), MEAT2 (AIN2), MEAT3 (AIN3)
-2. [ ] ADC PGA gain: choose from the measured channel voltage range
+2. [X] ADC PGA gain: choose from the measured channel voltage range - **Unnecessary. Will not improve accuracy** 
 3. [X] Probe insert detection: confirm the jack switch behaviour on hardware (raw ADC with probe in and out)
 4. [X] SteinhartHart: per-probe coefficient modifiers from calibration
 5. [X] INA226 driver: live readout of current and bus voltage
@@ -19,7 +19,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
 12. [ ] Bench Verify ADC firmaware fixes: Tie AIN0 to GND and AIN1 to a known voltage, such as 3.3 V through a divider. Then read the two channels alternately, printing each raw value, with the old code and then the new one. With the old code, the first value after each switch should show the other channel’s voltage. With the new code, every value should match its own channel.
 13. [x] Notifications via nfty?
-14. [ ] Exceptions:  no probe, Meat Done, potentially food poisoning range risk flags?
+14. [x] Exceptions:  no probe, Meat Done, cooldown food poisoning risk, probe disconnect, device restart, insufficient battery
 15. [ ] Write small ESP32-C3 firmware routine to map incoming and outgoing hardware serial data to a BLE characteristic; want to be able to field debug device using iPhone 16 Pro and 
 16, [ ] Encrypt Flash
 17, [ ] Update ThingSpeak board
@@ -32,21 +32,14 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 - [ ] Unit tests: start once pure-logic functions exist (SteinhartHart, state machine, capacity maths)
 - [ ] Check TFT_eSPI issue #3454 and the upstream C3 fix. Remove `patch_tft_c3.py` and its `extra_scripts` line once a fixed release is in use
 - [ ] Revisit the display library choice (LovyanGFX) only if TFT_eSPI stays inactive
+- [ ] comment out -D debug build flags in platforms.ini for Production code
+[ ] review / refactor / simplify code with AI
 
 ## cloudSmoker1
 
 1. [ ] update cs1 code to include ThingSpeak rotated key and reflash firmware to old device -> otherwise will not work!
 2. [ ] fix degC settings entry bug
 
-## Done
-
-- [x] PCB display working (SPI_PORT workaround via pre-build script)
-- [x] Display rotation set to 180 degrees
-- [x] Pin defines renamed to schematic net names (both environments)
-- [x] Debug printf and AI debug comment removed from lcd.cpp
-- [x] ADS1115 object renamed to `ads1115`; both environments compile
-- [x] CWG_ADS1115 constructor passes address and wire through to base class
-- [x] Supply-voltage ADC measurement dropped (obsolete from ver1)
 
 --------
 ## Other
@@ -79,3 +72,16 @@ far more effectively than hardware changes alone.  **Create debug library with f
 4.  [ ] Rename jacks P, M1, M2 and M3
 5.  [ ] print jack plug sleeves
 5.  [ ] print probe spool holders
+
+—-
+## Done
+
+- [x] PCB display working (SPI_PORT workaround via pre-build script)
+- [x] Display rotation set to 180 degrees
+- [x] Pin defines renamed to schematic net names (both environments)
+- [x] Debug printf and AI debug comment removed from lcd.cpp
+- [x] ADS1115 object renamed to `ads1115`; both environments compile
+- [x] CWG_ADS1115 constructor passes address and wire through to base class
+- [x] Supply-voltage ADC measurement dropped (obsolete from ver1)
+
+
