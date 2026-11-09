@@ -22,7 +22,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 14. [X] Exceptions:  no probe, Meat Done, potentially food poisoning range risk flags?
 15. [X] Write small ESP32-C3 firmware routine to map incoming and outgoing hardware serial data to a BLE characteristic; want to be able to field debug device using iPhone 16 Pro and 
 16, [X] Encrypt Flash  - **Risk Assessed - unnecessary**
-17  [ ]  Move key / passcode / password entry to Wifi manager and depreciate secrets.h  status **mostly done but debugging BLE serial term** 
+17  [X]  Move key / passcode / password entry to Wifi manager and depreciate secrets.h  status **mostly done but debugging BLE serial term** 
 18  [ ] Update ThingSpeak dashboard
 
 ## Housekeeping
@@ -31,11 +31,13 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 - [ ] Silence the TOUCH_CS warning with `-D TOUCH_CS=-1`, if the build noise is unwanted
 - [ ] Fix the `[env:native]` section so it doesn't inherit the Arduino framework and ESP32 libraries (before unit tests)
 - [ ] Unit tests: start once pure-logic functions exist (SteinhartHart, state machine, capacity maths)
+
+## Future - defer now
 - [ ] Check TFT_eSPI issue #3454 and the upstream C3 fix. Remove `patch_tft_c3.py` and its `extra_scripts` line once a fixed release is in use
 - [ ] Revisit the display library choice (LovyanGFX) only if TFT_eSPI stays inactive
 
 ## Cosmetic
-- [ ] clean up Settings menu; merge BLE into Connectivity
+- [ ] clean up Settings menu;
 
 ## enclosure
 1.  [ ] fix magnets - overcome shear.  More magnets or change friction with rubber
