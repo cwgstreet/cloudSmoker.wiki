@@ -16,14 +16,14 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 8. [X] Test WiFiManager (portal, saved credentials, offline fallback)
 9. [X] Partition table review and flash reduction (app image currently about 72% of the 1.3 MB partition)
 10. [ ] OTA firmware updates (depends on item 9)
-11. [ ] Back end stack review, then ThingSpeak replacement decision (later)
-12. [ ] Bench Verify ADC firmaware fixes: Tie AIN0 to GND and AIN1 to a known voltage, such as 3.3 V through a divider. Then read the two channels alternately, printing each raw value, with the old code and then the new one. With the old code, the first value after each switch should show the other channel’s voltage. With the new code, every value should match its own channel.
+11. [X] Back end stack review, then ThingSpeak replacement decision (later)
+12. [ ] Bench Verify ADC firmware fixes: Tie AIN0 to GND and AIN1 to a known voltage, such as 3.3 V through a divider. Then read the two channels alternately, printing each raw value, with the old code and then the new one. With the old code, the first value after each switch should show the other channel’s voltage. With the new code, every value should match its own channel.
 13. [x] Notifications via nfty?
 14. [X] Exceptions:  no probe, Meat Done, potentially food poisoning range risk flags?
 15. [X] Write small ESP32-C3 firmware routine to map incoming and outgoing hardware serial data to a BLE characteristic; want to be able to field debug device using iPhone 16 Pro and 
 16, [X] Encrypt Flash  - **Risk Assessed - unnecessary**
 17  [X]  Move key / passcode / password entry to Wifi manager and depreciate secrets.h  status **mostly done but debugging BLE serial term** 
-18  [ ] Update ThingSpeak dashboard
+18  [X] Update ThingSpeak dashboard
 
 ## Housekeeping
 
@@ -39,7 +39,7 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 ## Cosmetic
 - [ ] clean up Settings menu;
 
-## enclosure
+## enclosure- FreeCad & 3D Printing
 1.  [ ] fix magnets - overcome shear.  More magnets or change friction with rubber
 2.  [ ] add case set screw to hold snap fit top and bottom together if device dropped
 3.  [ ] Look at logo - missing grill top
