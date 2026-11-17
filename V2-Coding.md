@@ -47,6 +47,15 @@ Priority order. Items 1 to 4 are the hardware-facing core. Items 5 to 7 are the 
 5.  [ ] print jack plug sleeves
 5.  [ ] print probe spool holders
 
+## More
+These are worth considering when finalising the diagrams and the underlying code documentation:
+
+[ ] 1. **`resumePrompt` is declared but not currently reached.** It has a `case` implementation in `smokerStates.cpp`, but the supplied source contains no assignment to `smokerState = resumePrompt`. It is therefore omitted from the operational diagrams. The current boot-resume path uses `splashScreen` and `resumeSplashEndMs`.
+[ ] 2. **`Sleep` is capitalised in the enum.** The diagrams retain the code's state names.
+[ ] 3. **`default` fallback:** An unrecognised state falls back to `bbqStatus`.
+[ ] 4. **Not every UI screen is a state.** For example, the four BBQ display pages are handled inside `bbqStatus`; the individual settings menu entries are represented by separate states only where the code actually transitions to them.
+[ ] 5. **Background activities are not separate states.** The INA226 charge update, BLE serial pump, cook checkpoint and serial calibration commands are serviced from the main `loop()` alongside `processState()`.
+
 
 ## cloudSmoker1
 
