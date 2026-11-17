@@ -1,4 +1,4 @@
-# cloudSmoker2 – State Machine Structure
+# cloudSmoker2 State Machine Structure
 
 Similar to the original cloudSmokeer1, much of the cloudSmoker2 firmware is built upon a non-blocking state machine structure.  however, cloudSmoker2 expands this considerably, particularly with an extensive device settings and configuration menu and a probe calibration "wizard".
 
@@ -42,20 +42,23 @@ flowchart TD
 
 ### Main-state notes
 
-- **splashScreen:** Displays the saved setpoints. Following a normal boot, encoder movement opens the launch pad. After a cook is restored, the splash screen is shown briefly before temperature acquisition resumes.
+- **splashScreen:** Displays the saved setpoints for Meat1 probe (only) and Pit min/max. Following a normal boot, encoder movement opens the launch pad. After a cook is restored, the splash screen is shown briefly before temperature acquisition resumes.
 - **launchPad:** A single tap starts a new cook; a double tap opens settings.
 - **getTemp:** Reads PIT and MEAT1–MEAT3, calculates temperatures and performs the cook monitoring checks.
 - **txTemp:** Transmits the current data to ThingSpeak.
 - **Sleep:** Blanks the display between transmissions. Temperature acquisition continues at the configured transmission interval.
-- **bbqStatus:** Provides four display pages. A Hold opens the cook menu; the display timeout returns to Sleep.
-- **cookMenu:** Provides End cook, New bank and Cancel. New bank runs the capacity and charge editors before returning to the cook display.
+- **bbqStatus:** Provides four display pages. A Hold opens the cook menu; the display timeout returns to Sleep.  _Sleep is a placeholder term for idle as "true" low power sleep modes have not been implemented due to excess battery capacity._
+- **cookMenu:** Provides End cook, New (power) bank and Cancel. New bank allows a fresh battery Power Bank to be swapped in and runs the capacity and charge editors before returning to the cook display.
 
-The `getTemp → txTemp → Sleep` sequence is automatic. It is not driven by encoder or button input.
+The `getTemp → txTemp → Sleep` sequence is automatic. It is not driven by encoder or button input.  Temperatures are polled and sent to the cloud every 60 seconds.
 
 ## Diagram 2 – Settings and configuration
 
+Settings has been greatly expanded in cloudSmoker2.
+
 The settings menu is entered from the launch pad using a double tap. It contains ten selectable entries, including Back. The encoder scrolls through the menu; a single tap selects an item. A Hold from the main settings menu returns to the splash screen.
 
+:warning: need to make mermaid chart more readable - vertical?
 ```mermaid
 flowchart TD
     L[launchPad] -->|Double tap| M[changeSettings]
@@ -107,20 +110,20 @@ flowchart TD
 
 | Menu entry | State(s) | Function |
 |---|---|---|
-| Meat temperature | `meatTempMenu`, `editMeatTarget` | Select a present meat probe and edit its done-temperature target |
+| Meat temperature | `meatTempMenu`, `editMeatTarget` | Select a present meat probe and edit its done-temperature target.  Targets cannot be added to unplugged probes.|
 | Pit temperature | `pitTempMenu`, `editPitLimit` | Edit PIT minimum or maximum temperature |
-| Units | `setTempUnits` | Toggle between °F and °C |
-| Calibration | `calProbeMenu` and calibration states | Select and calibrate an individual probe; double tap resets its calibration |
-| Rail status | `railStatus` | Display live INA226 rail voltage and stored calibration rail voltage |
-| Power bank | `bankMenu`, `editBank` | Set battery capacity and starting charge |
-| BLE | `bleMenu` | Enable or disable BLE serial |
-| Connectivity | `setupPortal` | Open the Wi-FiManager setup portal for Wi-Fi, ThingSpeak key and ntfy topic |
+| Units | `setTempUnits` | Toggle between °F and °C.  Note program internally runs in °F and converts to °C for output if °C units selected|
+| Calibration | `calProbeMenu` and calibration states | Wizard to calibrate and NVS store individual probe calibration coefficients; double tap resets its calibration |
+| Rail status | `railStatus` | Display live INA226 measured rail voltage and stored calibration rail voltage.  Measured INA226 5V rail voltage has precedence for Steinhart-Hart temperature measurements. |
+| Power bank | `bankMenu`, `editBank` | Set power bank battery capacity and starting charge; critical for accurate Power Bank remaining charge monitoring. |
+| BLE | `bleMenu` | Enable or disable BLE serial; default is BLE disabled for power savings.  Note BLE is only used debugging purposes to allow connection to mobile device through BLE Serial app |
+| Connectivity | `setupPortal` | Open the Wi-FiManager setup portal for capture / edit of Wi-Fi SSD / Password, ThingSpeak key and ntfy topic.  Stored in persistent NVS |
 | Check update | `updateCheck` | Check for firmware update and display the result |
-| Back | — | Return to launch pad |
+| Back | — | Return to launchPad |
 
 ### Important navigation details
 
-- The meat-temperature menu is built dynamically from the available meat probes, followed by Back.
+- The meat-temperature menu is built dynamically from the available meat probes, followed by Back.  Unplugged probes will not register in the menu.
 - The PIT menu contains Min, Max and Back.
 - The power-bank menu contains Capacity, Charge and Back.
 - The BLE menu selects On or Off and then returns directly to the main settings menu.
@@ -129,7 +132,7 @@ flowchart TD
 
 ## Diagram 3 – Probe calibration workflow
 
-Calibration is sufficiently involved to deserve its own diagram. It is a sequential workflow with cancellation paths, timeouts and a final save decision.
+Temperature Probe Calibration is sufficiently involved to deserve its own diagram. It is a sequential workflow with cancellation paths, timeouts and a final save decision.  Details on the calibration procedure can be found [here](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration).
 
 ```mermaid
 flowchart TD
@@ -174,13 +177,7 @@ flowchart TD
 
 A Hold cancels the calibration workflow at each capture/result stage. The ice and boiling capture stages also have timeout returns.
 
-## State and implementation observations
+See [here](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration).
 
-These are worth considering when finalising the diagrams and the underlying code documentation:
 
-1. **`resumePrompt` is declared but not currently reached.** It has a `case` implementation in `smokerStates.cpp`, but the supplied source contains no assignment to `smokerState = resumePrompt`. It is therefore omitted from the operational diagrams. The current boot-resume path uses `splashScreen` and `resumeSplashEndMs`.
-2. **`Sleep` is capitalised in the enum.** The diagrams retain the code's state names.
-3. **`default` fallback:** An unrecognised state falls back to `bbqStatus`.
-4. **Not every UI screen is a state.** For example, the four BBQ display pages are handled inside `bbqStatus`; the individual settings menu entries are represented by separate states only where the code actually transitions to them.
-5. **Background activities are not separate states.** The INA226 charge update, BLE serial pump, cook checkpoint and serial calibration commands are serviced from the main `loop()` alongside `processState()`.
 
