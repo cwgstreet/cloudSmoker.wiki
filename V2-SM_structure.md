@@ -1,0 +1,186 @@
+# cloudSmoker2 – State Machine Structure
+
+Similar to the original cloudSmokeer1, much of the cloudSmoker2 firmware is built upon a non-blocking state machine structure.  however, cloudSmoker2 expands this considerably, particularly with an extensive device settings and configuration menu and a probe calibration "wizard".
+
+The purpose of this section is to overview the cloudSmoker2 state machine structure implemented in the firmware through State Machine Diagrams. They are split into three hierarchical views so that the main operating cycle remains readable while the expanded configuration and calibration workflows can be shown in more detail.
+
+| Diagram | Purpose | Detail |
+|---|---|---|
+| 1. Main operating states | Overall device operation | Boot, splash, launch pad, cooking, temperature acquisition, transmission and sleep^ |
+| 2. Settings and configuration | Setup menu and its submenus | All configuration options, navigation and return paths |
+| 3. Probe calibration | Calibration workflow | Probe selection, ice-point capture, boiling-point capture, calculation and saving |
+
+^_Sleep is a placeholder term for idle as "true" low power sleep modes have not been implemented due to excess battery capacity._
+
+## Diagram 1 – Main operating states
+
+```mermaid
+flowchart TD
+    P([Power-up]) --> S[splashScreen]
+    S -->|Resume splash timer expires| G[getTemp]
+    S -->|Encoder moved| L[launchPad]
+
+    L -->|Single tap: start cook| G
+    L -->|Double tap: setup| C[changeSettings]
+
+    G -->|Read four probes; calculate temperatures; check alerts and power bank| T[txTemp]
+    T -->|Transmit ThingSpeak data| SL[Sleep]
+
+    SL -->|Transmit interval elapsed| G
+    SL -->|Encoder movement or any button press| B[bbqStatus]
+
+    B -->|Display timeout| SL
+    B -->|Hold: cook options| CM[cookMenu]
+
+    CM -->|End cook| S
+    CM -->|New bank| EB[editBank]
+    EB -->|Capacity saved; then charge saved| B
+    CM -->|Cancel or Hold| B
+
+    C -->|Hold: return to splash| S
+```
+
+### Main-state notes
+
+- **splashScreen:** Displays the saved setpoints. Following a normal boot, encoder movement opens the launch pad. After a cook is restored, the splash screen is shown briefly before temperature acquisition resumes.
+- **launchPad:** A single tap starts a new cook; a double tap opens settings.
+- **getTemp:** Reads PIT and MEAT1–MEAT3, calculates temperatures and performs the cook monitoring checks.
+- **txTemp:** Transmits the current data to ThingSpeak.
+- **Sleep:** Blanks the display between transmissions. Temperature acquisition continues at the configured transmission interval.
+- **bbqStatus:** Provides four display pages. A Hold opens the cook menu; the display timeout returns to Sleep.
+- **cookMenu:** Provides End cook, New bank and Cancel. New bank runs the capacity and charge editors before returning to the cook display.
+
+The `getTemp → txTemp → Sleep` sequence is automatic. It is not driven by encoder or button input.
+
+## Diagram 2 – Settings and configuration
+
+The settings menu is entered from the launch pad using a double tap. It contains ten selectable entries, including Back. The encoder scrolls through the menu; a single tap selects an item. A Hold from the main settings menu returns to the splash screen.
+
+```mermaid
+flowchart TD
+    L[launchPad] -->|Double tap| M[changeSettings]
+
+    M -->|1: Meat temperature| MM[meatTempMenu]
+    M -->|2: Pit temperature| PM[pitTempMenu]
+    M -->|3: Temperature units| U[setTempUnits]
+    M -->|4: Calibration| CAL[calProbeMenu]
+    M -->|5: Rail status| R[railStatus]
+    M -->|6: Power bank| BM[bankMenu]
+    M -->|7: BLE| BLE[bleMenu]
+    M -->|8: Connectivity setup| PORT[setupPortal]
+    M -->|9: Check update| UP[updateCheck]
+    M -->|10: Back| L
+
+    M -->|Hold| S[splashScreen]
+
+    MM -->|Select a present meat probe| EMT[editMeatTarget]
+    MM -->|Back or Hold| M
+    EMT -->|Save or Hold| MM
+
+    PM -->|Select PIT Min or Max| EPL[editPitLimit]
+    PM -->|Back or Hold| M
+    EPL -->|Save or Hold| PM
+
+    U -->|Toggle units| U
+    U -->|Back or Hold| M
+
+    CAL -->|Select probe| ICE[calWaitIce]
+    CAL -->|Back or Hold| M
+    CAL -->|Double tap probe: reset calibration| CAL
+
+    R -->|Hold| M
+
+    BM -->|Capacity or Charge| EB[editBank]
+    BM -->|Back or Hold| M
+    EB -->|Save| BM
+    EB -->|Hold| BM
+
+    BLE -->|Select On or Off| M
+    BLE -->|Hold| M
+
+    PORT -->|Submit settings; portal timeout; or Hold| M
+    UP -->|Result shown: tap or Hold| M
+    UP -->|Update staged| RESTART([ESP restart])
+```
+
+### Settings menu contents
+
+| Menu entry | State(s) | Function |
+|---|---|---|
+| Meat temperature | `meatTempMenu`, `editMeatTarget` | Select a present meat probe and edit its done-temperature target |
+| Pit temperature | `pitTempMenu`, `editPitLimit` | Edit PIT minimum or maximum temperature |
+| Units | `setTempUnits` | Toggle between °F and °C |
+| Calibration | `calProbeMenu` and calibration states | Select and calibrate an individual probe; double tap resets its calibration |
+| Rail status | `railStatus` | Display live INA226 rail voltage and stored calibration rail voltage |
+| Power bank | `bankMenu`, `editBank` | Set battery capacity and starting charge |
+| BLE | `bleMenu` | Enable or disable BLE serial |
+| Connectivity | `setupPortal` | Open the Wi-FiManager setup portal for Wi-Fi, ThingSpeak key and ntfy topic |
+| Check update | `updateCheck` | Check for firmware update and display the result |
+| Back | — | Return to launch pad |
+
+### Important navigation details
+
+- The meat-temperature menu is built dynamically from the available meat probes, followed by Back.
+- The PIT menu contains Min, Max and Back.
+- The power-bank menu contains Capacity, Charge and Back.
+- The BLE menu selects On or Off and then returns directly to the main settings menu.
+- The connectivity portal runs for up to three minutes. A Hold closes it early. Submitted values are saved when submitted.
+- The update check returns to settings after the result is displayed. If an update is staged, the ESP restarts instead.
+
+## Diagram 3 – Probe calibration workflow
+
+Calibration is sufficiently involved to deserve its own diagram. It is a sequential workflow with cancellation paths, timeouts and a final save decision.
+
+```mermaid
+flowchart TD
+    M[changeSettings] -->|Select Calibration| PM[calProbeMenu]
+
+    PM -->|Select PIT / MEAT1 / MEAT2 / MEAT3| ICE[calWaitIce]
+    PM -->|Double tap selected probe| RESET[Reset probe calibration to identity]
+    RESET --> PM
+    PM -->|Back or Hold| M
+
+    ICE -->|Sample every second; wait for stable 10-reading window| IC[Ice point captured]
+    ICE -->|Probe missing / unstable until timeout| IT[Ice timeout]
+    ICE -->|Hold: cancel| PM
+    IT -->|Single tap| PM
+
+    IC -->|Single tap| BOIL[calWaitBoil]
+    BOIL -->|Set boiling reference using encoder| REF[Boiling reference selected]
+    REF -->|Single tap: start capture| BC[Capture boiling point]
+    BOIL -->|Hold: cancel| PM
+
+    BC -->|Stable 10-reading window| BR[Boil point captured]
+    BC -->|Timeout| BT[Boil timeout]
+    BT -->|Single tap| PM
+    BR -->|Single tap| RESULT[calResult]
+
+    RESULT -->|Calculate gain and offset| CHECK{Valid readings and coefficients?}
+    CHECK -->|Valid| SAVE[Single tap: save calibration]
+    CHECK -->|Invalid / outside limits| REJECT[Display rejection]
+    SAVE --> PM
+    REJECT -->|Hold: return| PM
+    RESULT -->|Hold: cancel without saving| PM
+```
+
+### Calibration workflow notes
+
+1. Select PIT, MEAT1, MEAT2 or MEAT3.
+2. The ice-point stage samples once per second. It captures the average of ten readings when their spread is less than 0.5 °F.
+3. The boiling-point stage allows the user to set the local boiling reference temperature with the encoder, then captures a stable ten-reading window using the same settling criterion.
+4. The result stage calculates the linear gain and offset from the two measured points.
+5. A valid result can be saved with a single tap. Hold cancels without saving.
+6. A double tap on a probe in the probe-selection menu resets that probe's calibration to identity (gain 1, offset 0).
+
+A Hold cancels the calibration workflow at each capture/result stage. The ice and boiling capture stages also have timeout returns.
+
+## State and implementation observations
+
+These are worth considering when finalising the diagrams and the underlying code documentation:
+
+1. **`resumePrompt` is declared but not currently reached.** It has a `case` implementation in `smokerStates.cpp`, but the supplied source contains no assignment to `smokerState = resumePrompt`. It is therefore omitted from the operational diagrams. The current boot-resume path uses `splashScreen` and `resumeSplashEndMs`.
+2. **`Sleep` is capitalised in the enum.** The diagrams retain the code's state names.
+3. **`default` fallback:** An unrecognised state falls back to `bbqStatus`.
+4. **Not every UI screen is a state.** For example, the four BBQ display pages are handled inside `bbqStatus`; the individual settings menu entries are represented by separate states only where the code actually transitions to them.
+5. **Background activities are not separate states.** The INA226 charge update, BLE serial pump, cook checkpoint and serial calibration commands are serviced from the main `loop()` alongside `processState()`.
+
