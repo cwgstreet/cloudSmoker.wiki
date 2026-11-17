@@ -1,3 +1,63 @@
+# cloudSmoker2: Firmware Systems Overview
+
+This page shows how the firmware is divided into subsystems and how data moves between them. The cook states are on the [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Design-Block-Diagram) page.
+
+---
+
+## Process Diagram
+
+```mermaid
+flowchart LR
+    subgraph FIELD["Field inputs"]
+        PROBES["Thermistor probes<br/>PIT, MEAT1 to MEAT3"]
+        BANK["USB-C power bank"]
+    end
+
+    subgraph ACQ["Acquisition (I2C)"]
+        ADS["ADS1115<br/>probe channels"]
+        INA["INA226<br/>bank current and voltage"]
+    end
+
+    subgraph FW["Firmware (ESP32-C3)"]
+        COND["Conditioning<br/>median filter<br/>Steinhart-Hart<br/>probe-insert check"]
+        COOK["Cook logic<br/>done targets<br/>PIT band<br/>charge estimate"]
+        STORE[("NVS<br/>settings, cook state,<br/>charge checkpoint")]
+        UI["Interface<br/>TFT, encoder, menus<br/>USB and BLE terminal"]
+        NET["Connectivity<br/>Wi-Fi, SNTP,<br/>upload scheduler"]
+        UPD["Update<br/>signed manifest<br/>rollback guard"]
+    end
+
+    subgraph EXT["External services"]
+        TS["ThingSpeak<br/>dashboard"]
+        NTFY["ntfy.sh<br/>push alerts"]
+        GH["GitHub Releases<br/>stable channel"]
+        PHONE["Phone<br/>BLE serial"]
+    end
+
+    PROBES --> ADS
+    BANK --> INA
+    ADS --> COND
+    COND --> COOK
+    INA --> COOK
+    COOK <--> STORE
+    COOK <--> UI
+    UI <--> PHONE
+    COOK --> NET
+    NET --> TS
+    COOK --> NTFY
+    NET --> UPD
+    UPD <--> GH
+```
+
+---
+
+## Subsystems
+
+**Acquisition.** The ADS1115 reads the four probe channels. Each probe is wired so the input reads ground when the probe is unplugged, which is how insertion is detected. The INA226 measures current and voltage on the USB-C input from the power bank.
+
+**Conditioning.** Each reading passes through a median filter and then the Steinhart-Hart
+----
+Old version
 # cloudSmoker2: System Overview & Process Flow
 
 
