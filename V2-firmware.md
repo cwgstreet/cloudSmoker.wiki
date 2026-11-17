@@ -1,3 +1,41 @@
+# cloudSmoker2: System Overview & Process Flow
+
+Building on the foundation of **cloudSmoker1** (ESP8266, 2 probes, 16x2 LCD, ThingSpeak + ThingTweet), **cloudSmoker2** modernises both the hardware and firmware architecture around a custom 4-layer SMD PCB, an **ESP32-C3** microcontroller, 4-channel 16-bit temperature sensing, power-bank coulomb counting, non-volatile crash recovery, and direct-to-phone push alerts.
+
+---
+
+## High-Level Process Flow Diagram
+
+```mermaid
+flowchart LR
+    %% Inputs
+    subgraph SENSORS["1. Sensors & Power"]
+        PROBES["4x Temp Probes<br/>Pit & Meat 1–3"]
+        PWR["USB-C Power Bank<br/>Voltage & Charge"]
+    end
+
+    %% Core Processing
+    subgraph DEVICE["2. cloudSmoker2 Device"]
+        ADC["16-Bit ADC &<br/>Power Monitor"]
+        MCU["ESP32-C3<br/>• Steinhart-Hart & Calibration<br/>• Cook Persistence & Safety<br/>• Signed OTA Updates"]
+        UI["Local UI<br/>• Round Color TFT<br/>• Rotary Encoder<br/>• BLE / USB Terminal"]
+    end
+
+    %% Cloud & Alerts
+    subgraph CLOUD["3. Cloud & Alerts"]
+        TS["ThingSpeak<br/>Live Dashboard & Graphs"]
+        NTFY["ntfy.sh<br/>Smartphone Push Alerts"]
+    end
+
+    PROBES --> ADC
+    PWR --> ADC
+    ADC --> MCU
+    UI <--> MCU
+    MCU -- "Wi-Fi Upload<br/>(60s)" --> TS
+    MCU -- "Exceptions &<br/>Done Alerts" --> NTFY
+```
+
+---
 ## TFT_eSPI Library Issue: SPI port mismatch and workaround
 
 I am using the popular third party TFT_eSPI library to drive my round GC9A01 display.  
