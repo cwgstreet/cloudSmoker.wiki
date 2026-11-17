@@ -1,6 +1,6 @@
 # cloudSmoker2: System Overview & Process Flow
 
-Building on the foundation of **cloudSmoker1** (ESP8266, 2 probes, 16x2 LCD, ThingSpeak + ThingTweet), **cloudSmoker2** modernises both the hardware and firmware architecture around a custom 4-layer SMD PCB, an **ESP32-C3** microcontroller, 4-channel 16-bit temperature sensing, power-bank coulomb counting, non-volatile crash recovery, and direct-to-phone push alerts.
+
 
 ---
 
