@@ -58,53 +58,59 @@ Settings has been greatly expanded in cloudSmoker2.
 
 The settings menu is entered from the launch pad using a double tap. It contains ten selectable entries, including Back. The encoder scrolls through the menu; a single tap selects an item. A Hold from the main settings menu returns to the splash screen.
 
-:warning: need to make mermaid chart more readable - vertical?
+
 ```mermaid
 flowchart TD
     L[launchPad] -->|Double tap| M[changeSettings]
-
-    M -->|1: Meat temperature| MM[meatTempMenu]
-    M -->|2: Pit temperature| PM[pitTempMenu]
-    M -->|3: Temperature units| U[setTempUnits]
-    M -->|4: Calibration| CAL[calProbeMenu]
-    M -->|5: Rail status| R[railStatus]
-    M -->|6: Power bank| BM[bankMenu]
-    M -->|7: BLE| BLE[bleMenu]
-    M -->|8: Connectivity setup| PORT[setupPortal]
-    M -->|9: Check update| UP[updateCheck]
     M -->|10: Back| L
-
     M -->|Hold| S[splashScreen]
 
-    MM -->|Select a present meat probe| EMT[editMeatTarget]
+    %% Left Column: Menus with sub-states
+    M -->|1: Meat temp| MM[meatTempMenu]
+    MM -->|Select present<br/>meat probe| EMT[editMeatTarget]
     MM -->|Back or Hold| M
     EMT -->|Save or Hold| MM
 
-    PM -->|Select PIT Min or Max| EPL[editPitLimit]
+    M -->|2: Pit temp| PM[pitTempMenu]
+    PM -->|Select PIT<br/>Min or Max| EPL[editPitLimit]
     PM -->|Back or Hold| M
     EPL -->|Save or Hold| PM
 
+    M -->|4: Calibration| CAL[calProbeMenu]
+    CAL -->|Select probe| ICE[calWaitIce]
+    CAL -->|Back or Hold| M
+    CAL -->|Double tap probe:<br/>reset calibration| CAL
+
+    M -->|6: Power bank| BM[bankMenu]
+    BM -->|Capacity<br/>or Charge| EB[editBank]
+    BM -->|Back or Hold| M
+    EB -->|Save or Hold| BM
+
+    %% Right Column: Direct screens & actions
+    M -->|3: Temp units| U[setTempUnits]
     U -->|Toggle units| U
     U -->|Back or Hold| M
 
-    CAL -->|Select probe| ICE[calWaitIce]
-    CAL -->|Back or Hold| M
-    CAL -->|Double tap probe: reset calibration| CAL
-
+    M -->|5: Rail status| R[railStatus]
     R -->|Hold| M
 
-    BM -->|Capacity or Charge| EB[editBank]
-    BM -->|Back or Hold| M
-    EB -->|Save| BM
-    EB -->|Hold| BM
+    M -->|7: BLE| BLE[bleMenu]
+    BLE -->|Select On/Off<br/>or Hold| M
 
-    BLE -->|Select On or Off| M
-    BLE -->|Hold| M
+    M -->|8: Connectivity<br/>setup| PORT[setupPortal]
+    PORT -->|Submit, timeout,<br/>or Hold| M
 
-    PORT -->|Submit settings; portal timeout; or Hold| M
-    UP -->|Result shown: tap or Hold| M
+    M -->|9: Check update| UP[updateCheck]
+    UP -->|Result: tap<br/>or Hold| M
     UP -->|Update staged| RESTART([ESP restart])
+
+    %% Force vertical stacking in 2 columns
+    MM ~~~ PM ~~~ CAL ~~~ BM
+    U ~~~ R ~~~ BLE ~~~ PORT ~~~ UP
 ```
+
+
+
 
 ### Settings menu contents
 
