@@ -48,6 +48,24 @@ flowchart LR
     NET --> UPD
     UPD <--> GH
 ```
+## Debug Builds
+
+The `cloudsmoker2_debug` environment extends `cloudsmoker2` and adds the debug flags below. Each flag can be individually or collectoively enabled (commented out or left in) whin the cloudsmoker2 env within `platformio.ini`. 
+
+The production `cloudsmoker2` environment that is typically flashed `pio run -e cloudsmoker2` to a working device defines no debug capabilities  to minimise file size.
+
+If debugging capabilities are required, flash the cloudsmoker2_debug environment: `pio run -e cloudsmoker2_debug`.   
+
+| Flag | Effect |
+|---|---|
+| `DEBUG_ADC_Temps` | Prints the raw ADC table after each reading cycle |
+| `DEBUG_COOK_CMDS` | Bench (serial monitor) commands for cook handling: `cookEnd`, `cookAge`, `cookShow`, `cookInfo` |
+| `DEBUG_BANK_DIAG` | Bench  (serial monitor) commands for the power bank |
+| `DEBUG_COOLDOWN_SHORT` | Cool-down hold limit 2 minutes instead of 2 hours.  Used to speed up bench testing and must not be used for a real cook. |
+| `DEBUG_BLE_STATUS` | Displays BLE serial status line every 2 seconds: passkey, bonds, queue to serial monitor|
+| `DEBUG_NVS_STATS` | Prints NVS statistics to the serial monitor |
+| `DEBUG_OTA` | Prints the generated OTA password on first boot only, and only when no cook is stored |
+| `ENABLE_OTA` | Enables OTA, Over the Air, flashing to  |
 
 ---
 
