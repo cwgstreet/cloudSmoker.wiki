@@ -24,7 +24,7 @@ The commands in the first table below are in every build. The commands in the de
 | `cal <probe> <gain> <offset>` | Set one probe's correction. Gain 0.9 to 1.1, offset -9 to +9 °F. Needs confirmation |
 | `calReset` | Return all probes to gain 1.0 and offset 0.0. Needs confirmation |
 | `calReset <probe>` | Return one probe to gain 1.0 and offset 0.0. Needs confirmation |
-| `railV <volts>` | Set the measured 5 V rail, 4.5 to 5.5 V. Needs confirmation |
+| `railV <volts>` | Set the measured 5 V rail, range 4.5 to 5.5 V. Needs confirmation |
 | `charge` | Show the charge drawn from the power bank since the count last started |
 | `chargeReset` | Restart the charge count at 0. Needs confirmation |
 | `yes` | Apply the held command |
