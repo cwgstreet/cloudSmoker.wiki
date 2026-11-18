@@ -48,24 +48,26 @@ flowchart LR
     NET --> UPD
     UPD <--> GH
 ```
+
 ## Debug Builds
 
-The `cloudsmoker2_debug` environment extends `cloudsmoker2` and adds the debug flags below. Each flag can be individually or collectoively enabled (commented out or left in) whin the cloudsmoker2 env within `platformio.ini`. 
+Debug commands and features are gated by compile-time flags in the `cloudsmoker2_debug` environment in `platformio.ini`. Each flag can be commented out on its own. The production `cloudsmoker2` environment defines none of them.
 
-The production `cloudsmoker2` environment that is typically flashed `pio run -e cloudsmoker2` to a working device defines no debug capabilities  to minimise file size.
-
-If debugging capabilities are required, flash the cloudsmoker2_debug environment: `pio run -e cloudsmoker2_debug`.   
+For a real cook, flash `cloudsmoker2`. `DEBUG_COOLDOWN_SHORT` shortens the cool-down hold to 2 minutes and must not be used for a real cook.
 
 | Flag | Effect |
 |---|---|
 | `DEBUG_ADC_Temps` | Prints the raw ADC table after each reading cycle |
-| `DEBUG_COOK_CMDS` | Bench (serial monitor) commands for cook handling: `cookEnd`, `cookAge`, `cookShow`, `cookInfo` |
-| `DEBUG_BANK_DIAG` | Bench  (serial monitor) commands for the power bank |
-| `DEBUG_COOLDOWN_SHORT` | Cool-down hold limit 2 minutes instead of 2 hours.  Used to speed up bench testing and must not be used for a real cook. |
-| `DEBUG_BLE_STATUS` | Displays BLE serial status line every 2 seconds: passkey, bonds, queue to serial monitor|
-| `DEBUG_NVS_STATS` | Prints NVS statistics to the serial monitor |
-| `DEBUG_OTA` | Prints the generated OTA password on first boot only, and only when no cook is stored |
-| `ENABLE_OTA` | Enables OTA, Over the Air, flashing to  |
+| `DEBUG_COOK_CMDS` | Bench commands: `cookEnd`, `cookAge`, `updatetest`, `updatecommit`, `updateinstall` |
+| `DEBUG_BANK_DIAG` | Bench commands for the power bank |
+| `DEBUG_COOLDOWN_SHORT` | Cool-down hold 2 minutes instead of 2 hours |
+| `DEBUG_BLE_STATUS` | BLE serial status line every 2 seconds: passkey, bonds, queue |
+| `DEBUG_NVS_STATS` | NVS statistics to the serial monitor |
+| `DEBUG_OTA` | Prints the OTA password when it is created; enables the `otapw` command |
+| `ENABLE_OTA` | Compiles in the ArduinoOTA upload service |
+
+The production commands, including `cookShow` and `cookInfo`, are listed on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
+
 
 ---
 
