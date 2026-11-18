@@ -1,8 +1,21 @@
 # cloudSmoker2 Firmware Systems
 
-This page shows how the firmware is divided into subsystems and how data moves between them. The cook states are on the [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Design-Block-Diagram) page. The serial commands are on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
+This page describes the finished device, how its firmware is divided into subsystems, and how data moves between them. The cook states are on the [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Design-Block-Diagram) page. The serial commands are on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
 
 The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The framework is pinned to `espressif32@6.8.0` in `platformio.ini`.
+
+---
+
+## What the Finished Device Does
+
+- **Monitors four temperature probes:** PIT, and up to three meat probes. Unplugged probes show NO DATA and are left out of alarms.
+- **Alerts through ntfy:** one alert when PIT stays outside its min and max for 5 minutes, and one done alert per meat probe per cook. A probe that cools and reheats does not alert again.
+- **Logs to ThingSpeak** every 60 seconds, to a private channel that gives a live dashboard and graphs.
+- **Resumes a cook** after a power loss or reset. If the last checkpoint is less than 12 hours old, the device asks whether to resume or start a new cook.
+- **Estimates the power bank charge** from the charge drawn at 5 V, starting from the capacity and percentage set by the user.
+- **Shows the cook on a round colour screen** that the rotary encoder navigates. A BLE serial terminal is available when enabled in Settings, and it is off by default.
+- **Checks for signed firmware updates** from this repository's GitHub releases, at boot and when Check Update is chosen in Settings. It never updates while a cook is stored.
+- **Asks for confirmation** before a calibration or charge change applies over serial.
 
 ---
 
@@ -112,41 +125,6 @@ Until the first official release, production boards are updated by USB flash. Th
 
 ---
 
-## Status
-
-**Tested on the bench**
-
-- Probe insert detection, NO DATA and NOT DONE states, and per-probe done flags. A done alert logs once per cook.
-- PIT alerts through ntfy, and the power bank estimate set in Settings.
-- BLE pairing with the six-digit code, bond survival across reset, and the `help` reply.
-- Signed OTA upload, rejection of a bad image, and the rollback path, including a failing image rolling back to the good one.
-- Boot check and manual Check Update, both over the stable tag and a test tag, including the 404 path when no stable release exists.
-- Version gate and cook gate for `updateinstall`.
-- Confirmation for `cal`, `calReset`, `railV` and `chargeReset` over BLE, including the 30-second timeout.
-- Production help list, checked against the command table.
-
-**Not yet tested**
-
-- Probe removal after a cook, and the NO DATA transition when a probe is pulled from the water.
-- The launch pad reset path for a second cook without a reboot.
-- The stale-cook path.
-- Cool-down alerts: 150 °F warning, 140 °F alert and 2 hour discard alert. These are coded, and need a hot-water test with `DEBUG_COOLDOWN_SHORT` first.
-- The ntfy done alert end to end on the released build.
-
-**Still to build**
-
-- Remaining-charge display on the cook screen.
-- Forecast against the 14 hour planning target, with one ntfy alert.
-- Reset charge hold action.
-
-**Before release**
-
-- Full code review and clean-up.
-- The enclosure, wiki and publishing guide.
-- An official version bump, a clean build, a signed manifest, and the `cloudSmoker2-stable` release. The Under Development banner comes off at that point.
-
----
-
 ## Known Issue: TFT_eSPI SPI Port Mismatch
 
 The project uses the third-party TFT_eSPI library to drive a round GC9A01 display.
@@ -169,5 +147,3 @@ The issue was reported to the TFT_eSPI project at [github.com/Bodmer/TFT_eSPI/is
 - [OTA Firmware Updates](https://github.com/cwgstreet/cloudSmoker/wiki/V2-OTA)
 - [Power Bank State of Charge Monitoring](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Power_Bank_SOC)
 - [Probe Calibration](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration)
-
-Licences: GPLv3 for code, CC BY-NC-SA 4.0 for documentation and hardware.
