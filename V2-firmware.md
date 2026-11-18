@@ -77,44 +77,21 @@ The production commands, including `cookShow` and `cookInfo`, are listed on the 
 
 **Conditioning.** Each reading passes through a median filter and then the Steinhart-Hart
 ----
-Old version
-# cloudSmoker2: System Overview & Process Flow
+### OTA Upload
 
+The ArduinoOTA upload service is compiled only into builds with `ENABLE_OTA`: `cloudsmoker2_debug` and `cloudsmoker2_ota`. The production build does not include it. The service starts only when no cook is stored.
 
+The device creates its OTA password the first time it needs one, and stores it in NVS. The password is 12 characters, using lowercase letters and digits with look-alikes removed. It is printed to the serial monitor only when it is created, and only in a build with `DEBUG_OTA`. The `otapw` command prints the stored value over USB, and its reply never goes to the BLE link.
 
----
+The uploader needs the same password. Keep it in a file outside the repository, for example `~/.config/cloudsmoker/ota_password`, with permissions 600. Set `OTA_PASSWORD` for each upload only, so it isn't left in the shell:
 
-## High-Level Process Flow Diagram
-
-```mermaid
-flowchart LR
-    %% Inputs
-    subgraph SENSORS["1. Sensors & Power"]
-        PROBES["4x Temp Probes<br/>Pit & Meat 1–3"]
-        PWR["USB-C Power Bank<br/>Voltage & Charge"]
-    end
-
-    %% Core Processing
-    subgraph DEVICE["2. cloudSmoker2 Device"]
-        ADC["16-Bit ADC &<br/>Power Monitor"]
-        MCU["ESP32-C3<br/>• Steinhart-Hart & Calibration<br/>• Cook Persistence & Safety<br/>• Signed OTA Updates"]
-        UI["Local UI<br/>• Round Color TFT<br/>• Rotary Encoder<br/>• BLE / USB Terminal"]
-    end
-
-    %% Cloud & Alerts
-    subgraph CLOUD["3. Cloud & Alerts"]
-        TS["ThingSpeak<br/>Live Dashboard & Graphs"]
-        NTFY["ntfy.sh<br/>Smartphone Push Alerts"]
-    end
-
-    PROBES --> ADC
-    PWR --> ADC
-    ADC --> MCU
-    UI <--> MCU
-    MCU -- "Wi-Fi Upload<br/>(60s)" --> TS
-    MCU -- "Exceptions &<br/>Done Alerts" --> NTFY
+```
+OTA_PASSWORD="$(cat ~/.config/cloudsmoker/ota_password)" pio run -e cloudsmoker2_ota -t upload
 ```
 
+The `cloudsmoker2_ota` environment passes the value to `espota` with `--auth`. Set `upload_port` in `platformio.ini` to the device's IP address before uploading.
+
+Until the first official release, production boards are updated by USB flash. The signed pull-update, described on [OTA Firmware Updates](https://github.com/cwgstreet/cloudSmoker/wiki/V2-OTA), is the route for released boards.
 ---
 ## TFT_eSPI Library Issue: SPI port mismatch and workaround
 
