@@ -1,8 +1,8 @@
 # cloudSmoker2 Serial Commands
 
-The device accepts typed commands over USB serial and over BLE Serial which can be helpful for a power user or when debugging. Both use the same command handler, so a command does the same thing whichever link it arrives on. Commands are case-sensitive, except probe names, which can be typed in any case.  
+The device accepts typed commands over USB serial and over BLE Serial. This can be helpful for a power user or when debugging. Both use the same command handler, so a command does the same thing whichever link it arrives on. Commands are case-sensitive, except probe names, which can be typed in any case.
 
-:warning: **Power Users Only**  Some commands are dangerous in that they can corrupt the measurements; a warning and confirmation system has been implemented to avoid mistakes.
+:warning: **Power Users Only.** Some commands change stored calibration or the power bank estimate, and can affect measurement accuracy. Each one asks for confirmation before it applies.
 
 The commands in the first table below are in every build. The commands in the debug table are only in builds that define their flag. See [Debug Builds](https://github.com/cwgstreet/cloudSmoker/wiki/V2-firmware) for the debug environment.
 
@@ -12,7 +12,7 @@ The commands in the first table below are in every build. The commands in the de
 
 **USB:** open any serial terminal at 115200 baud. Use a terminal that doesn't reset the board when it opens the port.
 
-**BLE:** Allows bluetooth serial terminal communication with the device.  I recommend the free app **BLE Serial.**  First, pair the phone using the six-digit pair code shown on the BLE settings screen. Commands are only accepted over an encrypted, bonded link, so a phone that hasn't paired can't send them. BLE can be turned on in Settings (Off by default to conserve power).
+**BLE:** allows Bluetooth serial terminal communication with the device. I recommend the free app **BLE Serial**. First, pair the phone using the six-digit pair code shown on the BLE settings screen. Commands are only accepted over an encrypted, bonded link, so a phone that hasn't paired can't send them. BLE can be turned on or off in Settings (**off** by default to conserve power).
 
 ---
 
@@ -29,6 +29,8 @@ The commands in the first table below are in every build. The commands in the de
 | `railV <volts>` | Set the measured 5 V rail, range 4.5 to 5.5 V. Needs confirmation |
 | `charge` | Show the charge drawn from the power bank since the count last started |
 | `chargeReset` | Restart the charge count at 0. Needs confirmation |
+| `cookShow` | Show whether a cook is stored |
+| `cookInfo` | Show the stored cook, the charge and the age of the last checkpoint |
 | `yes` | Apply the held command |
 | `no` or `cancel` | Drop the held command |
 
@@ -62,8 +64,6 @@ Only one command can be held at a time. The USB and BLE links share the same hel
 
 | Command | What it does | Flag |
 |---|---|---|
-| `cookShow` | Show whether a cook is stored | `DEBUG_COOK_CMDS` |
-| `cookInfo` | Show the stored cook, the charge and the age of the last checkpoint | `DEBUG_COOK_CMDS` |
 | `cookEnd` | Clear the stored cook flag. Charge count and targets are unchanged | `DEBUG_COOK_CMDS` |
 | `cookAge <hours>` | Move the stored last checkpoint back, to test the stale-cook path | `DEBUG_COOK_CMDS` |
 | `updatetest` | Dry run of a signed update: fetch, verify and hash, without staging | `DEBUG_COOK_CMDS` |
@@ -71,4 +71,4 @@ Only one command can be held at a time. The USB and BLE links share the same hel
 | `updateinstall` | Stage the signed update for the next boot. Reset the board afterwards | `DEBUG_COOK_CMDS` |
 | `otapw` | Print the stored OTA password over USB only. Used with the OTA upload | `DEBUG_OTA` |
 
-`otapw` is never sent over BLE, because its reply goes to the USB port only. A phone can still send the command, so best to keep it out of production builds.
+`otapw` is never sent over BLE, because its reply goes to the USB port only. A phone can still send the command, so keep it out of production builds.
