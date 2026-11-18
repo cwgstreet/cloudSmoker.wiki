@@ -10,13 +10,17 @@ The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The
 
 - **Monitors four temperature probes:** PIT, and up to three meat probes. Unplugged probes show NO DATA and are left out of alarms.
 - **Alerts through ntfy:** one alert when PIT stays outside its min and max for 5 minutes, and one done alert per meat probe per cook. A probe that cools and reheats does not alert again.
+- **Gives cool-down alerts for done meat probes.** A probe is watched only after it has been above 150 °F since it reached done. The device sends a warning at 150 °F, a danger alert at 140 °F with the elapsed and remaining minutes, and a discard alert if the probe stays below 140 °F for two hours.
 - **Logs to ThingSpeak** every 60 seconds, to a private channel that gives a live dashboard and graphs.
+- **Shows remaining power bank charge** as a percentage on the cook screen, based on the bank's usable capacity and the charge drawn since the count last started.
+- **Warns once per cook** if the power bank looks too short for a 14 hour cook. The estimate uses the draw averaged over the last 30 minutes, and the warning is re-armed when a new bank is fitted.
+- **Swaps the power bank from the cook menu.** Select "New bank" and tap. The device asks for the new bank's capacity and then its current charge, restarts the charge count, and re-arms the forecast. Targets and done flags are kept, so the cook carries on.
+- **Ends a cook from the cook menu.** Select "End cook" and tap. This clears the stored cook and returns the device to setup.
 - **Resumes a cook** after a power loss or reset. If the last checkpoint is less than 12 hours old, the device asks whether to resume or start a new cook.
 - **Estimates the power bank charge** from the charge drawn at 5 V, starting from the capacity and percentage set by the user.
 - **Shows the cook on a round colour screen** that the rotary encoder navigates. A BLE serial terminal is available when enabled in Settings, and it is off by default.
 - **Checks for signed firmware updates** from this repository's GitHub releases, at boot and when Check Update is chosen in Settings. It never updates while a cook is stored.
 - **Asks for confirmation** before a calibration or charge change applies over serial.
-
 ---
 
 ## Process Diagram
