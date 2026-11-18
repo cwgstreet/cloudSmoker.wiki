@@ -1,6 +1,8 @@
 # cloudSmoker2 Serial Commands
 
-The device accepts typed commands over USB serial and over BLE Serial. Both use the same command handler, so a command does the same thing whichever link it arrives on. Commands are case-sensitive, except probe names, which can be typed in any case.
+The device accepts typed commands over USB serial and over BLE Serial which can be helpful for a power user or when debugging. Both use the same command handler, so a command does the same thing whichever link it arrives on. Commands are case-sensitive, except probe names, which can be typed in any case.  
+
+:warning: **Power Users Only**  Some commands are dangerous in that they can corrupt the measurements; a warning and confirmation system has been implemented to avoid mistakes.
 
 The commands in the first table below are in every build. The commands in the debug table are only in builds that define their flag. See [Debug Builds](https://github.com/cwgstreet/cloudSmoker/wiki/V2-firmware) for the debug environment.
 
