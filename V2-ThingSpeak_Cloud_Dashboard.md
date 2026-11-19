@@ -1,6 +1,8 @@
 # ThingSpeak Dashboard Setup
 
-ThingSpeak receives readings from cloudSmoker2 and shows them as live numbers, gauges and charts. This page takes you from having no account to a working dashboard. It takes about 30 minutes.
+ThingSpeak receives readings from cloudSmoker2 and shows them as live numbers, gauges and charts. The ability to remotely view your cloudSmoker2 live data is one of the most powerful features of the device.
+
+This page takes you from having no account to a working dashboard. It takes about 30 minutes.
 
 ## 1. Create a ThingSpeak account
 
@@ -25,7 +27,9 @@ ThingSpeak receives readings from cloudSmoker2 and shows them as live numbers, g
 | 8 | Power bank | Charge remaining (%) |
 
 4. Choose the visibility. **Public** lets anyone with the link view the dashboard. **Private** limits viewing to you. The device uploads the same way either way.
-5. Select **Save Channel**.
+5. It is recommended to leave **Show Channel Location" check-box unchecked, particularly if you choose to enable a public dashboard.
+6. Select **Save Channel**.
+
 
 ## 3. Note your channel ID and keys
 
