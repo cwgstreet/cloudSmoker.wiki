@@ -8,19 +8,40 @@ The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The
 
 ## What the Finished Device Does
 
-- **Monitors four temperature probes:** PIT, and up to three meat probes. Unplugged probes show NO DATA and are left out of alarms.
-- **Alerts through ntfy:** one alert when PIT stays outside its min and max for 5 minutes, and one done alert per meat probe per cook. A probe that cools and reheats does not alert again.
-- **Gives cool-down alerts for done meat probes.** A probe is watched only after it has been above 150 °F since it reached done. The device sends a warning at 150 °F, a danger alert at 140 °F with the elapsed and remaining minutes, and a discard alert if the probe stays below 140 °F for two hours.
-- **Logs to ThingSpeak** every 60 seconds, to a private channel that gives a live dashboard and graphs.
-- **Shows remaining power bank charge** as a percentage on the cook screen, based on the bank's usable capacity and the charge drawn since the count last started.
-- **Warns once per cook** if the power bank looks too short for a 14 hour cook. The estimate uses the draw averaged over the last 30 minutes, and the warning is re-armed when a new bank is fitted.
-- **Swaps the power bank from the cook menu.** Select "New bank" and tap. The device asks for the new bank's capacity and then its current charge, restarts the charge count, and re-arms the forecast. Targets and done flags are kept, so the cook carries on.
-- **Ends a cook from the cook menu.** Select "End cook" and tap. This clears the stored cook and returns the device to setup.
-- **Resumes a cook** after a power loss or reset. If the last checkpoint is less than 12 hours old, the device asks whether to resume or start a new cook.
-- **Estimates the power bank charge** from the charge drawn at 5 V, starting from the capacity and percentage set by the user.
-- **Shows the cook on a round colour screen** that the rotary encoder navigates. A BLE serial terminal is available when enabled in Settings, and it is off by default.
-- **Checks for signed firmware updates** from this repository's GitHub releases, at boot and when Check Update is chosen in Settings. It never updates while a cook is stored.
-- **Asks for confirmation** before a calibration or charge change applies over serial.
+*  **Cook monitoring**
+    - **On-Device Display:** the round colour screen shows the active probes, and the rotary encoder moves between pages. Unplugged probes show NO DATA and are left out of alarms. The cook screen also shows the power bank's remaining charge as a percentage.
+   - **Cloud dashboard:** logs to a user-configured [ThingSpeak](https://thingspeak.mathworks.com/) channel every 60 seconds, providing a live web-based graphical dashboard.
+   - **Automatic time synchronisation:** clock is set over SNTP once Wi-Fi connects, and a cook resumed offline shows “time unverified” until then.
+   
+
+*  **Cook control**
+      - **Ending a cook:** from the cook options menu, select `End cook` and tap. A long hold press will also take you to the `End cook` screen.  This clears the stored cook and returns the device to setup.
+      - **Resuming after a reset or power interruption:** if the last checkpoint is less than 12 hours old, the device asks whether to resume or start a new cook.  Otherwise it takes you to `Launch Pad` where you can start a new cook or adjust settings.
+
+*  **Power bank battery management**
+    - **Remaining Charge estimate:** tracks the charge drawn at 5V, starting from user-provided bank capacity and starting charge percentage.
+    - **Insufficient Power Forecast:** warns once per cook if the bank looks too short for a 14 hour cook. The estimate uses the draw averaged over the last 30 minutes, and the warning is re-armed when a new bank is fitted.
+    - **Power Bank Swapping:** facilitates Power Bank replacement.  From the cook options menu during cook, select `New bank` and tap. The device asks for the replacement bank's capacity and its current charge, then restarts the charge count, and re-arms the forecast. Targets and done flags are kept, so the cook carries on.
+
+*  **Push Notifications:** Notifications go to the user's mobile device(s) through [ntfy.sh](https://ntfy.sh). There are four kinds:
+    1)  **PIT excursion:** PIT temperature has stayed outside its min and max for 5 minutes.
+    2)  **Done:** a meat probe has reached its target temperature. Each probe alerts once per cook, and does not alert again if it cools and reheats.
+    3)  **Cool-down Safety Monitoring:** after a done probe has been above 150 °F, the device warns at 150 °F. At 140 °F it sends a food safety danger alert with the elapsed and remaining minutes. If the probe stays below 140 °F for two hours, it sends a recommended discard alert.
+    4) **Power bank forecast:** the once-per-cook warning described above.
+
+*  **Device Setup**
+    - **Settings menu:** adjusts PIT min and max, meat done targets for each probe, units, probe calibration, and power bank capacity and starting charge.
+    - **Secure credentials:** Wi-Fi, the ThingSpeak key and the ntfy topic are entered through the setup portal and stored on the device.
+
+*  **Serial Monitor Troubleshooting**
+    - **BLE serial terminal:** can be turned on or off in Settings, and is off by default on new devices. When on, it allows pairing with a mobile device (eg phone or tablet) serial terminal app such as BLE Serial for field troubleshooting.
+    - **Change command confirmation:** calibration and charge commands that affect readings or the battery estimate need a typed `yes` before they apply. `cal`, `calReset`, `railV` and `chargeReset` all do this. Any command change without active confirmation expires after 30 seconds.
+
+*  **Firmware updates**
+    - **Automatic or user-driven:** checks the official cloudSmoker GitHub repository for published, signed releases at boot, and when Check Update is chosen in Settings.
+    - **Update safety:** each update is signature-checked before install, to block tampered firmware. If the new firmware fails its health checks, the device rolls back to the previous version.
+    - **Safe timing:** never updates while a cook is stored.
+
 ---
 
 ## Process Diagram
