@@ -16,26 +16,26 @@ The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The
 
 *  **Cook control**
       - **Ending a cook:** from the cook options menu, select `End cook` and tap. A long hold press will also take you to the `End cook` screen.  This clears the stored cook and returns the device to setup.
-      - **Resuming after a reset or power interruption:** if the last checkpoint is less than 12 hours old, the device asks whether to resume or start a new cook.  Otherwise it takes you to `Launch Pad` where you can start a new cook or adjust settings.
+      - **Resuming after a reset or power interruption:** if the last checkpoint is less than 12 hours old, the device asks whether to resume or start a new cook.  Otherwise it takes you to `Launch Pad` where you can start a new cook or enter/change device settings.
 
 *  **Power bank battery management**
     - **Remaining Charge estimate:** tracks the charge drawn at 5V, starting from user-provided bank capacity and starting charge percentage.
-    - **Insufficient Power Forecast:** warns once per cook if the bank looks too short for a 14 hour cook. The estimate uses the draw averaged over the last 30 minutes, and the warning is re-armed when a new bank is fitted.
+    - **Power Bank Charge Forecast:** warns once per cook if the bank looks too short for a 14 hour cook. The estimate uses the draw averaged over the last 30 minutes, and the warning is re-armed when a new bank is fitted.
     - **Power Bank Swapping:** facilitates Power Bank replacement.  From the cook options menu during cook, select `New bank` and tap. The device asks for the replacement bank's capacity and its current charge, then restarts the charge count, and re-arms the forecast. Targets and done flags are kept, so the cook carries on.
 
 *  **Push Notifications:** Notifications go to the user's mobile device(s) through [ntfy.sh](https://ntfy.sh). There are four kinds:
     1)  **PIT excursion:** PIT temperature has stayed outside its min and max for 5 minutes.
     2)  **Done:** a meat probe has reached its target temperature. Each probe alerts once per cook, and does not alert again if it cools and reheats.
     3)  **Cool-down Safety Monitoring:** after a done probe has been above 150 °F, the device warns at 150 °F. At 140 °F it sends a food safety danger alert with the elapsed and remaining minutes. If the probe stays below 140 °F for two hours, it sends a recommended discard alert.
-    4) **Power bank forecast:** the once-per-cook warning described above.
+    4) **Power Bank Charge Forecast:** the once-per-cook warning described above.
 
 *  **Device Setup**
-    - **Settings menu:** adjusts PIT min and max, meat done targets for each probe, units, probe calibration, and power bank capacity and starting charge.
+    - **Settings menu:** adjusts PIT min and max, meat done targets for each probe, units, [probe calibration](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration), and power bank capacity and starting charge.
     - **Secure credentials:** Wi-Fi, the ThingSpeak key and the ntfy topic are entered through the setup portal and stored on the device.
 
 *  **Serial Monitor Troubleshooting**
     - **BLE serial terminal:** can be turned on or off in Settings, and is off by default on new devices. When on, it allows pairing with a mobile device (eg phone or tablet) serial terminal app such as BLE Serial for field troubleshooting.
-    - **Change command confirmation:** calibration and charge commands that affect readings or the battery estimate need a typed `yes` before they apply. `cal`, `calReset`, `railV` and `chargeReset` all do this. Any command change without active confirmation expires after 30 seconds.
+    - **Change command confirmation:** calibration and charge commands that affect readings or the battery estimate need a typed `yes` before they apply. `cal`, `calReset`, `railV` and `chargeReset` all do this. If `yes` isn't typed within 30 seconds, the change is cancelled and nothing is altered.
 
 *  **Firmware updates**
     - **Automatic or user-driven:** checks the official cloudSmoker GitHub repository for published, signed releases at boot, and when Check Update is chosen in Settings.
