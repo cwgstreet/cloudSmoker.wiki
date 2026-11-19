@@ -59,7 +59,9 @@
     * [**Parking Lot**](V2-Coding)
 *  :iphone:[**Software**](V2-software)
     * [Backend Stack](V2-backend_stack)
+    * [Push Notifications: ntfy](V2-push-notifications)
     * [ThingSpeak Cloud Dashboard](V2-ThingSpeak_Cloud_Dashboard)
+    * [BLE Serial](V2-BLE_Serial)
 
 
 ---
