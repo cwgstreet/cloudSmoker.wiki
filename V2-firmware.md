@@ -1,6 +1,8 @@
 # cloudSmoker2 Firmware Systems
 
-This page describes the finished device, how its firmware is divided into subsystems, and how data moves between them. The cook states are on the [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Design-Block-Diagram) page. The serial commands are on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
+This page summarises the device firmware and how data moves between them. 
+
+A state machine approach is at the core of the cloudSmoker2 firmware summarised at [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Design-Block-Diagram) page. The serial commands are on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
 
 The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The framework is pinned to `espressif32@6.8.0` in `platformio.ini`.
 
@@ -95,17 +97,17 @@ flowchart LR
 
 **Acquisition.** The ADS1115 reads the four probe channels. Each probe is wired so the input reads ground when the probe is unplugged, which is how insertion is detected. The INA226 measures current and voltage on the USB-C input from the power bank.
 
-**Conditioning.** Each reading passes through a median filter and then the Steinhart-Hart conversion, using per-probe coefficients from calibration. An unplugged probe reports NO DATA and is left out of alarms.
+**Conditioning.** Each reading passes through a median filter and then the Steinhart-Hart temperature conversion, using per-probe coefficients from calibration. An unplugged probe reports NO DATA and is left out of alarms.
 
-**Cook logic.** Each meat probe has its own done target and produces one done alert per cook. The alert does not repeat when the probe cools and reheats. PIT has a min and a max. An excursion only alerts after it has lasted 5 minutes, so lid openings don't trigger it. Min can be set to Off, which disables the low-temperature alert. The charge estimate is nominal capacity × 0.74 × charge %, less the charge drawn since the cook started. This runs once per 60 s cycle, so a done alert can arrive up to one cycle after the probe reaches its target.
+**Cook logic.** Each meat probe has its own done target and produces one done alert per cook. The alert does not repeat when the probe cools and reheats. PIT has a min and a max. An out-of-range excursion only alerts after it has lasted 5 minutes, so lid openings don't trigger it. Min can be set to Off, which disables the low-temperature alert (but facilitates cold smoking for you enthusiasts). Power Bank capacity commonly commercially marketed at nominal (lithium) voltage rather than the actual 5V output capacity.  Therefore, the charge estimate is nominal capacity × 0.74 × charge %, less the charge drawn since the cook started. This runs once per 60 s cycle, so a done alert can arrive up to one cycle (one minute) after the probe reaches its target.
 
 **Persistence.** Settings, targets, done flags, the cook-active flag, the charge count and the last checkpoint time are stored in NVS. The charge count is checkpointed every 5 minutes if it has moved by at least 1 mAh, and also on reset and at cook end. Targets are written at cook start and on change, not at every checkpoint.
 
-On boot, a stored cook with a checkpoint less than 12 hours old offers a resume prompt: a tap resumes the cook, and a hold starts a new one. A checkpoint 12 hours or older closes the cook quietly, and the targets and charge return to their defaults. If the device boots offline with a cook stored, it resumes and shows "time unverified" until the clock is set.
+On boot, a stored cook with a checkpoint less than 12 hours old offers a resume prompt: a tap resumes the cook, and a hold press starts a new one. A checkpoint 12 hours or older closes the cook quietly, and the targets and charge return to their defaults. If the device boots offline with a cook stored, it resumes and shows "time unverified" until the clock is set via wifi.
 
 **Interface.** The TFT, rotary encoder and menus drive the device locally. The cook screen steps through probe pages with the encoder. USB serial and BLE serial use the same command handler. BLE pairing uses a six-digit code, created on first boot and kept in NVS. It is shown on the BLE settings screen and by the `passkey` command. Commands are accepted over BLE only on an encrypted, bonded link. BLE can be turned on or off in Settings. The saved setting persists, and new devices start with BLE off.
 
-**Connectivity.** Wi-Fi is set up through WiFiManager, and SNTP sets the clock once the connection is up. The ThingSpeak upload runs every 60 seconds to one private channel. PIT excursions and done alerts go out through ntfy.
+**Connectivity.** Wi-Fi is set up through WiFiManager, and SNTP sets the clock once the connection is up. The ThingSpeak upload runs every 60 seconds to one channel. PIT excursions and done alerts go out through ntfy.
 
 **Update.** The device checks for an update at boot when no cook is stored, and when Check Update is chosen in Settings. There is no daily check. The check is skipped while a cook is stored. The manifest is signed with ECDSA P-256, and the signature is checked over the raw bytes before anything is parsed. The version in the manifest must be newer than the one compiled in. The image is hashed while it streams, and it is committed only if the hash matches the signed manifest. After a reboot into the new image, the rollback guard keeps it only if the health checks pass within 120 seconds. Downloads are accepted only from the project's GitHub release path, and the TLS chain is pinned to two roots.
 
