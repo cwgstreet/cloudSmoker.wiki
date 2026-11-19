@@ -17,14 +17,14 @@ This page takes you from having no account to a working dashboard. It takes abou
 
 | Field | Name | Holds |
 |---|---|---|
-| 1 | MEAT1 | MEAT1 temperature (°F) |
-| 2 | MEAT1 target | MEAT1 done target (°F) |
-| 3 | MEAT2 | MEAT2 temperature (°F) |
-| 4 | MEAT3 | MEAT3 temperature (°F) |
-| 5 | PIT | PIT temperature (°F) |
-| 6 | PIT min | PIT minimum (°F) |
-| 7 | PIT max | PIT maximum (°F) |
-| 8 | Power bank | Charge remaining (%) |
+| 1 | Meat1 Probe (degF) | MEAT1 temperature (°F) |
+| 2 | Meat1 Done Target (degF) | MEAT1 done target (°F) |
+| 3 | Meat2 Probe (degF) | MEAT2 temperature (°F) |
+| 4 | Meat3 Probe (degF) | MEAT3 temperature (°F) |
+| 5 | Pit Probe (degF) | PIT temperature (°F) |
+| 6 | Pit Min Target (degF) | PIT minimum (°F) |
+| 7 | Pit Max Target (degF) | PIT maximum (°F) |
+| 8 | Power Bank Battery (%) | Charge remaining (%) |
 
 4. Choose the visibility. **Public** lets anyone with the link view the dashboard. **Private** limits viewing to you. The device uploads the same way either way.
 5. It is recommended to leave **Show Channel Location" check-box unchecked, particularly if you choose to enable a public dashboard.
@@ -45,7 +45,7 @@ This page takes you from having no account to a working dashboard. It takes abou
    1. Select **Numeric Display** as the widget type.
    2. Enter a **Name**, for example `Meat1 temperature`.
    3. Choose the **Field**, for example `Field 1`.
-   4. Set the **Update Interval** to `60` seconds. This matches the device's upload rate.
+   4. Set the **Update Interval** to `60` seconds, matching the device's upload rate.  The Update Interval sets how often the dashboard refreshes. It does not change how often the device uploads, which is fixed at 60 seconds in the firmware.
    5. Enter the **Units**, for example `deg F`.
    6. Select **Integer** as the **Data Type**. Temperatures from the device don't need decimal places on the display.
    7. Select **Save**.
