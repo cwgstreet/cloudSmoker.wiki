@@ -1,4 +1,24 @@
-# Notification Alerts with ntfy.sh
+### ntfy (push notifications)
+
+[ntfy](https://ntfy.sh) is an open-source publish and subscribe service. The device sends a short message to a named topic, and the ntfy app on your phone, or a browser tab, receives it as a push notification. The public server at ntfy.sh is free and requires no account. You can run your own server, but this is optional.
+
+The device only publishes to a topic, so the one setting you choose is the topic name.
+
+
+#### Creating Your Unique ntfy Topic
+
+To prevent your notifications from colliding with another user's, give your topic a recognizable prefix followed by a random six-digit code (for example, `cloudSmoker2_482910`).
+
+1. Open the [ntfy web app](https://ntfy.sh) and click **Subscribe to topic**.
+2. Click the **Generate name** button to create a random string.
+3. Click inside the topic text box, replace the generated text with `cloudSmoker2_` followed by six random numbers (or keep the generated suffix after your prefix), and click **Subscribe**.
+
+> [!NOTE]
+> 
+> **Privacy & Security:** Topics on public ntfy servers are not password-protected—anyone who knows or guesses your topic name can read or send messages to it. Adding six random digits prevents accidental overlaps, but if you are sending sensitive alerts, use a longer random suffix (e.g., 12+ characters).
+>
+
+## Notification Alerts with ntfy.sh
 
 cloudSmoker2 sends a phone notification when a meat probe reaches its done temperature. Notifications go through [ntfy.sh](https://ntfy.sh), a free, open-source push service. No account is needed.
 
@@ -38,6 +58,15 @@ Test from a terminal before the cook:
 curl -d "test alert" https://ntfy.sh/your_topic_here
 ```
 
+## Icons and tap actions
+
+The firmware sends two optional headers with each alert:
+
+- **Icon**: the cloudSmoker2 logo, shown next to the notification text. ntfy supports icons on **Android only**, so iPhone notifications will appear without the logo. This is a limitation of the ntfy app, not the firmware.
+- **Click**: tapping the notification opens the ThingSpeak dashboard for your channel. Tap actions work on both iPhone and Android.
+
+The Click link is built from the ThingSpeak channel ID entered on the setup portal. If no channel ID is set, alerts still send, but tapping them does nothing.
+
 ## Topic name and security
 
 The topic name is the access control. Anyone who knows it can read the alerts, and ntfy.sh has no authentication on public topics. Treat the topic like a password:
@@ -65,3 +94,5 @@ ntfy.sh limits how many messages a visitor can send per day, and it is unclear t
 | Code `401`, `403` or `404` | Topic in `secrets.h` doesn't match the subscription |
 | Code `429` | Rate limit reached |
 | Alert logged as sent, but nothing on phone | Check the app subscription, notification permission and Focus mode |
+| No logo on iPhone notification | Icons are Android-only in ntfy |
+| Tapping the notification does nothing | No ThingSpeak channel ID set on the setup portal |
