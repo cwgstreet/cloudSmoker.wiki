@@ -27,7 +27,7 @@ This page takes you from having no account to a working dashboard. It takes abou
 | 8 | Power Bank Battery (%) | Charge remaining (%) |
 
 4. Choose the visibility. **Public** lets anyone with the link view the dashboard. **Private** limits viewing to you. The device uploads the same way either way.
-5. It is recommended to leave **Show Channel Location" check-box unchecked, particularly if you choose to enable a public dashboard.
+5. It is recommended to leave `Show Channel Location` check-box unchecked, particularly if you choose to enable a public dashboard.
 6. Select **Save Channel**.
 
 
