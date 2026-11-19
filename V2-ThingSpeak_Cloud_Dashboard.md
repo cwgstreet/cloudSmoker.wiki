@@ -38,10 +38,17 @@ This page takes you from having no account to a working dashboard. It takes abou
    - **Write API Key:** enter this in the cloudSmoker2 setup portal. The device uses it to upload readings. Keep it private, even on a public channel, because anyone with it can write data to your channel. A blank key turns cloud logging off.
    - **Read API Key:** used by the MATLAB visualisations below. Keep it private too.
 
-## 4. Add number and gauge widgets
+### 4. Add number and gauge widgets
 
 1. Open the channel's **Private View** and select **Add Visualization**.
-2. Add a **Numeric Display** for each of fields 1, 3, 4 and 5. Each one shows the latest reading.
+2. Add a **Numeric Display** for each of fields 1, 3, 4 and 5:
+   1. Select **Numeric Display** as the widget type.
+   2. Enter a **Name**, for example `Meat1 temperature`.
+   3. Choose the **Field**, for example `Field 1`.
+   4. Set the **Update Interval** to `60` seconds. This matches the device's upload rate.
+   5. Enter the **Units**, for example `deg F`.
+   6. Select **Integer** as the **Data Type**. Temperatures from the device don't need decimal places on the display.
+   7. Select **Save**.
 3. Add a **Gauge** for the power bank:
    1. Select **Gauge** as the widget type, and choose field 8.
    2. Set the minimum to `0` and the maximum to `100`.
@@ -57,6 +64,7 @@ This page takes you from having no account to a working dashboard. It takes abou
    5. Select **Save**.
 
 If the channel is public, check that **Public View** shows the same widgets.
+
 ## 5. Add the MATLAB visualisations
 
 1. Go to **Apps**, then **MATLAB Visualization**, then **New**.
