@@ -63,6 +63,7 @@ The following components are **not supplied by JLCPCB assembly** and must be sou
 | Display |GC9A01 Driver IC 1.28" TFT, 240×240px resolution, RGB Colors: 65K/262K, 4-wire SPI <br> :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone); select carefully as majority of Chinese clones are only 3V3, not 3.3 to 5V compatible!)** | [AliExpress](https://www.aliexpress.com/item/1005012154828592.html?spm=a2g0o.order_list.order_list_main.10.37331802Rh8I5G)
 | Rotary Encoder / Switch | EC11 based module |[AliExpress](https://tinyurl.com/3965aabu)
 | Mounting Hardware | M3 Screws, inserts, spacers, standoffs as required |
+| Carrying Case | EVA padded case 27x12x7cm| [AliExpress](https://www.aliexpress.com/item/1005011785095302.html?spm=a2g0o.order_list.order_list_main.5.420618026lipPj)
 
 ---
 
