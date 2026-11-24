@@ -1,10 +1,15 @@
-:warning:  Note: AI generated recommendations after lengthy collaboration:
 
-# cloudSmoker2 — PCB Layout Placement & Routing Strategy 
+
+# cloudSmoker2 PCB Layout Placement & Routing Strategy 
+
 
 ## Primary Layout Goals
-Determine optimised ESP32 pinout to:
 
+It has often been claimed that _"Effective component placement is 90% of successful routing."_  With this in mind, I spent a lot of time thinking about and iterating with AI to achieve as optimal component placement as possible.  My approach was to subdivide the PCB into functional areas that grouped components with like requirements and allowed me to provide as great as possible separation between noisy (say SPI) and sensitive (ADC) components as possible.
+
+One of the great features with the Espressif ESP32 microcontrollers is the [**GPIO Matrix**](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/io_mux.html) which allows the user great freedom to remap the [board pinout](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Micontroller-Pin-Out).
+
+A key objectives was to remap the ESP32 pins so the pinout is optimised to:
 1. Keep high-impedance analog circuitry quiet
 2. Keep SPI / USB / RF current loops compact
 3. Maintain uninterrupted return-current paths
@@ -14,6 +19,8 @@ Determine optimised ESP32 pinout to:
 ---
 
 # Recommended Functional Board Partitioning
+
+To achieve this, it made sense to partition the board into four functional groups.
 
 | Region | Function | Noise Class |
 |---|---|---|
@@ -26,6 +33,7 @@ Determine optimised ESP32 pinout to:
 
 # ESP32-C3-WROOM-02U Placement
 
+The ESP32 microcontroller is the center of the board; however it's position is also dictated by antenna placement requirements although having an external U.FL antenna makes this less critical than ESP32 modules with on-board antennas.
 ## Recommended Position
 - Slightly above board centre
 - Antenna/U.FL facing top board edge
