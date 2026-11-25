@@ -115,6 +115,12 @@ The USB traces should take a direct path towards the USB-C connector, preferably
 
 The final trace width and spacing was checked against the actual PCB stackup and JLCPCB manufacturing parameters to ensure that the required differential impedance was achieved.
 
+**As-Routed length check:**
+* D+ routed length: 26.3501 mm
+* D- routed length: 26.3501 mm
+* 0.00% length difference
+
+
 ### ESD Protection
 
 The SRV05 protection device was positioned immediately behind the USB connector, with the shortest possible connection between the connector and protection device.
