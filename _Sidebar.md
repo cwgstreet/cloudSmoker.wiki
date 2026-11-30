@@ -45,7 +45,7 @@
 * [**3D Printing**](V2-3D_printing)
 
 ###  :hammer_and_wrench: Assembly
-*  [**Assembly**](V2-assembly)
+*  [**Device Assembly**](V2-assembly)
 *  [**PCB Bring-up and Trouble-Shooting**](V2-bring_up)
 
 ### 💻 Code
