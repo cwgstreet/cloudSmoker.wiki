@@ -183,7 +183,7 @@ flowchart TD
 
 A Hold cancels the calibration workflow at each capture/result stage. The ice and boiling capture stages also have timeout returns.
 
-See [here](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration).
+Full temperature probe calibration procedure [here](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration).
 
 
 
