@@ -1,4 +1,4 @@
-# cloudSmoker2 Firmware Systems
+# Firmware Overview
 
 This page summarises the device firmware and how data moves between them. 
 
@@ -8,7 +8,7 @@ The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The
 
 ---
 
-## What the Finished Device Does
+## Features
 
 *  **Cook monitoring**
     - **On-Device Display:** the round colour screen shows the active probes, and the rotary encoder moves between pages. Unplugged probes show NO DATA and are left out of alarms. The cook screen also shows the power bank's remaining charge as a percentage.
