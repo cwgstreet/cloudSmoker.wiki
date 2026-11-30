@@ -1,4 +1,4 @@
-# cloudSmoker2 Firmware Systems
+# Firmware Overview
 
 This page summarises the device firmware and how data moves between them. 
 
