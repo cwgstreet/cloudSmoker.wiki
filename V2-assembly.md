@@ -1,4 +1,4 @@
-# Assembly
+# Device Assembly
 
 
 Once you have a working PCB and the 3D printed enclosure, it's time to assemble it all together!
