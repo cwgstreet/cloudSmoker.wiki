@@ -24,6 +24,8 @@
     * [Block Diagram](Block-Diagram)
     * [Parts List](Parts-List)
     * [Pin Out](Pin-Out)
+
+#### Microcontroller
 * [Microcontroller](Microcontroller)
 
 #### Power
