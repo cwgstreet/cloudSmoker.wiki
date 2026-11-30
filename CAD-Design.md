@@ -98,7 +98,7 @@ Once the enclosure model was complete, I had four bodies to export for print:
 3. Display Clip
 4. Base Enclosure
 
-Parts 1 and 2 (Top Enclosure and Logo) effectively comprise the top enclosure and are intended to be printed together as part of a manual multi-colour hack so that the logo can be printed in a contrasting colour on my single filament Mk3s+ printer - see [here](https://github.com/cwgstreet/cloudSmoker/wiki/V2-3D_printing).
+Parts 1 and 2 (Top Enclosure and Logo) effectively comprise the top enclosure and are intended to be printed together as part of a manual multi-colour hack so that the logo can be printed in a contrasting colour on my single filament Mk3s+ printer - see [here](https://github.com/cwgstreet/cloudSmoker/wiki/3D-Printing).
 
 Prior to export, the following QC steps were taken on each part body
   1) Part Workbench / Part / Check Geometry - ensure that zero errors are reported before continuing.  If errors are reported, which is common due to fillet and chamfer issues, go back and fix errors before proceeding

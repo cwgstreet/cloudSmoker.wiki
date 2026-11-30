@@ -4,7 +4,7 @@ The device accepts typed commands over USB serial and over BLE Serial. This can 
 
 :warning: **Power Users Only.** Some commands change stored calibration or the power bank estimate, and can affect measurement accuracy. Each one asks for confirmation before it applies.
 
-The commands in the first table below are in every build. The commands in the debug table are only in builds that define their flag. See [Debug Builds](https://github.com/cwgstreet/cloudSmoker/wiki/V2-firmware) for the debug environment.
+The commands in the first table below are in every build. The commands in the debug table are only in builds that define their flag. See [Debug Builds](https://github.com/cwgstreet/cloudSmoker/wiki/Firmware-Overview) for the debug environment.
 
 ---
 

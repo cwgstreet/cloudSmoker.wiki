@@ -104,7 +104,7 @@ BLE Serial is a third-party phone app that acts as a Bluetooth Low Energy serial
 
 Before you can use it, pair the phone with the device using the six-digit pair code. Once paired, the link is encrypted, and the phone can send commands. The phone must be within Bluetooth range of the device, so troubleshooting over BLE is not possible remotely.
 
-For the commands you can send, see the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
+For the commands you can send, see the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/Serial-Commands) page.
 ````
 ````
 

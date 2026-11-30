@@ -2,7 +2,7 @@
 
 This page summarises the device firmware and how data moves between them. 
 
-A state machine approach is at the core of the cloudSmoker2 firmware summarised at [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Design-Block-Diagram) page. The serial commands are on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
+A state machine approach is at the core of the cloudSmoker2 firmware summarised at [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/State-Machine) page. The hardware layout is on the [Block Diagram](https://github.com/cwgstreet/cloudSmoker/wiki/Block-Diagram) page. The serial commands are on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/Serial-Commands) page.
 
 The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The framework is pinned to `espressif32@6.8.0` in `platformio.ini`.
 
@@ -32,7 +32,7 @@ The firmware builds with PlatformIO on Arduino-ESP32 2.0.17 (ESP-IDF 4.4.7). The
     4) **Power Bank Charge Forecast:** the once-per-cook warning described above.
 
 *  **Device Setup**
-    - **Settings menu:** adjusts PIT min and max, meat done targets for each probe, units, [probe calibration](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration), and power bank capacity and starting charge.
+    - **Settings menu:** adjusts PIT min and max, meat done targets for each probe, units, [probe calibration](https://github.com/cwgstreet/cloudSmoker/wiki/Probe-Calibration), and power bank capacity and starting charge.
     - **Secure credentials:** Wi-Fi, the ThingSpeak key and the ntfy topic are entered through the setup portal and stored on the device.
 
 *  **Serial Monitor Troubleshooting**
@@ -130,7 +130,7 @@ For a real cook, flash `cloudsmoker2`. `DEBUG_COOLDOWN_SHORT` shortens the cool-
 | `DEBUG_OTA` | Prints the OTA password when it is created; enables the `otapw` command |
 | `ENABLE_OTA` | Compiles in the ArduinoOTA upload service |
 
-The production commands, including `cookShow` and `cookInfo`, are listed on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands) page.
+The production commands, including `cookShow` and `cookInfo`, are listed on the [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/Serial-Commands) page.
 
 ---
 
@@ -168,9 +168,9 @@ The issue was reported to the TFT_eSPI project at [github.com/Bodmer/TFT_eSPI/is
 
 ## Related Pages
 
-- [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/V2-SM_structure)
-- [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Serial-Commands)
-- [Notifications](https://github.com/cwgstreet/cloudSmoker/wiki/V2-firmaware_notifications)
+- [State Machine Structure](https://github.com/cwgstreet/cloudSmoker/wiki/State-Machine)
+- [Serial Commands](https://github.com/cwgstreet/cloudSmoker/wiki/Serial-Commands)
+- [Notifications](https://github.com/cwgstreet/cloudSmoker/wiki/Notifications)
 - [OTA Firmware Updates](https://github.com/cwgstreet/cloudSmoker/wiki/V2-OTA)
-- [Power Bank State of Charge Monitoring](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Power_Bank_SOC)
-- [Probe Calibration](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration)
+- [Power Bank State of Charge Monitoring](https://github.com/cwgstreet/cloudSmoker/wiki/Power-Bank-State-of-Charge)
+- [Probe Calibration](https://github.com/cwgstreet/cloudSmoker/wiki/Probe-Calibration)

@@ -29,7 +29,7 @@ However, in case I had done something stupid like a board short or perhaps intro
 - LDO (U1 TLV76733): EN is pin 5, tied to IN (+5V). OUT is pin 1.
 - Decoupling: C1 1µF and C2 2.2µF on the LDO; C3 100nF on the 3.3V rail near INA226; C6 100nF on VBUSF; C9 1µF on the RESET switch; C7 100nF and C8 10µF on the 3.3V rail near the ESP32; C4, C5 470nF on VBUS.
 
-### 1.2 ESP32-C3 pin map (U4, from [pin-out wiki](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Micontroller-Pin-Out))
+### 1.2 ESP32-C3 pin map (U4, from [pin-out wiki](https://github.com/cwgstreet/cloudSmoker/wiki/Pin-Out))
 
 | Pin | Name | Net | Connects to / note |
 |---|---|---|---|

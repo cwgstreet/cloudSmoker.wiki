@@ -1,85 +1,101 @@
-<img src="https://github.com/cwgstreet/cloudSmoker/blob/f71f9560538a947003fb284fc71c3b8596f17a33/Images/CloudSmoker2%20graphic%20shadow.png?raw=true" width="100%" alt="CloudSmoker2 Graphic">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/f71f9560538a947003fb284fc71c3b8596f17a33/Images/CloudSmoker2%20graphic%20shadow.png?raw=true" width="100%" alt="cloudSmoker2">
 
-### Project Wiki Navigation
+### cloudSmoker2 Wiki
 
+**Under Development**
 
-# :construction: **cloudSmoker2 Under Development**
+* [Home](Home)
+* [Modernisation Opportunities](Modernisation-Opportunities)
 
-## 🚀 cloudSmoker2  :new:
-* [**cloudSmoker-Ver2 Overview**](Home)
-* [**Modernisation Opportunities**](V2-Moderisation-Opportunities)
+### Getting Started
+* [Quick Start](Quick-Start)
+* [Using cloudSmoker2](Using-cloudSmoker2)
+    * [Safety and Probes](Safety-and-Probes)
+    * [First Setup](First-Setup)
+    * [Calibrating Probes](Calibrating-Probes)
+    * [Running a Cook](Running-a-Cook)
+    * [Updates](Updates)
+    * [Troubleshooting](Troubleshooting)
+* [Building a cloudSmoker2](Building-a-cloudSmoker2)
 
-### 🔌 Hardware Architecture
-* [**Hardware Overview**](Hardware-Overview)
-    * [Design Constraints](V2-Design-Constraints)
-    * [Block Diagram](V2-Design-Block-Diagram)
-    * [Parts-List](V2-Parts-List)
-* [**Pin Out Table**](V2-Micontroller-Pin-Out)
-* 🔋 [**Power System Overview**](V2-Power)
-    * [Power Budget](V2-Power_regulation)
-    * [Power Regulation / Filtering](V2_power_reg)
-    * [Power Bank State of Charge Monitoring](V2-Power_Bank_SOC)  
-* 🧠 [**Microcontroller**](V2-Microcontroller)
-* 🌡️ [**Analog Subcircuit**](V2-Analog-subcurcuit)
-    * [Thermistors Selection](V2-Thermistors)
-    * [High-Impedance Design Considerations](High-Impedance-Thermistor-Design-Considerations)
-    * [Bias Resistor Selection](Ver2-Bias-Resistor-Selection)
-    * [Signal Conditioning](Signal-Conditioning)
-    * [Probe Calibration](Calibration)
-    * [ADC](V2-ADC)
-* 🎛️ [**Peripherals, UI & Bus**](V2-ADC)
-    * [I2C Design & Level Shifting](V2-I2C_level_shifting)
-    * [User Interface](V2-user_interface)
+### Hardware
+* [Hardware Overview](Hardware-Overview)
+    * [Design Constraints](Design-Constraints)
+    * [Block Diagram](Block-Diagram)
+    * [Parts List](Parts-List)
+    * [Pin Out](Pin-Out)
+* [Microcontroller](Microcontroller)
 
-### 🗺️ Board Layout & Manufacturing
-* :hammer_and_wrench: [**Board Design Overview**](V2-board-design)
-    * [Schematic](V2-Schematic)
-    * [Board Layout Concept](V2-conceptual-board-layout)
-    * [breadboard](V2-breadboard)
-    * [PCB](V2-PCB)
-    * [Manufacturing](V2-manufacturing)
+#### Power
+* [Board Power](Board-Power)
+* [Power Budget](Power-Budget)
+* [Rail Filtering](Rail-Filtering)
+* [Power Bank State of Charge](Power-Bank-State-of-Charge)
 
+#### Analog Measurement
+* [Overview](Analog-Measurement)
+* [Thermistor Selection](Thermistor-Selection)
+* [High-Impedance Considerations](High-Impedance-Considerations)
+* [Bias Resistor Selection](Bias-Resistor-Selection)
+* [Signal Conditioning](Signal-Conditioning)
+* [ADC](ADC)
+* [Probe Calibration](Probe-Calibration)
 
-###  :printer: Enclosure
-* :triangular_ruler:[**CAD Design**](V2-CAD_Design)
-* [**3D Printing**](V2-3D_printing)
+#### UI and Peripherals
+* [User Interface](User-Interface)
+* [I2C Design and Level Shifting](I2C-Design-and-Level-Shifting)
 
-###  :hammer_and_wrench: Assembly
-*  [**Device Assembly**](V2-assembly)
-*  [**PCB Bring-up and Trouble-Shooting**](V2-bring_up)
+### Board
+* [Board Stackup](Board-Stackup)
+* [Schematic](Schematic)
+* [Layout Concept](Layout-Concept)
+* [Breadboard Prototype](Breadboard-Prototype)
+* [Ordering and Assembly](Ordering-and-Assembly)
 
-### 💻 Code
-* [**Firmware**](V2-firmware)
-    * [State Machine Structure](V2-SM_structure)
-    * [Notifications](V2-firmaware_notifications)
-    * [Serial Commands](V2-serial_commands)
-    * [Unit Tests](V2-unit_tests)
-    * [OTA Firmware Updates](V2-OTA)
-    * [Debug Mode](V2-debug_mode)
-    * [**Parking Lot**](V2-Coding)
-*  :iphone:[**Software**](V2-software)
-    * [Backend Stack](V2-backend_stack)
-    * [ThingSpeak Cloud Dashboard](V2-ThingSpeak_Cloud_Dashboard)
+### Enclosure
+* [CAD Design](CAD-Design)
+* [3D Printing](3D-Printing)
+* [Assembly](Assembly)
 
+### Bring-up and Testing
+* [PCB Bring-Up](PCB-Bring-Up)
+* [Testing](Testing)
+
+### Firmware
+* [Firmware Overview](Firmware-Overview)
+    * [State Machine](State-Machine)
+    * [Serial Commands](Serial-Commands)
+    * [Notifications](Notifications)
+    * [Debug Mode](Debug-Mode)
+    * [Pull-Update Design](Pull-Update-Design)
+
+### Software
+* [Backend Stack](Backend-Stack)
+* [ThingSpeak Dashboard](ThingSpeak-Dashboard)
+
+### Developers
+* [Forking and Modifying](Forking-and-Modifying)
+* [Release Notes](Release-Notes)
+* [Licences and Credits](Licences-and-Credits)
 
 ---
 
 <details>
-<summary><b>📜 View Legacy cloudSmoker1 Build Wiki (Ver1 - ESP8266)  </b></summary>
+<summary><b>Legacy cloudSmoker1 Build Wiki (Ver1 - ESP8266)</b></summary>
 <br>
 
-* [**Project Summary - cloudSmoker Ver1**](V1-Project-Summary)
-* [**1. Introduction**](V1-Introduction)
+* [Project Summary - cloudSmoker Ver1](V1-Project-Summary)
+* [1. Introduction](V1-Introduction)
     * [1.1 Process Flow](V1-Introduction-Process-Flow)
     * [1.2 Design Goals](V1-Introduction-Design-Goals)
-* [**2. Hardware Selection**](V1-Hardware)
+* [2. Hardware Selection](V1-Hardware)
     * [2.1 Part List](V1-Hardware_Parts-Selection)
     * [2.2 Microcontroller](V1-Hardware_Parts-Selection_Microcontroller)
     * [2.3 Power](V1-Hardware_Parts-Selection_Power)
     * [2.4 Temperature Probes](V1-Hardware_Parts-Selection_Temp-Probes)
     * [2.5 External ADC](V1-Hardware_Parts-Selection_external_ADC)
     * [2.6 Display & Control](V1-Hardware_Parts-Selection_Display-and-Control)
-* [**3. Design Considerations**](V1-Design-Consideration)
+* [3. Design Considerations](V1-Design-Consideration)
     * [3.1 ESP8266 Microcontroller](V1-Design-Consideration_ESP8266-07-Microcontroller)
         * _[Pin-Out Table](V1-Design-Consideration_ESP8266-07-Microcontroller_Pin-out)_
     * [3.2 Power Systems](V1-Design-Consideration_Power)
@@ -88,20 +104,16 @@
         * _[Measurement Optimisation](V1-Design-Consideration_Thermistors-Module_optimisation)_
         * _[External ADC](V1-Design-Consideration_Thermistors-Module_ADC)_
         * _[RC Filter](V1-Design-Consideration_RC_Filter)_
-* [**4. Coding**](V1-Code_Design)
-* [**5. Hardware Construction**](V1-Construction)
+* [4. Coding](V1-Code_Design)
+* [5. Hardware Construction](V1-Construction)
     * [5.1 Schematic](V1-Hardware_Schematic)
     * [5.2 Breadboard Testing](V1-Breadboard)
     * [5.3 Prototype - Veroboard](V1-Initial_Prototype)
     * [5.4 Board Layout](V1-board)
-* [**6. Wrap up**](V1-Wrap-up)
+* 6. Wrap up
     * [6.1 Acknowledgements](V1-Wrap-up_Credits)
     * [6.2 Further Improvement Opportunities](V1-Wrap-up_Improvement-Opportunities)
-* [**7. Appendices**](test)
+* 7. Appendices
     * [A2 - Deprecated Work](V1-Appendix_1_Depreciated)
 
 </details>
-
-<!--     * _Historical:_ [Bias Resistor Selection (Old)](Ver2-Bias-Resistor-Selection-old)comment -->
-
-[//]: # (generated by https://www.npmjs.com/package/github-wiki-sidebar)

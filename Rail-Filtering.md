@@ -27,7 +27,7 @@ The 3V3 power rail is converted from the 5V input using a TI TLV76733DGNR LDO re
 
 *  Excellent Noise Rejection (PSRR): Boasts a Power Supply Rejection Ratio of 70 dB at 1 kHz and 46 dB at 1 MHz. It is highly effective at filtering out the high-frequency switching noise common to USB power lines and buck converters
 
-* high current capacity of 1A, well above the cloudSmoker2 400mA [Power Budget](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Power_regulation) peak draw
+* high current capacity of 1A, well above the cloudSmoker2 400mA [Power Budget](https://github.com/cwgstreet/cloudSmoker/wiki/Power-Budget) peak draw
 
 * integrated safety features - Built-in 500-µs soft start prevents massive inrush currents from collapsing the USB rail, while fold-back current limiting and thermal shutdown protect the IC microcontroller 
 

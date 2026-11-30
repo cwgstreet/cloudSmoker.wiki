@@ -7,7 +7,7 @@ It has often been claimed that *"Effective component placement is 90% of success
 
 My approach was to subdivide the PCB into functional areas, grouping components with similar requirements. This allowed me to provide as much physical separation as possible between noisy digital circuitry (such as SPI) and the more sensitive analog circuitry used for thermistor measurements.
 
-One of the great features of the Espressif ESP32 microcontrollers is the [**GPIO Matrix**](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/io_mux.html), which gives the designer considerable freedom to remap the [board pinout](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Micontroller-Pin-Out).
+One of the great features of the Espressif ESP32 microcontrollers is the [**GPIO Matrix**](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/io_mux.html), which gives the designer considerable freedom to remap the [board pinout](https://github.com/cwgstreet/cloudSmoker/wiki/Pin-Out).
 
 This flexibility allowed me to group components and then allocate GPIOs according to the physical layout rather than simply accepting the default pin assignments.
 
@@ -68,7 +68,7 @@ The ESP32 is one of the principal sources of digital switching activity on the b
 
 Another important decisions in the PCB design was to use a continuous ground plane rather than attempting to create separate analog and digital ground planes.  My research suggested that separating analog and digital grounds often creates far more issues than it solves.  My objective was to maintain a short, low-inductance return path rather than forcing currents to travel around gaps or other obstructions in the ground plane.
 
-I chose a [four-layer stackup](https://github.com/cwgstreet/cloudSmoker/wiki/V2-board-design) with a dedicated ground plane on Layer 2. This provides an accessible low-impedance return path for signals routed on the outer layers.
+I chose a [four-layer stackup](https://github.com/cwgstreet/cloudSmoker/wiki/Board-Stackup) with a dedicated ground plane on Layer 2. This provides an accessible low-impedance return path for signals routed on the outer layers.
 
 Where practical, I also used stitching vias adjacent to the ESP32 ground connections to connect the ground plane to local ground copper. Four or more strategically positioned vias was a reasonable starting point, subject to the actual module footprint and available space.
 
@@ -152,7 +152,7 @@ The display uses the following ESP32 GPIO assignments:
 | GPIO10 | DISP_DC |
 | GPIO4 | DISP_BL |
 
-:warning: [**Refer to the final microcontroller pinout here**](https://github.com/cwgstreet/cloudSmoker/wiki/V2-Micontroller-Pin-Out).
+:warning: [**Refer to the final microcontroller pinout here**](https://github.com/cwgstreet/cloudSmoker/wiki/Pin-Out).
 
 ### SPI Routing
 

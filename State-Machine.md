@@ -138,7 +138,7 @@ flowchart TD
 
 ## Diagram 3 – Probe calibration workflow
 
-Temperature Probe Calibration is sufficiently involved to deserve its own diagram. It is a sequential workflow with cancellation paths, timeouts and a final save decision.  Details on the calibration procedure can be found [here](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration).
+Temperature Probe Calibration is sufficiently involved to deserve its own diagram. It is a sequential workflow with cancellation paths, timeouts and a final save decision.  Details on the calibration procedure can be found [here](https://github.com/cwgstreet/cloudSmoker/wiki/Probe-Calibration).
 
 ```mermaid
 flowchart TD
@@ -183,7 +183,7 @@ flowchart TD
 
 A Hold cancels the calibration workflow at each capture/result stage. The ice and boiling capture stages also have timeout returns.
 
-Full temperature probe calibration procedure [here](https://github.com/cwgstreet/cloudSmoker/wiki/Calibration).
+Full temperature probe calibration procedure [here](https://github.com/cwgstreet/cloudSmoker/wiki/Probe-Calibration).
 
 
 
