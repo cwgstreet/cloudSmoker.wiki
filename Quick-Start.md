@@ -15,16 +15,18 @@ This gets a cloudSmoker2 reading temperatures and sending alerts. Each step link
 
 2. **Connect the power bank.** Plug it into the USB-C port. The device starts and shows the splash screen. With no saved WiFi network, it runs offline until you set one up.
 
-3. **Set up connectivity.** Follow [First Setup](First-Setup) to join WiFi, set your ntfy topic, and enter your ThingSpeak write key.
+3. **Create a ThingSpeak channel.** Create a free account and a private channel with eight fields, in the order given on [ThingSpeak Dashboard](ThingSpeak-Dashboard). The field order matters: a channel with the fields out of order uploads without error and shows the wrong values. Copy the channel's write API key.
 
-4. **Calibrate the probes.** This is optional, but it improves accuracy. Follow [Calibrating Probes](Calibrating-Probes) before your first real cook.
+4. **Connect to WiFi and ThingSpeak.** Follow [First Setup](First-Setup) to join your WiFi network and enter the write key on the device's Connectivity page. Check that the device reports a successful upload.
 
-5. **Tell the device about the power bank.** Go to Settings > Power Bank and enter the capacity and the current charge.
+5. **Set up notifications.** Install the ntfy app on your phone, choose a topic name that is hard to guess, and enter the same topic on the device. Follow [First Setup](First-Setup) for the steps. Confirm a test notification arrives before you rely on it.
 
-6. **Start a cook.** Set the pit minimum and maximum and a target for each meat probe. The defaults are 225 to 250 °F for the pit and 203 °F for meat. Rotate the encoder to move between screens. Hold to confirm a change.
+6. **Calibrate the probes.** This is optional, but it improves accuracy. Follow [Calibrating Probes](Calibrating-Probes) before your first real cook.
 
-7. **Check that alerts arrive.** Before you rely on them, confirm a notification reaches your phone.
+7. **Tell the device about the power bank.** Go to Settings > Power Bank and enter the capacity and the current charge.
 
-8. **End the cook.** Hold on the cook screen and confirm End cook. The device returns to the launch pad.
+8. **Start a cook.** Set the pit minimum and maximum and a target for each meat probe. The defaults are 225 to 250 °F for the pit and 203 °F for meat. Rotate the encoder to move between screens. Hold to confirm a change.
+
+9. **End the cook.** Hold on the cook screen and confirm End cook. The device returns to the launch pad.
 
 If something looks wrong, see [Troubleshooting](Troubleshooting).
