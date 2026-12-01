@@ -1,7 +1,9 @@
 # Device Assembly
 
 
-Once you have a working PCB and the 3D printed enclosure, it's time to assemble it all together!
+Once you have a working PCB, the 3D printed enclosure and [required external components and hardware](https://github.com/cwgstreet/cloudSmoker/wiki/Parts-List), it's time to assemble it all together!
+
+:warning: add links here to each step so a reader can jump forward
 
 -----
 
