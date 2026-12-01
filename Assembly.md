@@ -20,7 +20,7 @@ You should have three 3D printed parts: 1) base enclosure, 2) top enclosure and 
 
 ---
 ## 2. install Heat Set Insert Nuts
-Feed the digital temperature probe cable through the rear grommet *before* securing the rear access panel. Leave a small service loop inside to prevent tension strain.
+Using headed soldering iron (250°F), insert eight M3 x 4mm OD x 5mm L brass heat-set insert nuts into PTEG pockets; four in PCB stand-offs in base enclosure, two in the display capture profile and two in the cylindrical boss features both on the top enclosure.  I find a purpose made [M3 tip (Virtjoule Hakko FX888D compatible tip for heat set inserts)](https://core-electronics.com.au/heat-set-insert-tips-for-hakko-4-40-m3-and-m5.html) for my soldering iron makes the insert job easy. 
 
 <img src="https://via.placeholder.com/600x350?text=Step+2+Probe+Routing" width="600" alt="Probe Routing">
 
