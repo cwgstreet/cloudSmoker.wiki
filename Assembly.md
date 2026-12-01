@@ -13,14 +13,19 @@ Once you have a working PCB and the 3D printed enclosure, it's time to assemble 
 
 -----
 
-## 1. Base Assembly
-Attach the main chamber base plate using four M4x10mm screws. Tighten them in a criss-cross pattern to ensure even seating.
+## 1. Prep 3D printed enclosure
+You should have three 3D printed parts: 1) base enclosure, 2) top enclosure and 3) display capture clip.  Clean up parts as required with a razor blade or exacto knife, paying particular attention to pockets that may have bridging or support artefacts that need to be removed. 
 
-<img src="https://via.placeholder.com/600x350?text=Step+1+Base+Assembly" width="600" alt="Base Assembly">
+<img src="https://via.placeholder.com/600x350?text=Step+1+Prep Enclosure" width="600" alt="Base Assembly">
 
 ---
+## 2. install Heat Set Insert Nuts
+Feed the digital temperature probe cable through the rear grommet *before* securing the rear access panel. Leave a small service loop inside to prevent tension strain.
 
-## 2. Probe Routing
+<img src="https://via.placeholder.com/600x350?text=Step+2+Probe+Routing" width="600" alt="Probe Routing">
+
+---
+## 3. Probe Routing
 Feed the digital temperature probe cable through the rear grommet *before* securing the rear access panel. Leave a small service loop inside to prevent tension strain.
 
 <img src="https://via.placeholder.com/600x350?text=Step+2+Probe+Routing" width="600" alt="Probe Routing">
