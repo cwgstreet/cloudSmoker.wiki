@@ -13,7 +13,10 @@ You should have three 3D printed parts that make up the enclosure: 1) base enclo
 ## 2. install Heat Set Insert Nuts
 Using headed soldering iron (350°F), insert eight M3 x 4mm OD x 5mm L brass heat-set insert nuts into PTEG pockets; four in PCB stand-offs in base enclosure, two in the display capture profile and two in the cylindrical boss features - both on the top enclosure.  I find a purpose made [M3 tip (Virtjoule Hakko FX888D compatible tip for heat set inserts)](https://core-electronics.com.au/heat-set-insert-tips-for-hakko-4-40-m3-and-m5.html) for my soldering iron makes the insert job easy. 
 
-![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_insert_nuts_triple.jpg)
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/insert_nut_pair.jpg)
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_insert_nut_pair.jpg)
+
+
 
 ---
 ## 3. Mound Round Display
