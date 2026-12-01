@@ -10,8 +10,7 @@ Once you have a working PCB and the 3D printed enclosure, it's time to assemble 
 ## 1. Prep 3D printed enclosure
 You should have three 3D printed parts that make up the enclosure: 1) base enclosure, 2) top enclosure and 3) display capture clip.  Clean up any excess plastic on the parts as required with a razor blade or exacto knife, paying particular attention to pockets on the base encoder outer face and the display clip, both of which may have bridging or support artefacts that should be removed for flush fittings. 
 
-<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Enclosure_parts.jpg" width="600" alt="Enclosure Outside View"> 
-<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Enclosure_parts_inside_view.jpg" width="600" alt="Enclosure Inside View">
+<img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Enclosure_parts.jpg" width="500" alt="Enclosure Outside View"><img src="https://github.com/cwgstreet/cloudSmoker/blob/main/Images/Enclosure_parts_inside_view.jpg" width="500" alt="Enclosure Inside View">
 
 ---
 ## 2. install Heat Set Insert Nuts
