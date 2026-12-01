@@ -35,10 +35,8 @@ If you have not removed the display's screen protector film, do it now.  Next, w
 Next fit the display capture clip, affixing it with two M3 x 4mm screws.  The screws should be done up until firm but avoid over-tightening, although the clip was designed with hard "stops" so that an overtightened clip simply places the excess pressure plastic to plastic and not onto the fragile screen below.  
 
 
-![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image-name.jpg)
-
-
-<img src="https://via.placeholder.com/600x350?text=Step+2+Probe+Routing" width="600" alt="Probe Routing">
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_display_test_fit.jpg)
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_display_fitting.jpg)
 
 ---
 
