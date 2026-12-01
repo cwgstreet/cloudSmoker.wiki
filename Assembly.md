@@ -71,7 +71,14 @@ Enclosure_display_fitting.jpg)
 
 ---
 
-## 6. Affix PCB to base enclosure
-Take the PCB and align the protruding USB-C connector into corresponding pocket in the base enclosure sidewall.  The PBB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's avoiding over-tightening the screws. 
+## 6. Connect and secure antenna cable to PCB
+
+Roughly align the PB over the standoffs with the components and JST connectors facing up. Place the U.Fl female connector at the end of the antenna cable squarely over the corresponding U.Fl pin on the ESP32 C3 module.  Using your finger or a small flat object, press squarely down until the female connector snaps onto the male pin.  Take care to leave the antenna cable threaded through the three pairs of cable guides. 
+
+Then take a small zip tie and thread it from the bottom of the PCB up into one of the marked antenna cable stain relief holes, over the antenna cable, and then back down through the adjacent hole where the zip tie can be threaded upon itself and pulled tight to the underside of the pcb. Before pulling tight, confirm there is a bit of slack in the cable and that the cable remains in the cable guides. Once the zip tie is tight use side cutters or similar to trim off the excee zip tie and discard. 
+
+
+## 7. Affix PCB to base enclosure
+Now take the PCB and gently align the protruding USB-C connector into corresponding pocket in the base enclosure sidewall.  The PBB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's avoiding over-tightening the screws. 
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_RP-SMA_install.jpg)
