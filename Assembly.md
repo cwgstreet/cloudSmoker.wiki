@@ -40,7 +40,11 @@ Next fit the display capture clip, affixing it with two M3 x 4mm screws.  The sc
 
 ---
 
-## 3. Controller Mount
-Snap the microcontroller enclosure onto the upper front bracket. Secure it from the inside using two M3 thumbscrews.
+## 4. Install RP-SMA cable
+Take the RP-SMA antenna cable and remove nut, lock washer and tooth lock washer from cable bolt.  Insert head through the mounting home near the antenna notch on the base enclosure.  It is a D-hole but I found that I had print tolerances slightly out so bolt will spin but that does not matter.  Thread tooth washer (teeth towards plastic enclosure), lock washer and nut onto cable head bolt.  Tighten it up with an 8mm wrench.  Take the cable and press it into the three pairs of cable guides.
+
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_RP-SMA_install.jpg)
+
+
 
 <img src="https://via.placeholder.com/600x350?text=Step+3+Controller+Mount" width="600" alt="Controller Mount">
