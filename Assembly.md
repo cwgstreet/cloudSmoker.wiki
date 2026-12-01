@@ -50,7 +50,7 @@ Take the RP-SMA antenna cable and remove nut, lock washer and tooth lock washer 
 ---
 
 ## 5. Solder JST-XH headers onto PCB
-Take PCB and five four-pin female JST-XH connectors plus one five-pin female JST-XH connector and insert them into their corresponding holes on the top component side of the PCB and solder them into place.  
+Take PCB and six female JST-XH connectors (specified in table below) and insert them into their corresponding holes on the top component side of the PCB and solder them into place.  
 
 :warning: The JST-XH female connectors are keyed (can only be inserted one way) - ensure that the key slots face towards the centre of the PCB not towards the edges.  The component should align with the silkscreen landing marking.
 
@@ -67,4 +67,11 @@ Starting from the base of the PCB and working clockwise:
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_install_JST_headers.jpg)
 
+Enclosure_display_fitting.jpg)
 
+---
+
+## 6. Affix PCB to base enclosure
+Take the PCB and align the protruding USB-C connector into corresponding pocket in the base enclosure sidewall.  The PBB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's avoiding over-tightening the screws. 
+
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_RP-SMA_install.jpg)
