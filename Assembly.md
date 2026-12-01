@@ -3,8 +3,6 @@
 
 Once you have a working PCB and the 3D printed enclosure, it's time to assemble it all together!
 
-
-
 -----
 
 ## 1. Prep 3D printed enclosure
@@ -13,15 +11,30 @@ You should have three 3D printed parts that make up the enclosure: 1) base enclo
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_pair.jpg)
 ---
 ## 2. install Heat Set Insert Nuts
-Using headed soldering iron (250°F), insert eight M3 x 4mm OD x 5mm L brass heat-set insert nuts into PTEG pockets; four in PCB stand-offs in base enclosure, two in the display capture profile and two in the cylindrical boss features both on the top enclosure.  I find a purpose made [M3 tip (Virtjoule Hakko FX888D compatible tip for heat set inserts)](https://core-electronics.com.au/heat-set-insert-tips-for-hakko-4-40-m3-and-m5.html) for my soldering iron makes the insert job easy. 
+Using headed soldering iron (350°F), insert eight M3 x 4mm OD x 5mm L brass heat-set insert nuts into PTEG pockets; four in PCB stand-offs in base enclosure, two in the display capture profile and two in the cylindrical boss features - both on the top enclosure.  I find a purpose made [M3 tip (Virtjoule Hakko FX888D compatible tip for heat set inserts)](https://core-electronics.com.au/heat-set-insert-tips-for-hakko-4-40-m3-and-m5.html) for my soldering iron makes the insert job easy. 
 
-<img src="https://via.placeholder.com/600x350?text=Step+2+Probe+Routing" width="600" alt="Enclosure Outside View"> 
-
-
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_insert_nuts_triple.jpg)
 
 ---
-## 3. Probe Routing
-Feed the digital temperature probe cable through the rear grommet *before* securing the rear access panel. Leave a small service loop inside to prevent tension strain.
+## 3. Mound Round Display
+:warning:  **Caution!**  The GC9A01 TFT display is fragile and will break if bent or handled roughly.  
+
+You need the GC9A01 round display, the display capture clip, and the 1mm OD / 0.5mm ID silicon tubing (used for a gasket) for this step.
+
+First, do a test fit of the display into the top enclosure profile first.  Align the display face down and gently but firmly and evenly press it into the display profile of the top enclosure.  It should fit snugly and firmly into the profile with no gaps.  
+
+
+Once you have confirmed the display fit, gently remove the display and set it aside.  Test fit the display capture clip so you understand the correct alignment.  Take the display capture clip and align it so the screw counterbores are facing up and the underside protruding profile aligns with the circular opening.   The clip will lie flat against the insert nuts beneath if you have it oriented correctly.  If it is raised off the insert nuts, spin it 180 degrees and try again.  It is important that you get the alignment right as misalignment can place uneven pressure on your display and break it.
+
+Now onto the assembly.  Take a length of the silicon tubing and feed it circumferentially into the groove in the deepest profile on the top enclosure.  Trim the tubing so the ends perfectly meet while following the circular groove.
+
+If you have not removed the display's screen protector film, do it now.  Next, with the gasket lying in place, gently re-insert the display until it is firmly seated into the profile with the display screen against the tubing gasket. When the screen is in place, turn the enclosure over to the top and examine the screen to confirm that the tube gasket has not slipped out of place - if it has I just use an exacto knife to gently push it back under the bezel and into place.  
+
+Next fit the display capture clip, affixing it with two M3 x xmm screws.  The screws should be done up until firm but do not over-tighten, although the clip was designed with "stops" so that an overtightened clip just puts the excess pressure on the enclosure, not the fragile screen below.  
+
+
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image-name.jpg)
+
 
 <img src="https://via.placeholder.com/600x350?text=Step+2+Probe+Routing" width="600" alt="Probe Routing">
 
