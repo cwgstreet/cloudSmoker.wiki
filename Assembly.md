@@ -19,10 +19,9 @@ Using headed soldering iron (350°F), insert eight M3 x 4mm OD x 5mm L brass hea
 ## 3. Mound Round Display
 :warning:  **Caution!**  The GC9A01 TFT display is fragile and will break if bent or handled roughly.  
 
-You need the GC9A01 round display, the display capture clip, and the 1mm OD / 0.5mm ID silicon tubing (used for a gasket) for this step.
+You'll need the GC9A01 round display, the display capture clip, the 1mm OD / 0.5mm ID silicon tubing (used for a gasket) and two M3 x 4mm screws for this step.
 
 First, do a test fit of the display into the top enclosure profile first.  Align the display face down and gently but firmly and evenly press it into the display profile of the top enclosure.  It should fit snugly and firmly into the profile with no gaps.  
-
 
 Once you have confirmed the display fit, gently remove the display and set it aside.  Test fit the display capture clip so you understand the correct alignment.  Take the display capture clip and align it so the screw counterbores are facing up and the underside protruding profile aligns with the circular opening.   The clip will lie flat against the insert nuts beneath if you have it oriented correctly.  If it is raised off the insert nuts, spin it 180 degrees and try again.  It is important that you get the alignment right as misalignment can place uneven pressure on your display and break it.
 
@@ -30,7 +29,7 @@ Now onto the assembly.  Take a length of the silicon tubing and feed it circumfe
 
 If you have not removed the display's screen protector film, do it now.  Next, with the gasket lying in place, gently re-insert the display until it is firmly seated into the profile with the display screen against the tubing gasket. When the screen is in place, turn the enclosure over to the top and examine the screen to confirm that the tube gasket has not slipped out of place - if it has I just use an exacto knife to gently push it back under the bezel and into place.  
 
-Next fit the display capture clip, affixing it with two M3 x xmm screws.  The screws should be done up until firm but do not over-tighten, although the clip was designed with "stops" so that an overtightened clip just puts the excess pressure on the enclosure, not the fragile screen below.  
+Next fit the display capture clip, affixing it with two M3 x 4mm screws.  The screws should be done up until firm but avoid over-tightening, although the clip was designed with hard "stops" so that an overtightened clip simply places the excess pressure plastic to plastic and not onto the fragile screen below.  
 
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image-name.jpg)
