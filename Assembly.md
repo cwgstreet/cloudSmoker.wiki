@@ -45,6 +45,24 @@ Take the RP-SMA antenna cable and remove nut, lock washer and tooth lock washer 
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_RP-SMA_install.jpg)
 
+---
+
+## 5. Solder JST-XH headers onto PCB
+Take PCB and five four-pin female JST-XH connectors plus one five-pin female JST-XH connector and insert them into their corresponding holes on the top component side of the PCB and solder them into place.  
+
+:warning: The JST-XH female connectors are keyed (can only be inserted one way) - ensure that the key slots face towards the centre of the PCB not towards the edges.  The component should align with the silkscreen landing marking.
+
+Starting from the base of the PCB and working clockwise:
+
+|Component |  Reference Designation | Connects to (marked on silkscreen)|
+|:--- |  :--- | :---|
+|  J15 |4-pin female JST-XH |MEAT2 / MEAT3 |
+|  J11 |4-pin female JST-XH | PIT / MEAT1 |
+|  J7  |5-pin female JST-XH  | Encoder |
+|  J3  |4-pin female JST-XH | SPI Display |
+|  J6  |4-pin female JST-XH  | SPI Display|
+|  J1  |4-pin female JST-XH  | UART (unused) |
+
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_install_JST_headers.jpg)
 
 
-<img src="https://via.placeholder.com/600x350?text=Step+3+Controller+Mount" width="600" alt="Controller Mount">
