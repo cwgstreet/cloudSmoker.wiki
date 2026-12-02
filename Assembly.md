@@ -79,7 +79,15 @@ Then take a small zip tie and thread it from the bottom of the PCB up into one o
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_secure_antenna.jpg)
 
 
-## 7. Affix PCB to base enclosure
+## 7. Install Probe Jacks
+
+Clearance is minimal between the PCB edge and the probe jacks so it is best if the jacks are wired up and installed first into the base enclosure before the PCB is mounted on the standoffs.   I strongly recommend using an extremely pliable silicon coated wire for the cloudSmoker2 connections. I originally tried to use my standard xx gauge PVC coated wire and it was far too stiff for the tight bends required for the cloudSmoker2 enclosure.  
+
+
+
+
+
+## 9. Mount PCB to base enclosure
 Now take the PCB and, as required, push the antenna cable back in between the cable guide pairs as you align the protruding USB-C connector into corresponding pocket in the base enclosure's side wall.  The PCB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's.  Tighten only until the screw goes firm to avoid over-tightening the screws and damaging the PCB. 
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_mounted.jpg)
