@@ -8,7 +8,7 @@ Once you have a working PCB, the 3D printed enclosure and [required external com
 -----
 
 ## 1. Prep 3D printed enclosure
-You should have three 3D printed parts that make up the enclosure: 1) base enclosure, 2) top enclosure and 3) display capture clip.  Clean up any excess plastic on the parts as required with a razor blade or exacto knife, paying particular attention to pockets on the base encoder outer face and the display clip, both of which may have bridging or support artefacts that should be removed for flush fittings. 
+You should have three 3D printed parts that make up the enclosure: 1) base enclosure, 2) top enclosure and 3) display capture clip.  Clean up any excess plastic on the parts as required with a razor blade or exacto knife, paying particular attention to pockets on the base encoder outer face and the display clip, both of which require flat surfaces yet may have bridging or support artefacts that should be removed for flush fittings. 
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Enclosure_pair.jpg)
 ---
