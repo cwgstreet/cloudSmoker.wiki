@@ -65,9 +65,8 @@ Starting from the base of the PCB and working clockwise:
 |  J6  |4-pin female JST-XH  | SPI Display|
 |  J1  |4-pin female JST-XH  | UART (unused) |
 
-![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_install_JST_headers.jpg)
-
-Enclosure_display_fitting.jpg)
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_solder_prep.jpg)
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_solder_prep.jpg)
 
 ---
 
