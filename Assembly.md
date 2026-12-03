@@ -90,7 +90,13 @@ The Same Sky MJ1-2502 jack has a normally closed Single Pole Single Throw (NC SP
 To complicate things, I saved space on the PCB JST-XH thermistor connector by only routing ground and signal (two pins).  Therefore you will need to actively short Terminal 1 to Terminal 3 by soldering a short bridge wire between these pins.
 
 ### 7a. Solder Wires to Probe Jack
-First look a the orientation to the jacks.  Looking from the bottom of the cloudSmoker2 enclosure, the jacks will be horizontal with the terminals facing left.  The jacks fit into small recess pockets and sleeve hole.  It is a good idea to test fit each jack before starting to solder the terminals.  
+Familiarise yourself with the required jack orientation - it will only fit one way.  Looking from the bottom of the cloudSmoker2 enclosure, the jack body will be horizontal with the terminals facing left.  The jacks fit into the sleeve hole and seat into a small rectangular recess in the enclosure wall.  Test fit each jack before proceeding further.  
+
+For **each** of the four jacks:
+  1) Choose a bright colour silicon wire and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
+  2) Cut three sets of silicon wire, ide
+
+Tin each terminal with flux and your solder iron.  
 
 ### 7b. Install JST-XH 4-pin female connectors (one connector per two jacks)
 
