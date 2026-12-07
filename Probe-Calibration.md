@@ -1,229 +1,216 @@
-# cloudSmoker Ver2: Probe Calibration
+# cloudSmoker2: Probe Calibration
 
-## Status
+To further improve temperature measurement accuracy, cloudSmoker2 provides the facility to calibrate temperature probes.  This helps correct out manufacturing variance or sensor drift with use over time (thermal ageing, cycling stress, etc.)
 
-| Part | Status |
-|---|---|
-| Gain/offset model, NVS storage, serial commands (`cal`, `calShow`, `calReset`, `railV`) | Working on the bench |
-| Rail voltage setting (`railV`) | Working. Currently typed in by hand |
-| Probe menu, double-press reset | Working |
-| Ice point capture (on device) | Working. Settling test confirmed |
-| Boil point capture and result screen | Written, flow tested. Save path not yet tested |
-| INA226 bus voltage as the live rail reference | Not started |
-| Start-up guide | To follow once the above is settled |
+A linear temperature correction approach is applied based on two know calibration points:  Ice point and Boiling point.  Each temperature probe has two stored numbers, a gain and an offset. The firmware applies them to every reading, after the Steinhart-Hart step:
 
-Nothing has been saved to a probe yet. Every probe still reads gain 1.0 and offset 0.0.
+```
+T_displayed = gain x T_measured + offset
+```
+
+Calibration is optional. A probe that has never been calibrated uses the factory curve, with gain 1.0 and offset 0.0.
 
 ---
 
-## Overview
+## How the numbers are found
 
-The Steinhart-Hart calculation provides a good polynomial temperature - resistance curve fit for a nominal probe. However, in the real world, real probes vary due to construction tolerances, and the reference voltage the calculation depends on also varies. A two-point linear correction removes most of both errors.
+Two readings fix both numbers.
 
-Each probe gets two numbers, a gain and an offset. The firmware applies them after the Steinhart-Hart step, in °F:
+- **Ice point:** a settled reading in a slurry of crushed ice and water. The reference is 32.0 F.
+- **Boil point:** a settled reading in a rolling boil. The reference is the boiling temperature you enter from a reference thermometer. Entering the reference, rather than assuming 212 F, which then handles altitude automatically.
 
-````
-T_corrected = gain x T_measured + offset
-````
+```
+gain   = (boil_ref - ice_ref) / (boil_meas - ice_meas)
+offset = ice_ref - gain x ice_meas
+```
 
-Gain and offset are stored per probe in the ESP32's flash (NVS), so they survive power cycles.
+`meas` values are the factory-curve readings taken during each stage. `ref` values are the known temperatures.
 
----
+With only one point, the gain stays at 1.0:
 
-## Calibration model
-
-Both values are in °F, which is the firmware's working unit. Converting to °C only happens at output.
+- **Boil only:** offset = boil_ref - boil_meas
+- **Ice only:** offset = ice_ref - ice_meas
 
 Limits are checked before anything is saved:
 
 - Gain: 0.9 to 1.1
-- Offset: -9 to +9 °F
+- Offset: -9 to +9 F
 
-A value outside these limits is rejected and nothing is written. The limits stop a typo from wrecking every reading. They are not a check on the calibration itself.
+A result outside these limits is refused and nothing is written.
+
+---
+
+## Settling
+
+Each probe is captured by its own settling test. The last 10 readings, taken about one per second, must have a standard deviation under 0.3 F. Once they do, the mean of those readings is the captured value.
+
+Ice readings are refused if they fall outside 28 to 36 F. Boil readings are refused if they differ from the boil reference by more than 5 F. A refused point is not stored, and the screen shows the reason.
+
+The rail voltage is averaged across the capture window. Near 32 F, each millivolt of rail error moves a reading by about 0.2 F, so the averaging matters most at the ice point.
+
+---
+
+## Batch calibration
+
+**Settings > Calibrate Probes > All probes** runs every plugged-in probe through the same stages. Unplugged probes are skipped.
+
+The screen lists each probe with its state:
+
+| State | Meaning |
+|---|---|
+| waiting | Not yet settled in this stage |
+| settling | Readings are being collected |
+| stored | Point captured and saved to NVS |
+| refused | Point outside the limits. The screen shows the reading |
+| skipped | Stage ended before this probe settled |
+| unplugged | No probe in the jack |
+
+### Stage 1: ice (optional)
+
+Each probe settles in the slurry. Press **Press to skip** to end the stage early. Probes not yet settled are skipped, and no ice point is saved for them.
+
+### Stage 2: boil reference
+
+The encoder sets the reference, between 185 and 215 F, starting at 212. Set it to the reading on your reference thermometer in the rolling boil. Press to start the boil stage.
+
+### Stage 3: boil
+
+Each probe settles in the boil. Press **Press: skip unfinished** to end the stage early. Probes not yet settled are skipped, and no boil point is saved for them.
+
+### Stage 4: review
+
+The review screen shows one line per plugged-in probe:
+
+```
+PIT   both g1.009 -3.9F
+```
+
+- `both`: ice and boil points were both stored and used.
+- `ice` or `boil`: only one point exists, so the gain is 1.0. Check why the other point is missing before saving.
+- `out of range`: the gain or offset breaks the limits. That probe is not saved.
+- `too close`: the two points are too close together to fit a gain.
+- `no points`: nothing is stored for that probe.
+
+**Press** saves every probe that passes. **Hold** discards everything and returns to the Calibrate menu.
+
+Nothing reaches the live calibration until you press on the review screen. Stored points are kept either way.
+
+### Holding out of any batch screen
+
+Hold returns you to the Calibrate menu from any batch screen. Points already stored in that run are kept.
+
+---
+
+## Single-probe calibration
+
+From **Settings > Calibrate Probes**, select one probe and press. The flow is ice, then boil, then a result screen. Press to save, or hold to cancel. The settling rules are the same as the batch.
+
+---
+
+## Resetting
+
+- **Double-press a probe** in the Calibrate menu. Its gain and offset return to 1.0 and 0.0, and its stored ice and boil points are deleted.
+- **Double-press All probes.** The same reset applies to all four probes.
+
+Use reset when a probe is replaced, or when you want to start a probe again from the factory curve.
 
 ---
 
 ## Reference voltage (rail)
 
-The Steinhart-Hart calculation needs the voltage that feeds the thermistor divider. The divider is biased from the +5 V rail, so the rail value goes into every temperature calculation.
+The thermistor dividers are biased from the +5 V rail, so the rail voltage enters every temperature calculation. The firmware reads the rail from the INA226, which sits on the load side of the shunt and so follows the rail that feeds the thermistors.
 
-The rail is not 5.00 V. On my board it measured 5.09 V with a multimeter, and the power bank output will move with load and charge state.
+`calShow` shows two values:
 
-This matters most at the cold end. Near freezing 32 °F (0 °C), each millivolt of rail error moves the reading by about 0.2 °F. A rail that is 0.09 V high put the ice point about 20 °F out. The probe was fine. The reference was wrong.
+```
+RAIL  = 5.0800 V used   stored = 5.0000 V
+```
 
-:warning: For now, the voltage rail is set by hand:
-
-````
-railV 5.09
-````
-
-Range is 4.5 to 5.5 V. The value is stored in NVS.
-
-The plan is to replace the typed value with the INA226 bus voltage reading. The INA226 sits on the load side of the shunt, so it reads the same rail that feeds the thermistors.
+- **used:** the live INA226 reading. The temperature calculations use this.
+- **stored:** the fallback set with `railV`. It is used only when the live reading is not available.
 
 ---
 
-## Calibrated Equipment Needed
+## Serial commands
 
-- Crushed ice and water, for the ice point
-- Boiling water, for the boil point. Stovetop is fine
-- A reference thermometer. I use a ThermoPro TP19W which is rated ±0.9 °F from 32 to 212 °F
-- A multimeter for checking the rail. I use an Bryson EEVBlog BM235 which is ±(0.3% + 2 digits) on DC volts, which is about ±17 mV at 5 V
-- Container for the ice bath and a pot for the boil
-- Probe tags, one per probe, labelled to match the jack (probe tag 3D print files [here](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/zip_probe_labels/zip-probe_label-v2-w12-30x35(4%20labels).3mf)
-
----
-
-## Procedure: On cloudSmoker2 Device
-
-This is the normal method and done on the **cloudSmoker2** device using the user interface. Everything is done with the encoder and button, before a cook starts.
-
-Calibration is reached from the launch pad, through _**settings**_. Once a cook has started, settings are locked and cannot be changed.
-
-1. Go to **Settings > Calibrate**.
-2. Pick the probe (PIT, MEAT1, MEAT2 or MEAT3). Ensure the probe label and jack label match.
-3) A single press starts its calibration. A double press resets that probe to gain 1.0 and offset 0.0.
-
-### Step 1: ice point
-
-1. Make the ice bath. Use plenty of ice (preferably crushed), and stir it to a slush. A watery bath can sit at 33 °F, so keep ice in it until the reference reads as close to 32 °F as you can get.  The ice bath will not warm until all ice is melted.
-2. Put the probe in, clear of the container walls.
-3. Press once to start calibration wizard.
-4. The screen shows **Settling...** with a live reading. A reading is taken about once a second.
-5. The capture accepts when the last 10 readings span less than 0.5 °F. The screen then shows **Captured** with the value.
-6. Press to continue. Hold Press to cancel - it will take you back to the Settings menu.
-
-If a stable reading cannot be obtained, the capture times out after two minutes and shows **Timed out**. If the probe is unplugged, the screen shows **Check probe**.
-
-### Step 2: boil reference
-
-The reference is the temperature the water actually boils at, read from the reference thermometer.  This is important as altitude affects the boiling temperature so specifying the boil temp corrects for altitude.
-
-1. Bring water to a steady slow rolling boil on a stove top.  The boiling temperature will be steady as long as the water stays boiling.
-2. Using your reference thermometer, measure the boiling temperature away from the pot sides.  
-3. Set the encoder to the measured reference temperature reading of the boiling water. The permitted encoder boiling temp ranges is from 185 to 215 °F and stops at both ends, with no wrap.
-2. Press to set the reference.
-
-At sea level the boil is 212 °F. It drops by roughly 1.8 °F for every 1,000 ft (300 m) of elevation, so the reference has to be entered, not assumed.
-
-### Step 3: boil point
-
-1. Bring the water to a rolling boil on the stovetop. Use plain tap water. Salt raises the boiling point slightly.
-2. Put the probe in the boil, clear of the pot walls and the bottom.
-3. The same settling test runs. The screen shows **Captured** when it's done or "--- timed-out" if a stable measurement cannot be obtained.
-4. The capture accepts when the last 10 readings span less than 0.5 °F. The screen then shows **Captured** with the value.
-5. Press to continue, or hold to cancel.
-
-### Step 4: result
-
-The result screen shows the gain and offset calculated from the two captures, with the probe name.
-
-- **Press** to save.
-- **Hold** to cancel without saving anything.
-
-If the two captures are less than 100 °F apart, the screen shows **Readings too close** and nothing can be saved.
-
----
-
-## Alternative Procedure: Using serial terminal for the command list. 
-
-The terminal echoes commands that you type.
+The serial terminal works over USB and BLE. It echoes what you type.
 
 | Command | Action |
 |---|---|
-| `calShow` | Show the rail voltage and the gain and offset for all probes |
-| `calReset` | Return all probes to gain 1.0 and offset 0.0 |
-| `cal <probe> <gain> <offset>` | Save one probe, e.g. `cal MEAT1 1.0526 -5.47` |
-| `railV <volts>` | Set the measured rail, e.g. `railV 5.09` |
 | `help` | Show the command list |
+| `calShow` | Show the live rail, the stored fallback, and each probe's gain and offset |
+| `calPoints` | Show each probe's stored ice and boil points |
+| `calLog on [probe]` | Print one line per second for the named probe, or all probes if none is named |
+| `calLog off` | Stop logging |
+| `calLog status` | Show which probes are logging |
+| `calReset [probe]` | Reset one probe, or all probes if none is named |
+| `cal <probe> <gain> <offset>` | Set one probe directly, e.g. `cal MEAT1 1.0526 -5.47` |
+| `railV <volts>` | Set the fallback rail voltage, e.g. `railV 5.09` |
 
-Commands are case-sensitive, except the probe name.
+`calLog` is off at every boot. Each line looks like this:
 
----
+```
+CAL MEAT1 vadc=1.47661 rail=5.0925 tempF=206.00 cal=210.1 t=1234567
+```
 
-## Coefficient calculation
+- `tempF` is the factory-curve reading.
+- `cal` is the calibrated value, the same value the display shows.
 
-Let `M1` be the probe's reading in the ice, and `M2` its reading in the boil, both in °F. Let `T2` be the boil reference from the reference thermometer.
-
-````
-gain   = (T2 - 32) / (M2 - M1)
-offset = 32 - gain x M1
-````
-
-Worked example. Ice reads 35.6 °F, boil reads 206.6 °F, and the reference reads 212 °F:
-
-````
-gain   = (212 - 32) / (206.6 - 35.6) = 180 / 171 = 1.0526
-offset = 32 - 1.0526 x 35.6 = -5.47
-````
-
-Enter it with:
-
-````
-cal MEAT1 1.0526 -5.47
-````
+Probe names are not case-sensitive. Other command words are.
 
 ---
 
 ## Probe identification
 
-The firmware cannot tell one thermistor from another. It only sees the jack.
+The firmware cannot tell one thermistor from another. It only sees the jack, so calibration is stored against the jack name:
 
-Each probe has a tag, and each jack has a label:
-
-| Jack | Label | Probe |
+| Jack | Name | Probe |
 |---|---|---|
 | 1 | PIT | Pit probe |
 | 2 | MEAT1 | Meat probe 1 |
 | 3 | MEAT2 | Meat probe 2 |
 | 4 | MEAT3 | Meat probe 3 |
 
-:warning: Jack names on 3D printed enclosure to be updated to read P, M1, M2, & M3.  (:TODO: not yet done!)
-
-Calibration is saved against the probe's name, which is set by its jack. Put the probe with the matching tag in the matching jack, every time. If probes are swapped, the calibration follows the jack, so recalibrate.
+If probes are swapped between jacks, the calibration follows the jack, so recalibrate after any swap. Probe tag 3D print files are in `Enclosure/print_files/zip_probe_labels`.
 
 ---
 
-## Ice and boil notes
+## Checking a calibration
 
-- **Ice.** An ice bath holds at 32 °F (0 °C) only while ice is present. Once it's mostly water it drifts up. Top up the ice before you capture.
-- **Boil.** Water boils at 212 °F (100 °C) only at sea level. The boiling reference temperature must be measured with an accurate reference thermometer, so altitude is handled automatically.
-- **Probe depth.** Put the tip fully in, and keep the plug and jack dry.
-- **Connections.** Check the plug is fully home. A plug that is partly seated can drift in resistance, and the settling test will refuse a capture when it does.
+1. **Saved values.** Run `calShow` and compare the gain and offset with the review screen. `calShow` shows more decimal places, so boundary values are easier to confirm there.
+2. **Points kept.** Run `calPoints`. Each probe should have an ice line and a boil line.
+3. **Reboot.** Unplug the power bank, reconnect, and run `calShow`. The values should be unchanged.
+4. **Live reading.** Put a probe and the reference thermometer in the same hot spot. The display should agree within 1 to 2 F. `calLog on <probe>` shows the displayed value in the `cal=` column.
+
+A probe that agrees in ice can still disagree in the boil. Check the boil against the reference as well.
 
 ---
 
-## Checks and expected results
+## Troubleshooting
 
-Before you trust a calibration:
-
-1. **Rail.** `calShow` shows the rail you entered. Check it against the multimeter at the TP5 test point.
-2. **Ice.** After calibration, the probe should read about 32 °F in the ice, within about 1 °F of the reference thermometer.
-3. **Boil.** After calibration, the probe should read the boil reference, within about 1 °F.
-4. **Other probes.** Put all four probes in the same bath. They should agree within about 1 °F. Differences are what the per-probe factors correct.
-
-If one probe differs from the others by more than a degree or two, check the jack and the plug before you recalibrate.
+- **Ice point refused.** The bath is outside 28 to 36 F. Make fresh slurry, stir it, and wait two minutes before starting.
+- **Boil point refused.** Check the reference first, then the probe position, then the boil itself. The probe must be fully in a rolling boil, clear of the sides and bottom.
+- **Reading jumps during capture.** Check the plug is fully seated. A partly seated plug drifts in resistance. Run `calLog on <probe>` and watch `vadc`. A sudden change shows the fault.
+- **Probe reads low in the boil but correctly in ice.** This is the pattern a gain correction fixes. Older probes can drift this way with thermal use. If one probe is far from the others, check its plug and cable before recalibrating.
+- **Stored points look wrong.** Run `calPoints`. Reset the probe to clear its points, then run the batch again.
 
 ---
 
 ## Accuracy
 
-| Condition | Typical accuracy |
+| Condition | Typical result |
 |---|---|
-| Uncalibrated | ±1 to 3 °C |
-| After calibration | Target ±0.5 °F, limited by the reference |
+| Uncalibrated | Several degrees, depending on the probe |
+| Calibrated | Within about 1 F of the reference at ice and boil |
 
-The calibration can only be as good as the reference used to make it. The ThermoPro TP19W is ±0.9 °F from 32 to 212 °F, so expect the result to be within about that of the reference.
+A calibration can only be as good as the reference used to make it. Cooking tolerance is 2 to 5 F, and brisket done-ness is judged by feel, which varies by about 10 F between cuts. A result within 1 to 2 F is good enough for cooking.
 
-The rail reference is the other limit. Once the INA226 reading replaces the typed rail, the rail error should drop to a few millivolts, which is well inside the reference error.
+Stored points are measured against the factory curve. If a future firmware changes that curve, recapture the probe calibration points.
 
 ---
 
-## Next Steps
-:construction: 
-- Save path tested end to end
-- INA226 bus voltage replaces the typed rail value
-- Boil point confirmed against the reference at altitude
-- Start-up guide, as a simple step-by-step flow
-````
-````
+## Notes
+
+- **No boot prompt.** Stored points do not change any live reading until you save a calibration on the review screen, so there is no decision to make at boot.
+- **Ice is optional.** Without ice, the boil gives an offset with gain 1.0. That corrects a simple offset, but not a change in curve shape. Most cooking happens between 150 and 250 F, and the boil point covers most of that range.
+- **Periodic boil check.** Repeat the boil stage every few cooks to correct for probe drift, especially for older probes. A batch takes a few minutes.
