@@ -1,8 +1,8 @@
 # cloudSmoker2: Start-Up Guide
 
-This page takes you from first power-on to a calibrated set of probes. Do the calibration before a cook, as calibration settings cannot be altered during a cook.
+This guide takes you from first power-on to a calibrated set of probes. Do the calibration before a cook, because calibration settings cannot be changed during a cook.
 
-Note that, once accepted, ice and boiling points are captured and persistently stored where, in the event the calibration process is interrupted, you will not loose your work.
+Each ice and boil point is saved as soon as it is captured, so an interrupted calibration keeps the points already captured.
 
 ---
 
@@ -11,7 +11,7 @@ Note that, once accepted, ice and boiling points are captured and persistently s
 You will need:
 
 - A slurry of crushed ice and water, stirred and topped up with ice
-- A medium to large pot of water on a steady rolling boil (wait until you complete the ice stage to start the boil)
+- A medium to large pot of water on a steady rolling boil. Start the boil only after the ice stage is complete.
 - A reference thermometer (ThermaPro or similar)
 - All four probes, each in its tagged jack
 
@@ -19,26 +19,27 @@ You will need:
 
 ## 1. Power on
 
-1. Connect the power bank to cloudSmoker's USB-C port. 
-2. Wait for the splash screen, followed by the launch pad.  Turn encoder, then double press to enter **Settings**.
- 
+1. Connect the power bank to cloudSmoker's USB-C port.
+2. Wait for the splash screen, then the launch pad.
+3. Turn the encoder, then double-press to enter **Settings**.
+
 ---
 
 ## 2. Start batch calibration
 
-1. Go to **Settings > Calibrate Probes > All probes**.  This will batch calibrate all inserted probes.
-2. Note that calibration can be aborted at any time by a hold press which will take you back to the calibration start.
+1. Go to **Settings > Calibrate Probes > All probes**. This calibrates all inserted probes.
+2. You can abort at any time with a hold press. This returns you to the Calibrate menu.
 
 ---
 
 ## 3. Ice stage
 
 1. Put all four probes in the slurry, clear of the sides and bottom.
-2. Confirm ice bath temperature is a stable ~32 degF with your reference thermometer.
-3. Press to start calibration.
-4. Wait for the probes to settle; note the wizard will time out (abort) in two minutes if temperatures do not stabilise.
-5. Watch each line change on screen from `settling` to `stored` as a stable temperature point is captured.
-6. If a probe shows `refused`, read the reason on its line. Make fresh slurry and start again if the bath is too warm.
+2. Confirm the slurry reads a stable 32 °F on your reference thermometer.
+3. The ice stage starts as soon as you select All probes. No press is needed.
+4. Wait for the probes to settle. The stage has no timeout, so it runs until each probe is stored or refused.
+5. Watch each line change from `settling` to `stored` as a stable reading is captured.
+6. If a probe shows `refused`, the reading on its line shows why. A reading above 36 °F means the slurry is too warm. Make fresh slurry and run the batch again.
 7. Press **Press to skip** once every plugged-in probe is stored or refused.
 
 ---
@@ -47,10 +48,10 @@ You will need:
 
 1. The screen shows **BOIL REFERENCE** and a temperature.
 2. Read the boiling temperature on your reference thermometer, in the middle of the pot.
-3. Turn the encoder to that reading. The range is 185 to 215 F, and it stops at each end.  
+3. Turn the encoder to that reading. The range is 185 to 215 °F, and it stops at each end.
 4. Press to set the reference and start the boil stage.
 
-At sea level the boil is 212 F. Check online for the estimated boiling temperature at your elevation.
+At sea level water boils at 212 °F. Look up the boiling temperature for your elevation.
 
 ---
 
@@ -58,7 +59,8 @@ At sea level the boil is 212 F. Check online for the estimated boiling temperatu
 
 1. Hold all four probes in the rolling boil, clear of the sides and bottom.
 2. Wait until each line shows `stored`.
-3. If a probe shows `refused`, check the reference, then the probe's position, then repeat the boil.
+3. If a probe shows `refused`, check the reference, then the probe's position, then run the batch again. To redo only the boil, press skip at the ice stage. Probes already stored keep their earlier ice points.
+4. Press **Press: skip unfinished** to end the stage early. Probes not yet settled are skipped.
 
 ---
 
@@ -72,27 +74,28 @@ At sea level the boil is 212 F. Check online for the estimated boiling temperatu
 
 ## Routine checks
 
-- **Before each cook:** no calibration needed. The saved values persist.
-- **Every few cooks:** repeat the boil stage for each probe, and compare with the reference.
-- **After replacing a probe:** double-press that probe in the menu to clear (reset) the old calibration factors, then run the batch again.
-
-
-## Optional / Advanced
-
-cloudSmoker2 features advanced logging and command capabilities over a connected serial terminal.  
-
-To access the serial monitor features, cloudSmoker2 must either be (a) connected through the USB-C to a laptop with a serial terminal (I use VS-Code), or 2) Paired to BLE Serial app on your mobile device over Bluetooth.  Go to Settings > BLE Serial > On; also take note of the four digit pairing code on this screen
-
-Once you have a connected Serial Monitor, type `help` to get a list of available commands.
-
-Troubleshooting
-  * Run `calShow` over the serial terminal to see calibration factors. 
-     *  The **used** voltage value should be close to 5.0 to 5.1 V.  Used is generally measured by INA226 while stored is a system approximation.
-     *  The gain and offset should match the review screen.
-  * Power cycle the device: Unplug the power bank, reconnect, and run `calShow` again. The values should be unchanged.
-  * Run `calLog on`: this will log measurements to the monitor 
-       * Put one probe and the reference thermometer in the same hot spot. They should agree within 1 to 2 F.
-
-For further troubleshooting, see the troubleshooting section of the calibration guide.
+- **Before each cook:** no calibration is needed. Saved values persist.
+- **Every few cooks:** repeat the boil stage for each probe, and compare with the reference thermometer.
+- **After replacing a probe:** double-press that probe in the menu to clear its old calibration, then run the batch again.
 
 ---
+
+## Optional: serial terminal and advanced logging
+
+cloudSmoker2 provides logging and commands over a serial connection. Connect in either of these ways:
+
+- **USB-C to a laptop** with a serial terminal, such as the VS Code serial monitor.
+- **Bluetooth to a BLE serial app** on your phone. Go to **Settings > BLE Serial > On**. Note the six-digit pairing code shown on that screen.
+
+Once connected, type `help` for the list of commands.
+
+## Troubleshooting
+
+- **Check calibration values.** Run `calShow` over the serial terminal.
+  - **used** is the live rail reading from the INA226. It should be close to 5.0 to 5.1 V.
+  - **stored** is the fallback rail value. It is an approximation used only when the live reading is unavailable.
+  - Gain and offset should match the review screen.
+- **Check persistence.** Unplug the power bank, reconnect, and run `calShow` again. The values should be unchanged.
+- **Check live readings.** Run `calLog on` to print readings once a second. Put one probe and the reference thermometer in the same hot spot. They should agree within 1 to 2 °F.
+
+For more detail, see the probe calibration guide.
