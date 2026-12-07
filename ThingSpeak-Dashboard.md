@@ -81,11 +81,11 @@ channelID = 0;            % replace with your channel ID (a number)
 readKey = 'YOUR_READ_KEY';  % replace with your Read API Key
 
 % Configuration
-historyHours = 24;
-gapMinutes = 5;
+historyHours = 24;   % how far back to look
+sessionHours = 3;    % gap longer than this = a new cook: plot from here on
+padMinutes   = 2;    % space either side of the data on the time axis
 
-% Retrieve last 24 hours of data
-endTime = datetime('now');
+endTime   = datetime('now');
 startTime = endTime - hours(historyHours);
 
 [data, t] = thingSpeakRead(channelID, ...
@@ -93,42 +93,56 @@ startTime = endTime - hours(historyHours);
     'DateRange', [startTime endTime], ...
     'ReadKey', readKey);
 
-% Check for available data
-if isempty(data)
-    disp('No data available in the last 24 hours.');
+% Keep only rows with at least one meat probe reading. The target field is
+% not counted, so a row with only a target value is not treated as cook data.
+hasMeat = ~all(isnan(data(:, [1 3 4])), 2);
+data = data(hasMeat, :);
+t = t(hasMeat);
+
+if isempty(t)
+    disp('No meat data in the last 24 hours.');
     return;
 end
 
-% Find the latest continuous session
-gaps = minutes(diff(t));
-lastGap = find(gaps > gapMinutes, 1, 'last');
+% Put samples in time order
+[t, order] = sort(t);
+data = data(order, :);
 
-if ~isempty(lastGap)
-    data = data(lastGap+1:end, :);
-    t = t(lastGap+1:end);
-end
+% Keep only the latest session (data since the last long gap)
+gapMin = minutes(diff(t));
+sessionStart = [true; gapMin > sessionHours * 60];
+sessionId = cumsum(sessionStart);
+inSession = sessionId == sessionId(end);
+data = data(inSession, :);
+t = t(inSession);
 
-% Plot meat temperatures with stronger colours and thicker lines
+meat1  = data(:,1);
+target = data(:,2);
+meat2  = data(:,3);
+meat3  = data(:,4);
 
 figure;
 hold on
 
-plot(t, data(:,1), 'Color', [0.0 0.35 1.0], 'LineWidth', 2.5);
-plot(t, data(:,3), 'Color', [1.0 0.4 0.0], 'LineWidth', 2.5);
-plot(t, data(:,4), 'Color', [0.0 0.6 0.2], 'LineWidth', 2.5);
-plot(t, data(:,2), '--', 'Color', [0.9 0.0 0.0], 'LineWidth', 2.5);
+plot(t, meat1,  'Color', [0.0 0.35 1.0], 'LineWidth', 2.5);
+plot(t, meat2,  'Color', [1.0 0.4 0.0],  'LineWidth', 2.5);
+plot(t, meat3,  'Color', [0.0 0.6 0.2],  'LineWidth', 2.5);
+plot(t, target, '--', 'Color', [0.9 0.0 0.0], 'LineWidth', 2.5);
 
 hold off
 
-legend('MEAT1', 'MEAT2', 'MEAT3', 'MEAT1 target', ...
-    'Location', 'best');
+% Axis limits from the data only
+allY = [meat1; meat2; meat3; target];
+allY = allY(~isnan(allY));
+ylim([min(allY) - 5, max(allY) + 5]);
+xlim([t(1) - minutes(padMinutes), t(end) + minutes(padMinutes)]);
 
-title('Meat temperatures (F)');
+legend('MEAT1', 'MEAT2', 'MEAT3', 'MEAT1 target', 'Location', 'best');
+
+title(sprintf('Meat temperatures (F), cook since %s', datestr(t(1), 'HH:MM dd-mmm')));
 ylabel('Temperature (F)');
 xlabel('Time');
 grid on;
-
-xlim([t(1) endTime]);
 ```
 
 ### PIT temperature vs target range
