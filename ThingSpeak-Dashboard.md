@@ -246,3 +246,7 @@ grid on;
 - If the numeric displays stay empty, check the Write API Key in the setup portal, and that the device is connected to Wi-Fi.
 - If a MATLAB chart says `No meat data` or `No PIT data`, either no readings have arrived in the last 24 hours, or the channel ID or Read API Key is wrong.
 - A long straight line across a gap in the chart is expected. It means the device was offline and the chart is bridging the gap.
+
+![cloudSmoker2 ThingSpeak Dashboard](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/cloudSmoker2_ThingSpeak_dashboard-layout.png)
+
+
