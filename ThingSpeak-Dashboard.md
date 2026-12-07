@@ -154,11 +154,11 @@ channelID = 0;              % replace with your channel ID (a number)
 readKey   = 'YOUR_READ_KEY'; % replace with your Read API Key
 
 % Configuration
-historyHours = 24;
-gapMinutes = 5;
+historyHours = 24;   % how far back to look
+sessionHours = 3;    % gap longer than this = a new cook: plot from here on
+padMinutes   = 2;    % space either side of the data on the time axis
 
-% Retrieve last 24 hours of data
-endTime = datetime('now');
+endTime   = datetime('now');
 startTime = endTime - hours(historyHours);
 
 [data, t] = thingSpeakRead(channelID, ...
@@ -166,20 +166,27 @@ startTime = endTime - hours(historyHours);
     'DateRange', [startTime endTime], ...
     'ReadKey', readKey);
 
-% Check for available data
-if isempty(data)
-    disp('No data available in the last 24 hours.');
+% Keep only rows with a PIT reading. Rows with blank PIT are not cook data.
+hasPit = ~isnan(data(:,1));
+data = data(hasPit, :);
+t = t(hasPit);
+
+if isempty(t)
+    disp('No PIT data in the last 24 hours.');
     return;
 end
 
-% Find the latest continuous session
-gaps = minutes(diff(t));
-lastGap = find(gaps > gapMinutes, 1, 'last');
+% Put samples in time order
+[t, order] = sort(t);
+data = data(order, :);
 
-if ~isempty(lastGap)
-    data = data(lastGap+1:end, :);
-    t = t(lastGap+1:end);
-end
+% Keep only the latest session (data since the last long gap)
+gapMin = minutes(diff(t));
+sessionStart = [true; gapMin > sessionHours * 60];
+sessionId = cumsum(sessionStart);
+inSession = sessionId == sessionId(end);
+data = data(inSession, :);
+t = t(inSession);
 
 pit  = data(:,1);
 pmin = data(:,2);
@@ -188,7 +195,7 @@ pmax = data(:,3);
 figure;
 hold on
 
-% Shaded acceptable band, only where both limits exist
+% Acceptable band, drawn behind the lines. Only where both limits exist.
 ok = ~isnan(pmin) & ~isnan(pmax);
 hasBand = any(ok);
 if hasBand
@@ -197,27 +204,31 @@ if hasBand
                  [1 0.97 0.75], 'EdgeColor', 'none');
 end
 
-% Max limit as a dashed line
+% Max limit as a dashed line, and PIT on top. Each is a single line across the
+% whole session, so a dropout is bridged by a straight line between the last
+% and next readings.
 hMax = plot(t, pmax, '--', 'Color', [0.45 0.45 0.45], 'LineWidth', 1);
-
-% Live PIT temperature on top
 hPit = plot(t, pit, 'Color', [0 0.45 1], 'LineWidth', 2.5);
 
 hold off
 
-% Legend, with the band included only when it was drawn
+% Axis limits from the data only
+allY = [pit; pmin; pmax];
+allY = allY(~isnan(allY));
+ylim([min(allY) - 5, max(allY) + 5]);
+xlim([t(1) - minutes(padMinutes), t(end) + minutes(padMinutes)]);
+
+% Legend
 if hasBand
     legend([hBand hMax hPit], {'Acceptable range', 'Max', 'PIT'}, 'Location', 'best');
 else
     legend([hMax hPit], {'Max', 'PIT'}, 'Location', 'best');
 end
 
-title('PIT temperature (F)');
+title(sprintf('PIT temperature (F), cook since %s', datestr(t(1), 'HH:MM dd-mmm')));
 ylabel('Temperature (F)');
 xlabel('Time');
 grid on;
-
-xlim([t(1) endTime]);
 ```
 
 ## 6. Check it works
