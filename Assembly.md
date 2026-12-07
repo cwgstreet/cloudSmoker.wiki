@@ -52,7 +52,7 @@ Take the RP-SMA antenna cable and remove nut, lock washer and tooth lock washer 
 ## 5. Solder JST-XH headers onto PCB
 Take PCB and six female JST-XH connectors (specified in table below) and insert them into their corresponding holes on the top component side of the PCB and solder them into place.  
 
-:warning: The JST-XH female connectors are keyed (can only be inserted one way) - ensure that the key slots face towards the centre of the PCB not towards the edges.  The component should align with the silkscreen landing marking.
+:warning: The JST-XH female connectors are keyed (can only be inserted one way) - ensure that the key slots face towards the centre of the PCB not towards the edges.  The fitted component should align with the rectangular silkscreen landing marking.
 
 Starting from the base of the PCB and working clockwise:
 
@@ -64,6 +64,8 @@ Starting from the base of the PCB and working clockwise:
 |  J3  |4-pin female JST-XH | SPI Display |
 |  J6  |4-pin female JST-XH  | SPI Display|
 |  J1  |4-pin female JST-XH  | UART (unused) |
+
+<br>
 
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_solder_prep.jpg)
 ![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/PCB_solder.jpg)
@@ -81,15 +83,18 @@ Then take a small zip tie and thread it from the bottom of the PCB up into one o
 
 ## 7. Prepare Probe Jacks
 
-Clearance is minimal between the PCB edge and the probe jacks so it is best if the jacks are wired up and installed first into the base enclosure before the PCB is mounted on the standoffs.   I strongly recommend using an extremely pliable silicon coated wire for the cloudSmoker2 connections. I originally tried to use my usual Adafruit PVC Coated multi strand 22AWG wire and found it was far too stiff for the tight bends required to fit in the cloudSmoker2 enclosure.  I switched to this wire and it worked fantastic:  [BNTECHGO 24 AWG Silicone Wire Kit 10 Color Each 10ft Stranded Tinned Copper](https://www.amazon.com.au/dp/B01LY9OC10?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1). This wire features 40 strands of 0.08mm tinned copper with a 1.7mm outer diameter
+Clearance is minimal between the PCB edge and the probe jacks so it is best if the jacks are wired up and installed first into the base enclosure before the PCB is mounted on the standoffs.   I strongly recommend using an extremely pliable silicon coated wire for the cloudSmoker2 connections. I originally tried to use my usual Adafruit PVC Coated multi strand 22AWG wire and found it was far too stiff for the tight bends required to fit in the cloudSmoker2 enclosure.  I switched to this wire and it worked fantastic:  [BNTECHGO 24 AWG Silicone Wire Kit 10 Color Each 10ft Stranded Tinned Copper](https://www.amazon.com.au/dp/B01LY9OC10?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1). This **silicon coated** wire features 40 strands of 0.08mm tinned copper with a 1.7mm outer diameter
 
-:warning:  The silicon wire sheath is typically thicker than standard PVC coated wire so I strongly recommend going down to 24 AWG wire gauge size so that the silicon wire will still fit well in the JST-XH and Dupont crimps as they're sized, not by the metal wire, but by the _insulation OD_ and the _conductor cross-section_ that fits in the crimp barrel wings.  The BNTECHGO 24 AWG 1.7mm OD is about as large as you would want for JST-XH crimps and its 3A current capacity is has than adequate for the cloudSmoker2 device.
+:warning:  The silicon wire sheath is typically thicker than standard PVC wire coatings so I highly recommend going down to 24 AWG wire gauge size so that the silicon wire will still fit well in the JST-XH and Dupont crimps, as they're sized, not by the metal wire, but by the _insulation OD_ and the _conductor cross-section_ that fits in the crimp barrel wings.  The BNTECHGO 24 AWG 1.7mm OD is about as large as you would want for JST-XH crimps while its 3A current capacity is more than adequate for the cloudSmoker2 device.
 
+
+### 7a. Solder Wires to Probe Jack
 The Same Sky MJ1-2502 jack has a normally closed Single Pole Single Throw (NC SPST) switch that handles both signal routing and plug detection.  The jack has three terminals - refer to diagram below.  Terminal 1 (Sleeve) and 3 (Tip Switch) are wired to ground and Terminal 3 (Tip) is wired to the thermistor probe signal.  So when no probe plug is inserted, the centre terminal 2 (Tip) is shorted to Terminal 3 (Tip Switch). Inserting a plug breaks this short and causes the switch to read the Terminal 2 thermistor signal.
 
 To complicate things, I saved space on the PCB JST-XH thermistor connector by only routing ground and signal (two pins).  Therefore you will need to actively short Terminal 1 to Terminal 3 by soldering a short bridge wire between these pins.
 
-### 7a. Solder Wires to Probe Jack
+![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Same_Sky_Probe_Jack.jpg)
+
 Familiarise yourself with the required jack orientation - it will only fit one way.  Looking from the bottom of the cloudSmoker2 enclosure, the jack body will be horizontal with the terminals facing left.  The jacks fit into the sleeve hole and seat into a small rectangular recess in the enclosure wall.  Test fit each jack before proceeding further.  
 
 For **each** of the four jacks:
