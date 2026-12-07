@@ -79,4 +79,170 @@ The device can lose its connection during a cook, for example when a power bank 
 - **Short outages.** A gap of minutes is bridged by a straight line between the last reading and the next one. The chart does not shade or mark the outage, so a long outage appears as a steep slope.
 - **Blank rows.** Rows with no probe reading are ignored. Blank rows are not treated as cook data, so they don't move the start of the chart.
 - **Unplugged probes.** A probe with no readings draws no line, but its name still appears in the legend.
-- **Target line.** The MEAT1 target is
+- **Target line.** The MEAT1 target is taken from the same rows as the probe readings, so it starts and stops with the cook.
+
+### Meat temperature plot
+
+```matlab
+% cloudSmoker2: Meat temperature visualisation
+
+channelID = 0;              % replace with your channel ID (a number)
+readKey   = 'YOUR_READ_KEY'; % replace with your Read API Key
+
+% Configuration
+historyHours = 24;   % how far back to look
+sessionHours = 3;    % gap longer than this = a new cook: plot from here on
+padMinutes   = 2;    % space either side of the data on the time axis
+
+endTime   = datetime('now');
+startTime = endTime - hours(historyHours);
+
+[data, t] = thingSpeakRead(channelID, ...
+    'Fields', [1 2 3 4], ...
+    'DateRange', [startTime endTime], ...
+    'ReadKey', readKey);
+
+% Keep only rows with at least one meat probe reading. The target field is
+% not counted, so a row with only a target value is not treated as cook data.
+hasMeat = ~all(isnan(data(:, [1 3 4])), 2);
+data = data(hasMeat, :);
+t = t(hasMeat);
+
+if isempty(t)
+    disp('No meat data in the last 24 hours.');
+    return;
+end
+
+% Put samples in time order
+[t, order] = sort(t);
+data = data(order, :);
+
+% Keep only the latest session (data since the last long gap)
+gapMin = minutes(diff(t));
+sessionStart = [true; gapMin > sessionHours * 60];
+sessionId = cumsum(sessionStart);
+inSession = sessionId == sessionId(end);
+data = data(inSession, :);
+t = t(inSession);
+
+meat1  = data(:,1);
+target = data(:,2);
+meat2  = data(:,3);
+meat3  = data(:,4);
+
+figure;
+hold on
+
+plot(t, meat1,  'Color', [0.0 0.35 1.0], 'LineWidth', 2.5);
+plot(t, meat2,  'Color', [1.0 0.4 0.0],  'LineWidth', 2.5);
+plot(t, meat3,  'Color', [0.0 0.6 0.2],  'LineWidth', 2.5);
+plot(t, target, '--', 'Color', [0.9 0.0 0.0], 'LineWidth', 2.5);
+
+hold off
+
+% Axis limits from the data only
+allY = [meat1; meat2; meat3; target];
+allY = allY(~isnan(allY));
+ylim([min(allY) - 5, max(allY) + 5]);
+xlim([t(1) - minutes(padMinutes), t(end) + minutes(padMinutes)]);
+
+legend('MEAT1', 'MEAT2', 'MEAT3', 'MEAT1 target', 'Location', 'best');
+
+title(sprintf('Meat temperatures (F), cook since %s', datestr(t(1), 'HH:MM dd-mmm')));
+ylabel('Temperature (F)');
+xlabel('Time');
+grid on;
+```
+
+### PIT temperature vs target range
+
+```matlab
+% cloudSmoker2: PIT temperature visualisation
+
+channelID = 0;              % replace with your channel ID (a number)
+readKey   = 'YOUR_READ_KEY'; % replace with your Read API Key
+
+% Configuration
+historyHours = 24;   % how far back to look
+sessionHours = 3;    % gap longer than this = a new cook: plot from here on
+padMinutes   = 2;    % space either side of the data on the time axis
+
+endTime   = datetime('now');
+startTime = endTime - hours(historyHours);
+
+[data, t] = thingSpeakRead(channelID, ...
+    'Fields', [5 6 7], ...
+    'DateRange', [startTime endTime], ...
+    'ReadKey', readKey);
+
+% Keep only rows with a PIT reading. Rows with blank PIT are not cook data.
+hasPit = ~isnan(data(:,1));
+data = data(hasPit, :);
+t = t(hasPit);
+
+if isempty(t)
+    disp('No PIT data in the last 24 hours.');
+    return;
+end
+
+% Put samples in time order
+[t, order] = sort(t);
+data = data(order, :);
+
+% Keep only the latest session (data since the last long gap)
+gapMin = minutes(diff(t));
+sessionStart = [true; gapMin > sessionHours * 60];
+sessionId = cumsum(sessionStart);
+inSession = sessionId == sessionId(end);
+data = data(inSession, :);
+t = t(inSession);
+
+pit  = data(:,1);
+pmin = data(:,2);
+pmax = data(:,3);
+
+figure;
+hold on
+
+% Acceptable band, drawn behind the lines. Only where both limits exist.
+ok = ~isnan(pmin) & ~isnan(pmax);
+hasBand = any(ok);
+if hasBand
+    hBand = fill([t(ok); flipud(t(ok))], ...
+                 [pmin(ok); flipud(pmax(ok))], ...
+                 [1 0.97 0.75], 'EdgeColor', 'none');
+end
+
+% Max limit as a dashed line, and PIT on top. Each is a single line across the
+% whole session, so a dropout is bridged by a straight line between the last
+% and next readings.
+hMax = plot(t, pmax, '--', 'Color', [0.45 0.45 0.45], 'LineWidth', 1);
+hPit = plot(t, pit, 'Color', [0 0.45 1], 'LineWidth', 2.5);
+
+hold off
+
+% Axis limits from the data only
+allY = [pit; pmin; pmax];
+allY = allY(~isnan(allY));
+ylim([min(allY) - 5, max(allY) + 5]);
+xlim([t(1) - minutes(padMinutes), t(end) + minutes(padMinutes)]);
+
+% Legend
+if hasBand
+    legend([hBand hMax hPit], {'Acceptable range', 'Max', 'PIT'}, 'Location', 'best');
+else
+    legend([hMax hPit], {'Max', 'PIT'}, 'Location', 'best');
+end
+
+title(sprintf('PIT temperature (F), cook since %s', datestr(t(1), 'HH:MM dd-mmm')));
+ylabel('Temperature (F)');
+xlabel('Time');
+grid on;
+```
+
+## 6. Check it works
+
+- Within about a minute of the device uploading, the numeric displays show the latest values. The device uploads every 60 seconds.
+- If the numeric displays stay empty, check the Write API Key in the setup portal, and that the device is connected to Wi-Fi.
+- If a MATLAB chart says `No meat data` or `No PIT data`, either no readings have arrived in the last 24 hours, or the channel ID or Read API Key is wrong.
+- A long straight line across a gap in the chart is expected. It means the device was offline and the chart is bridging the gap.
