@@ -104,8 +104,6 @@ For **each** of the four jacks:
   4) (optional but recommended) Using a multimeter in continuity mode, confirm that all three terminals and the sleeve on an unplugged jack are shorted and in continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted and the tip switch disconnects.
 
 ![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_jack_shorted_pair.jpg)
-![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/wiring_jacks_pair.jpg)
-
 
 ## 7b. Solder Wires to Probe Jack
 
@@ -129,9 +127,7 @@ For **each** of the four jacks:
     b) Repeat inserting the pins with the second female 4-pin keyed JST-XH connector, from left Meat2 and then Meat3 jacks.  Then seat the connector into the PCB male socket.
 
 ![wiring jacks](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/solder_wire_to_jacks_pair.jpg)
-
-
-
+![adding crimps to jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/wiring_jacks_pair.jpg)
 
 ## 8. Mount PCB to base enclosure
 Now that the limited clearance probe jacks are mounted and wired, we are in a position to mount the PCB to the standoffs. 
