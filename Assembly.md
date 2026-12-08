@@ -104,6 +104,7 @@ For **each** of the four jacks:
   4) (optional but recommended) Using a multimeter in continuity mode, confirm that all three terminals and the sleeve on an unplugged jack are shorted and in continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted and the tip switch disconnects.
 
 ![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_jack_shorted_pair.jpg)
+![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/wiring_jacks_pair.jpg)
 
 
 ## 7b. Solder Wires to Probe Jack
