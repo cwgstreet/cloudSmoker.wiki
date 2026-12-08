@@ -88,7 +88,7 @@ Clearance is minimal between the PCB edge and the probe jacks so it is best if t
 :warning:  The silicon wire sheath is typically thicker than standard PVC wire coatings so I highly recommend going down to 24 AWG wire gauge size so that the silicon wire will still fit well in the JST-XH and Dupont crimps, as they're sized, not by the metal wire, but by the _insulation OD_ and the _conductor cross-section_ that fits in the crimp barrel wings.  The BNTECHGO 24 AWG 1.7mm OD is about as large as you would want for JST-XH crimps while its 3A current capacity is more than adequate for the cloudSmoker2 device.
 
 
-### 7a. Solder Wires to Probe Jack
+### 7a. Short Probe Jack Terminals 1 & 3
 The Same Sky MJ1-2502 jack has a normally closed Single Pole Single Throw (NC SPST) switch that handles both signal routing and plug detection.  The jack has three terminals - refer to diagram below.  Terminal 1 (Sleeve) and 3 (Tip Switch) are wired to ground and Terminal 3 (Tip) is wired to the thermistor probe signal.  So when no probe plug is inserted, the centre terminal 2 (Tip) is shorted to Terminal 3 (Tip Switch). Inserting a plug breaks this short and causes the switch to read the Terminal 2 thermistor signal.
 
 To complicate things, I saved space on the PCB JST-XH thermistor connector by only routing ground and signal (two pins).  Therefore you will need to actively short Terminal 1 to Terminal 3 by soldering a short bridge wire between these pins.
@@ -99,11 +99,14 @@ Familiarise yourself with the required jack orientation - it will only fit one w
 
 For **each** of the four jacks:
   1) Choose a bright colour silicon wire and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
+
+## 7b. Solder Wires to Probe Jack
+
   2) Cut three sets of silicon wire, ide
 
 Tin each terminal with flux and your solder iron.  
 
-### 7b. Install JST-XH 4-pin female connectors (one connector per two jacks)
+### 7c. Crimp JST-XH pins and 4-pin female connectors (one connector per two jacks)
 
 ### 7c.  Mount jacks to base enclosure body
 
