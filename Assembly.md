@@ -95,14 +95,14 @@ First, familiarise yourself with the required jack orientation - it will only fi
 
 I saved space on the PCB JST-XH thermistor connector by only routing ground and signal (two pins) while the jack has three terminals.  This is not really an issue as Terminal 1 (Sleeve) and Terminal 3 (tip switch) are both connected to ground.  Therefore you will need to actively short Terminal 1 to Terminal 3 by soldering a short bridge wire between these terminals.
 
-![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_jack_shorted_pair.jpg)
-
-
 For **each** of the four jacks:
   1) Choose a bright colour silicon wire, I used yellow, and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
   2) Tin the wire ends and Terminals 1 & 3 with solder 
   3) Place the wire along the jack as close to the body as possible and then solder the wire between Terminals 1 and 3 as shown in the diagram and photo.  
-  4) (optional but recommended) Using a multimeter in continuity mode, all terminals and the sleeve in an unplugged jack will be shorted and show continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted.
+  4) (optional but recommended) Using a multimeter in continuity mode, ensure all terminals and the sleeve in an unplugged jack are shorted and in continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted.
+
+![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_jack_shorted_pair.jpg)
+
 
 ## 7b. Solder Wires to Probe Jack
 
