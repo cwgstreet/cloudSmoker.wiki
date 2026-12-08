@@ -127,7 +127,9 @@ For **each** of the four jacks:
     a) Take the first 4-pin connector which will connect the PIT and Meat1 jacks (left-most on PCB).  Align the connector so the keys face inwards to the pcb.  Take the black ground wire from the PIT (P) jack and insert the crimped pin into the left hin hole so that the pin barb faces towards you and towards the connector body catch opening.  Push it firmly in until it seats and the barb catches.  Then do similar with the coloured signal PIT jack pin.  Then the Meat1 black wire ground pin and finally the coloured signal wire pin.  Firmly push the JST connector into the socket on the PCB
     b) Repeat inserting the pins with the second female 4-pin keyed JST-XH connector, from left Meat2 and then Meat3 jacks.  Then seat the connector into the PCB male socket.
 
-:warning: add images
+![wiring jacks](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/solder_wire_to_jacks_pair.jpg)
+
+
 
 
 ## 8. Mount PCB to base enclosure
