@@ -91,18 +91,22 @@ Clearance is minimal between the PCB edge and the probe jacks so it is best if t
 ### 7a. Short Probe Jack Terminals 1 & 3
 The Same Sky MJ1-2502 jack has a normally closed Single Pole Single Throw (NC SPST) switch that handles both signal routing and plug detection.  The jack has three terminals - refer to diagram below.  Terminal 1 (Sleeve) and 3 (Tip Switch) are wired to ground and Terminal 3 (Tip) is wired to the thermistor probe signal.  So when no probe plug is inserted, the centre terminal 2 (Tip) is shorted to Terminal 3 (Tip Switch). Inserting a plug breaks this short and causes the switch to read the Terminal 2 thermistor signal.
 
-To complicate things, I saved space on the PCB JST-XH thermistor connector by only routing ground and signal (two pins).  Therefore you will need to actively short Terminal 1 to Terminal 3 by soldering a short bridge wire between these pins.
+First, familiarise yourself with the required jack orientation - it will only fit one way.  With the outer jack holes in the base enclosure facing you, the fitted jack body will be horizontal with the terminals facing left.  The jacks fit into the inside enclosure wall sleeve hole and will seat into a small rectangular recess in the enclosure wall.  Test fit each jack before proceeding further.  
 
-![Enclosure outside and inside views](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Same_Sky_Probe_Jack.jpg)
+I saved space on the PCB JST-XH thermistor connector by only routing ground and signal (two pins) while the jack has three terminals.  This is not really an issue as Terminal 1 (Sleeve) and Terminal 3 (tip switch) are both connected to ground.  Therefore you will need to actively short Terminal 1 to Terminal 3 by soldering a short bridge wire between these terminals.
 
-Familiarise yourself with the required jack orientation - it will only fit one way.  Looking from the bottom of the cloudSmoker2 enclosure, the jack body will be horizontal with the terminals facing left.  The jacks fit into the sleeve hole and seat into a small rectangular recess in the enclosure wall.  Test fit each jack before proceeding further.  
+![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_jack_shorted_pair.jpg)
+
 
 For **each** of the four jacks:
-  1) Choose a bright colour silicon wire and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
+  1) Choose a bright colour silicon wire, I used yellow, and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
+  2) Tin the wire ends and Terminals 1 & 3 with solder 
+  3) Place the wire along the jack as close to the body as possible and then solder the wire between Terminals 1 and 3 as shown in the diagram and photo.  
+  4) (optional but recommended) Using a multimeter in continuity mode, all terminals and the sleeve in an unplugged jack will be shorted and show continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted.
 
 ## 7b. Solder Wires to Probe Jack
 
-  2) Cut three sets of silicon wire, ide
+  1) Cut three equal lengths of silicon wire, ideally two black (ground) and one coloured (signal).  Three sets need to be xxx mm long and one set a bit longer at yyy mm.
 
 Tin each terminal with flux and your solder iron.  
 
