@@ -97,18 +97,24 @@ I saved space on the PCB JST-XH thermistor connector by only routing ground and 
 
 For **each** of the four jacks:
   1) Choose a bright colour silicon wire, I used yellow, and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
-  2) Tin the wire ends and Terminals 1 & 3 with solder 
-  3) Place the wire along the jack as close to the body as possible and then solder the wire between Terminals 1 and 3 as shown in the diagram and photo.  
-  4) (optional but recommended) Using a multimeter in continuity mode, ensure all terminals and the sleeve in an unplugged jack are shorted and in continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted.
+  2) Tin the wire ends and each of the three jack terminals using flux and solder. 
+  3) Bend the tinned ends down at 90 degrees to the wire.
+  4) Tin each of the three terminals on each of the four jacks with flux and your solder iron.  It is recommended to tin the 
+  3) Place the wire between between Terminals 1 and 3 parallel and as close to the jack body as possible. Holding the wire body with tweezers or your fingers, solder the wire on each end to the terminals as shown in the diagram and photo.  
+  4) (optional but recommended) Using a multimeter in continuity mode, confirm that all three terminals and the sleeve on an unplugged jack are shorted and in continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted and the tip switch disconnects.
 
 ![Shorted probe jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_jack_shorted_pair.jpg)
 
 
 ## 7b. Solder Wires to Probe Jack
 
-  1) Cut three equal lengths of silicon wire, ideally two black (ground) and one coloured (signal).  Three sets need to be xxx mm long and one set a bit longer at yyy mm.
+For **each** of the four jacks:
+  1) Cut two equal ~55mm lengths of silicon wire, ideally one black (ground) and one coloured (signal).  You will need four black and four coloured wires total.
+  2) Using wire strippers, trim approximately 2mm of insulation off each end of the wires and twist the strands together.
+  3) On one end only, tin the bare wire
+  4) Using 
 
-Tin each terminal with flux and your solder iron.  
+
 
 ### 7c. Crimp JST-XH pins and 4-pin female connectors (one connector per two jacks)
 
