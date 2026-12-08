@@ -130,9 +130,27 @@ For **each** of the four jacks:
 ![adding crimps to jack](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/wiring_jacks_pair.jpg)
 
 ## 8. Mount PCB to base enclosure
+
 Now that the limited clearance probe jacks are mounted and wired, we are in a position to mount the PCB to the standoffs. 
 
 Take the PCB and, as required, push the antenna cable back in between the cable guide pairs as you align the protruding USB-C connector into corresponding pocket in the base enclosure's side wall.  The PCB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's.  Tighten only until the screw goes firm to avoid over-tightening the screws and damaging the PCB.  
 
 ![mounting jacks and pcb](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/mounting_jacks_and_pcb_pair.jpg)
 
+## 9. Mount and wire up rotary encoder
+
+Next, it is time to wire up the next peripheral; the EC11 rotary encoder.  One 
+
+  1) First, fit the encoder module to the enclosure.  Take the rotary encoder board and remove the knob, nut and washer and place them aside.  Push the encoder shaft up through the top enclosure shell's encoder hole and reinstall washer, tighten nut firmly with wrench and then re-fit the knob.  
+  2) Cut five ~70mm lengths of different coloured silicon wire.  Ideally this will include black=ground and red=VCC.  Using a wire stripper, trim approximately 2mm of the wire sheath off each end and twist the strands together.  Repeat on all five wire lengths.
+  3) Using your crimping tool, crimp JST-XH female pins to one end of the five wire lengths.  Then seat these into the keyed JST-XH 5-pin female connector, paying attention to where the ground (black) and VCC (red) wires go based on the PCB silkscreen reference.
+  4) Using your crimping tool, crimp DuPont female pins to the free end of each wire.  Looking at the EC-11 encoder module silkscreen and the PCB silkscreen, insert the DuPont pins into a five-pin female housing **ensuring that signals match between PCB and EC-11 silkscreen**
+  5) Finally, plug the keyed JST-XH female connector onto the PCB.  Then plug the non-keyed female DuPont connector onto the EC-11 encoder pins, ensuring that the orientation is correct so that signals match between PCB and encoder.
+
+ ![encoder installation](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image.jpg)
+
+
+## 9. Wire up display
+
+
+## 10. Glue magnets into base
