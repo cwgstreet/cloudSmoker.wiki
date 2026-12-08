@@ -241,7 +241,7 @@ grid on;
 ```
 
 ## 6. Check it works
-
+- Drag and drop graphs and widgets on the screen to reposition until you have the dashboard reconfigured to display in the order you prefer.
 - Within about a minute of the device uploading, the numeric displays show the latest values. The device uploads every 60 seconds.
 - If the numeric displays stay empty, check the Write API Key in the setup portal, and that the device is connected to Wi-Fi.
 - If a MATLAB chart says `No meat data` or `No PIT data`, either no readings have arrived in the last 24 hours, or the channel ID or Read API Key is wrong.
