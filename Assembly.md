@@ -134,5 +134,5 @@ Now that the limited clearance probe jacks are mounted and wired, we are in a po
 
 Take the PCB and, as required, push the antenna cable back in between the cable guide pairs as you align the protruding USB-C connector into corresponding pocket in the base enclosure's side wall.  The PCB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's.  Tighten only until the screw goes firm to avoid over-tightening the screws and damaging the PCB.  
 
+![mounting jacks and pcb](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/mounting_jacks_and_pcb_pair.jpg)
 
-:warning: add images
