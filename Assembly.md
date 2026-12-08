@@ -98,8 +98,8 @@ I saved space on the PCB JST-XH thermistor connector by only routing ground and 
 For **each** of the four jacks:
   1) Choose a bright colour silicon wire, I used yellow, and cut a short bridging wire from that is approximately 14mm long.  Using wire strippers, trim the insulation off 2mm of each end and twist the strands together.  You will use this to short Terminal 1 and 3 which are 9.5mm apart.
   2) Tin the wire ends and each of the three jack terminals using flux and solder. 
-  3) Bend the tinned ends down at 90 degrees to the wire.
-  4) Tin each of the three terminals on each of the four jacks with flux and your solder iron.  It is recommended to tin the 
+  3) Take the coloured short bridging wire and bend the tinned ends down at 90 degrees.
+  4) Tin each of the three terminals on each of the four jacks with flux and solder.  On terminals 2 and 3, tin the side opposite to the sleeve as you will want to solder the wires on this side to provide the greatest working room.
   3) Place the wire between between Terminals 1 and 3 parallel and as close to the jack body as possible. Holding the wire body with tweezers or your fingers, solder the wire on each end to the terminals as shown in the diagram and photo.  
   4) (optional but recommended) Using a multimeter in continuity mode, confirm that all three terminals and the sleeve on an unplugged jack are shorted and in continuity.  Terminal 2 (tip) will only go to signal when a probe plug is inserted and the tip switch disconnects.
 
@@ -109,17 +109,31 @@ For **each** of the four jacks:
 ## 7b. Solder Wires to Probe Jack
 
 For **each** of the four jacks:
-  1) Cut two equal ~55mm lengths of silicon wire, ideally one black (ground) and one coloured (signal).  You will need four black and four coloured wires total.
+  1) Cut two equal ~55mm lengths of silicon wire, ideally one black (ground) and one coloured (thermistor signal).  You will require four black and four coloured wires total.
   2) Using wire strippers, trim approximately 2mm of insulation off each end of the wires and twist the strands together.
-  3) On one end only, tin the bare wire
-  4) Using 
+  3) On one end only, tin the bare wire with flux and solder
+  4) Solder the black wire to Terminal 3 on the pre-tinned terminal side opposite the sleeve
+  5) Solder the coloured signal wire to the centre Terminal 2 on the pre-tinned terminal side opposite the sleeve
+  6) Once cooled, take short sections (<5mm) of shrink tubing and slide over wires until it seats over top of the terminal and soldered wires.  Use a heat gun or similar to shrink the tubing tightly in place. 
 
 
+### 7c. Install JST female connectors.
 
-### 7c. Crimp JST-XH pins and 4-pin female connectors (one connector per two jacks)
+1) Strip around 2mm of insulation off the unsoldered end of the wires affixed to the probe jacks.  Lightly twist the strands together.
+2) Using an appropriate crimping tool, crimp a female JST-XH pin onto the end of each wire (eight in total).  Lightly pull the crimp to ensure it is well seated.
+:warning:  crimping can be a bit tricky for those not experienced but there are lots of instruction videos online.  I highly recommend getting a good crimping tool as it makes all the difference in getting a good crimp and not deforming the pin.  I use an [Engineer SN-01BM Ratchet Crimper](https://www.amazon.com.au/dp/B019ARWWFY?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) tool.
+3) Mount the four jacks, in turn, into the base enclosure holes with the terminals pointing to the left and the jack body seated into the rectangular recess in the enclosure wall.  Tighten the nut onto the outside of the sleeve with small pliers or similar until firm.
+4) Take two JST-XH keyed 4-pin female connectors - each connector will have two jacks / four pins wired to it.  For correct firmware probe recognition, it is critical that the keyed JST-XH connectors are wired up to match the PCB silkscreen and enclosure markings (From left to right: FP=PIT, M1 = Meat1, M2 = Meat2 and M3 = Meat3).  The connector keys face inward to the PCB and the wires alternate (left to right) ground to signal.  You can confirm ground with a multimeter if in doubt.  T
+    a) Take the first 4-pin connector which will connect the PIT and Meat1 jacks (left-most on PCB).  Align the connector so the keys face inwards to the pcb.  Take the black ground wire from the PIT (P) jack and insert the crimped pin into the left hin hole so that the pin barb faces towards you and towards the connector body catch opening.  Push it firmly in until it seats and the barb catches.  Then do similar with the coloured signal PIT jack pin.  Then the Meat1 black wire ground pin and finally the coloured signal wire pin.  Firmly push the JST connector into the socket on the PCB
+    b) Repeat inserting the pins with the second female 4-pin keyed JST-XH connector, from left Meat2 and then Meat3 jacks.  Then seat the connector into the PCB male socket.
 
-### 7c.  Mount jacks to base enclosure body
+:warning: add images
 
 
-## 9. Mount PCB to base enclosure
-Now take the PCB and, as required, push the antenna cable back in between the cable guide pairs as you align the protruding USB-C connector into corresponding pocket in the base enclosure's side wall.  The PCB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's.  Tighten only until the screw goes firm to avoid over-tightening the screws and damaging the PCB.  
+## 8. Mount PCB to base enclosure
+Now that the limited clearance probe jacks are mounted and wired, we are in a position to mount the PCB to the standoffs. 
+
+Take the PCB and, as required, push the antenna cable back in between the cable guide pairs as you align the protruding USB-C connector into corresponding pocket in the base enclosure's side wall.  The PCB mounting holes should then line up over the standoffs containing the brass insert nuts installed in Step 2.  Take four M3 x 4mm screws and mount the PCB to the standoff's.  Tighten only until the screw goes firm to avoid over-tightening the screws and damaging the PCB.  
+
+
+:warning: add images
