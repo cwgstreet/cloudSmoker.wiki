@@ -24,6 +24,11 @@ Once you have a working PCB, the 3D printed enclosure and [required external com
   - [13. Mount antenna](#13-mount-antenna)
   - [14. Flash code](#14-flash-code)
   - [15. Test](#15-test)
+- [Probes](#probes)
+  - [Probe Spools](#probe-spools)
+  - [Probe Zip-Tie Labels](probe-zip-tie-labels)
+  - [Probe Plug Stops](#probe-plug-stops)
+
 
 ---
 
