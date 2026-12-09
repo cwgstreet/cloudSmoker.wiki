@@ -26,7 +26,9 @@ Using headed soldering iron (350°F), insert eight M3 x 4mm OD x 5mm L brass hea
 
 You'll need the GC9A01 round display, the display capture clip, the 1mm OD / 0.5mm ID silicon tubing (used for a gasket) and two M3 x 4mm screws for this step.
 
-First, do a test fit of the display into the top enclosure profile first.  Align the display face down and gently but firmly and evenly press it into the display profile of the top enclosure.  It should fit snugly and firmly into the profile with no gaps.  
+Before you begin, take a photo or notes of the display pin silkscreen.  Once the display is mounted, the pin labels are no longer visible and later you will need to know which pin is what when you wire the display up.
+
+Next, do a test fit of the display into the top enclosure profile first.  Align the display face down and gently but firmly and evenly press it into the display profile of the top enclosure.  It should fit snugly and firmly into the profile with no gaps.  
 
 Once you have confirmed the display fit, gently remove the display and set it aside.  Test fit the display capture clip so you understand the correct alignment.  Take the display capture clip and align it so the screw counterbores are facing up and the underside protruding profile aligns with the circular opening.   The clip will lie flat against the insert nuts beneath if you have it oriented correctly.  If it is raised off the insert nuts, spin it 180 degrees and try again.  It is important that you get the alignment right as misalignment can place uneven pressure on your display and break it.
 
@@ -151,17 +153,20 @@ Next, it is time to wire up the next peripheral; the EC11 rotary encoder.  One
 
 
 ## 9. Wire up display
+Connecting the display is similar to the encoder step above, except the display has eight pins so we will use two 4-pin JST-XH headers and two 4-pin DuPont female headers, each mounting side by side.   I won't repeat the steps above as they essentially are the same for this step as they were for wiring up the encoder module.
 
+:warning: **Ensure that signals match PCB silkscreen to Display silkscreen.**  Unfortunately, the display pin silkscreen is not visible once the display is mounted so hopefully you took a picture or notes earlier or alternatively consult the manufacturer's website to confirm pin order.
 
 ## 10. Mount top enclosure to base enclosure
 
-The two enclosure sections are now wired together.  Without pulling on the wires, take the top enclosure and align the protruding cylindrical bosses over the receiving pockets on the base shell.  Use your fingers to gently tuck in the wires in the gaps beside the PCB.  Push the top shell straight down onto the base enclosure until you feel the snap fit catches click.  Turn over the joined enclosure and use two M3 x 10mm flat wafer-head screws to lock the base and top shells together.
+The two enclosure shell sections are now wired together.  Without pulling on the wires, take the top enclosure and align the protruding cylindrical bosses over the receiving pockets on the base shell and they start to engage.  Use your fingers to gently tuck in the wires into the gaps beside the PCB.  Once the wires are clear, push the top shell straight down onto the base enclosure until you feel the snap fit catches click.  Turn over the joined enclosure and use two M3 x 10mm flat wafer-head screws to lock the base and top shells together.
 
 ## 11. Glue magnets into base
 
-The final step is to glue the eight 12x2mm (nominal) neodymium magnets into the pockets on the base.  To avoid a magnet jumping out and smearing glue onto the base shell (easier than you think with strong magnets), it is recommended to first mask off the base using painters tape or paper with only the magnet pockets exposed.   Using super glue, or - even better - a higher temperature epoxy, put a light coating of adhesive in the base of each pocket.  Keeping a constant magnet polarity. press a magnet into each hole.  Leave enclosure alone to cure for 12 hours for optimal glue stength.  Remove mask.
+The final assembly step is to glue the eight 12x2mm (nominal) neodymium magnets into the pockets on the base.  To avoid a magnet jumping out and smearing glue onto the base shell (easier than you think with strong magnets), it is recommended to first mask off the base using painters tape or paper leaving only the magnet pockets exposed.   Using super glue, or - even better - a higher temperature epoxy, place a light coating of adhesive in the base of each magnet pocket.  Then, keeping a consistent magnet polarity orientation, press a magnet into each hole.  Leave enclosure alone to cure for 12 hours for optimal glue strength.  Remove mask.
 
 ## 12.  Flash code
-
+<AI to write>
 
 ## 13.  Test
+<AI to write>
