@@ -157,16 +157,32 @@ Connecting the display is similar to the encoder step above, except the display 
 
 :warning: **Ensure that signals match PCB silkscreen to Display silkscreen.**  Unfortunately, the display pin silkscreen is not visible once the display is mounted so hopefully you took a picture or notes earlier or alternatively consult the manufacturer's website to confirm pin order.
 
+
+
 ## 10. Mount top enclosure to base enclosure
 
 The two enclosure shell sections are now wired together.  Without pulling on the wires, take the top enclosure and align the protruding cylindrical bosses over the receiving pockets on the base shell and they start to engage.  Use your fingers to gently tuck in the wires into the gaps beside the PCB.  Once the wires are clear, push the top shell straight down onto the base enclosure until you feel the snap fit catches click.  Turn over the joined enclosure and use two M3 x 10mm flat wafer-head screws to lock the base and top shells together.
+
+ ![mount top to base enclosure](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image.jpg)
+
 
 ## 11. Glue magnets into base
 
 The final assembly step is to glue the eight 12x2mm (nominal) neodymium magnets into the pockets on the base.  To avoid a magnet jumping out and smearing glue onto the base shell (easier than you think with strong magnets), it is recommended to first mask off the base using painters tape or paper leaving only the magnet pockets exposed.   Using super glue, or - even better - a higher temperature epoxy, place a light coating of adhesive in the base of each magnet pocket.  Then, keeping a consistent magnet polarity orientation, press a magnet into each hole.  Leave enclosure alone to cure for 12 hours for optimal glue strength.  Remove mask.
 
-## 12.  Flash code
+
+ ![glue magnets to base](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/glue_magnets.jpg)
+
+
+## 13.  Mount antenna
+Take antenna and thread onto RP-SMA connector bolt protruding from the enclosure notch.  Align so that it folds down on top side of case and then tighten firmly by hand.
+
+
+ ![mount antenna](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/mount_antenna.jpg)
+
+
+## 14.  Flash code
 <AI to write>
 
-## 13.  Test
+## 15.  Test
 <AI to write>
