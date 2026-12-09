@@ -280,9 +280,12 @@ I have modified an open source 3D print file to print [zip-tie style probe label
 
 
 ## Probe Plug Stops
+The Same Sky Probe jacks are designed for an 11 mm long plug.  Unfortunately, the Maverick ET-732/733 probes have a longer 15 mm plug.  I have found that using the over-length plug uncorrected can lead to connection or insert-detection errors.  To mitigate this, I provide a simple 3D printable ~4mm [plug sleeve stop](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_plug_stop/probe_plug_stop.3mf) that slides over the plugs and limits their insertion length to 11mm max.  The print is simple and quick; consuming negligible filament and prints in just a few minutes.
+
+![Probe Plug Stops](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_plug_stops.jpg)
 
 
 ## Probe Spools
-The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage of up to four probes.
+The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage of up to four probes.  Note you may have to drill out the plug openings with a 5mm drill to ensure a smooth insert.
 
 ![Probe Spool](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_spools_triple.jpg)
