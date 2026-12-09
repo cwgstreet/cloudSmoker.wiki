@@ -275,8 +275,8 @@ The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/73
 
 ![Probe Spool](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image.jpg)
 
-## Probe Zip-Tie Labels
+## Probe Zip Tie Labels
 The cloudSmoker2 firmware has a number of features is designed 
 
 
-## Probe Plug stops
+## Probe Plug Stops
