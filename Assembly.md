@@ -25,10 +25,9 @@ Once you have a working PCB, the 3D printed enclosure and [required external com
   - [14. Flash code](#14-flash-code)
   - [15. Test](#15-test)
 - [Probes](#probes)
-  - [Probe Spools](#probe-spools)
   - [Probe Zip-Tie Labels](#probe-zip-tie-labels)
   - [Probe Plug Stops](#probe-plug-stops)
-
+  - [Probe Spools](#probe-spools)
 
 ---
 
@@ -270,13 +269,20 @@ If a check fails, see [Troubleshooting](Troubleshooting).
 
 # Probes
 
-## Probe Spools
-The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage of up to four probes.
 
-![Probe Spool](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image.jpg)
 
 ## Probe Zip Tie Labels
-The cloudSmoker2 firmware has a number of features is designed 
+The cloudSmoker2 firmware employs several features that are **_probe-specific_** so it must be able to differentiate probes.  On the cloudSmoker2 device, the jacks are labeled from left to right:  Pit (P), Meat1 (M1), Meat2 (M2) and Meat(3).  
+
+I have modified an open source 3D print file to print [zip-tie style probe labels](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/zip_probe_labels/zip-probe_label-v2-w12-30x35(4%20labels).3mf).  Print these off and affix unique labels to each of your probes to differentiate them.
+
+![Probe Zip Tie Lables](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_zip-tie_labels.jpg)
 
 
 ## Probe Plug Stops
+
+
+## Probe Spools
+The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage of up to four probes.
+
+![Probe Spool](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_spools_triple.jpg)
