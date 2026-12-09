@@ -149,7 +149,7 @@ Next, it is time to wire up the next peripheral; the EC11 rotary encoder.  One
   4) Using your crimping tool, crimp DuPont female pins to the free end of each wire.  Looking at the EC-11 encoder module silkscreen and the PCB silkscreen, insert the DuPont pins into a five-pin female housing **ensuring that signals match between PCB and EC-11 silkscreen**
   5) Finally, plug the keyed JST-XH female connector onto the PCB.  Then plug the non-keyed female DuPont connector onto the EC-11 encoder pins, ensuring that the orientation is correct so that signals match between PCB and encoder.
 
- ![encoder installation](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image.jpg)
+ ![encoder installation](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/mount_encoder_triple.jpg)
 
 
 ## 9. Wire up display
