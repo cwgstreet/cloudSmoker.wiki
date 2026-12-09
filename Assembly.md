@@ -262,3 +262,16 @@ Run these checks before the first real cook. Power the device from a USB-C power
 * A meat probe in hot water above a low done target sends one done alert, not a repeat.
 
 If a check fails, see [Troubleshooting](Troubleshooting).
+
+# Probes
+
+## Probe Spools
+The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage of up to four probes.
+
+![Probe Spool](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/image.jpg)
+
+## Probe Zip-Tie Labels
+The cloudSmoker2 firmware has a number of features is designed 
+
+
+## Probe Plug stops
