@@ -153,4 +153,15 @@ Next, it is time to wire up the next peripheral; the EC11 rotary encoder.  One
 ## 9. Wire up display
 
 
-## 10. Glue magnets into base
+## 10. Mount top enclosure to base enclosure
+
+The two enclosure sections are now wired together.  Without pulling on the wires, take the top enclosure and align the protruding cylindrical bosses over the receiving pockets on the base shell.  Use your fingers to gently tuck in the wires in the gaps beside the PCB.  Push the top shell straight down onto the base enclosure until you feel the snap fit catches click.  Turn over the joined enclosure and use two M3 x 10mm flat wafer-head screws to lock the base and top shells together.
+
+## 11. Glue magnets into base
+
+The final step is to glue the eight 12x2mm (nominal) neodymium magnets into the pockets on the base.  To avoid a magnet jumping out and smearing glue onto the base shell (easier than you think with strong magnets), it is recommended to first mask off the base using painters tape or paper with only the magnet pockets exposed.   Using super glue, or - even better - a higher temperature epoxy, put a light coating of adhesive in the base of each pocket.  Keeping a constant magnet polarity. press a magnet into each hole.  Leave enclosure alone to cure for 12 hours for optimal glue stength.  Remove mask.
+
+## 12.  Flash code
+
+
+## 13.  Test
