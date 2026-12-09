@@ -150,6 +150,8 @@ Next, it is time to wire up the next peripheral; the EC11 rotary encoder.  One
   5) Finally, plug the keyed JST-XH female connector onto the PCB.  Then plug the non-keyed female DuPont connector onto the EC-11 encoder pins, ensuring that the orientation is correct so that signals match between PCB and encoder.
 
  ![encoder installation](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/mount_encoder_triple.jpg)
+ ![wire encoder](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/encoder_wired.jpg)
+
 
 
 ## 9. Wire up display
@@ -157,6 +159,7 @@ Connecting the display is similar to the encoder step above, except the display 
 
 :warning: **Ensure that signals match PCB silkscreen to Display silkscreen.**  Unfortunately, the display pin silkscreen is not visible once the display is mounted so hopefully you took a picture or notes earlier or alternatively consult the manufacturer's website to confirm pin order.
 
+ ![wire display](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/display_wired.jpg)
 
 
 ## 10. Mount top enclosure to base enclosure
