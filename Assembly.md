@@ -26,7 +26,7 @@ Once you have a working PCB, the 3D printed enclosure and [required external com
   - [15. Test](#15-test)
 - [Probes](#probes)
   - [Probe Spools](#probe-spools)
-  - [Probe Zip-Tie Labels](probe-zip-tie-labels)
+  - [Probe Zip-Tie Labels](#probe-zip-tie-labels)
   - [Probe Plug Stops](#probe-plug-stops)
 
 
