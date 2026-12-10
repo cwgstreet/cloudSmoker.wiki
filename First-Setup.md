@@ -33,6 +33,14 @@ Find the channel's write API key in its API Keys settings and copy it. You'll en
 
 Keep the write key secret. Anyone who has it can write data to your channel. Each device needs its own channel, so don't reuse one channel for two devices.
 
+![New Channel](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThingSpeak New Channel Dashboard.png)
+
+![Channel keys](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThingSpeak API Keys Dashboard.png)
+
+![Channel Sharing](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThinkSpeak_channel_sharing.png)
+
+
+
 ## 2. Set up notifications with ntfy
 
 Install the ntfy app and subscribe to a topic. The topic name is the only thing that keeps your alerts separate from anyone else's, so use a recognisable prefix followed by a long random string. For example, `cloudSmoker2_` followed by random characters. A name like `cooking-kitchen` is easy to guess. Don't post your topic name publicly.
@@ -81,8 +89,6 @@ To pair over Bluetooth, your phone asks for a six-digit passkey. The passkey is 
 
 See [Troubleshooting](Troubleshooting). If you haven't already, read [Calibrating Probes](Calibrating-Probes) next.
 
-<!-- IMAGE: Setup access point network list on a phone -->
-<!-- IMAGE: Connectivity page on the device, with write key and ntfy topic fields visible (blur the key) -->
 <!-- IMAGE: ThingSpeak channel field list, fields named as in the table -->
 <!-- IMAGE: ThingSpeak API Keys page with the write key highlighted -->
 <!-- IMAGE: ntfy topic subscription screen on the phone -->
