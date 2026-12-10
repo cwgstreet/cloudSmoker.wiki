@@ -79,6 +79,10 @@ A blank field is normal. An unplugged probe leaves its field empty, and so does 
 
 Send a test notification and confirm it arrives on your phone before you rely on it. The simplest trigger is to power cycle the device or unplug a probe. Check which of these sends an alert on your setup.
 
+![ntfy example](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ntfy_message_example_pair.jpg)
+
+
+
 ## 5. Bluetooth (optional)
 
 BLE Serial lets a paired phone send the same commands as the USB serial connection, and receive serial terminal output. It's an advanced feature, mainly for field debugging and diagnostics. BLE is off by default. Turn it on in `Settings` > `BLE Serial`.
