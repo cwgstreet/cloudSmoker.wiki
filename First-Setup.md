@@ -93,8 +93,3 @@ To pair over Bluetooth, your phone asks for a six-digit passkey. The passkey is 
 
 See [Troubleshooting](Troubleshooting). If you haven't already, read [Calibrating Probes](Calibrating-Probes) next.
 
-<!-- IMAGE: ThingSpeak channel field list, fields named as in the table -->
-<!-- IMAGE: ThingSpeak API Keys page with the write key highlighted -->
-<!-- IMAGE: ntfy topic subscription screen on the phone -->
-<!-- IMAGE: Phone notification of a test alert -->
-<!-- IMAGE: Live ThingSpeak dashboard with values populated -->
