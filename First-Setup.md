@@ -56,6 +56,9 @@ If the device has joined your home network but you haven't finished entering the
 
 Readings and alerts still work on the device while it's offline. Nothing reaches ThingSpeak or your phone until it's connected to WiFi and has both the ThingSpeak and ntfy details.
 
+![Connectivity Screens](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/wifi_connectivity_triple.jpg)
+
+
 ## 4. Test
 
 ### Check ThingSpeak upload
