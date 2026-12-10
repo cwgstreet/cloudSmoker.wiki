@@ -75,7 +75,7 @@ Fit the display capture clip and secure it with two M3 x 4 mm screws. Tighten un
 
 ## 4. Install RP-SMA cable
 
-Remove the nut, lock washer and tooth lock washer from the RP-SMA cable's bolt. Push the bolt head through the mounting hole near the antenna notch on the base enclosure. The hole is D-shaped. My prints came out slightly off, so the bolt can spin. That doesn't matter.
+Remove the nut, lock washer and tooth lock washer from the RP-SMA cable's bolt. Ensure the cable is tightened into the bolt connector.  Push the bolt head through the mounting hole near the antenna notch on the base enclosure. The hole is D-shaped. My prints came out slightly off, so the bolt can spin. That doesn't matter.
 
 Thread the tooth washer onto the bolt with its teeth towards the plastic, then the lock washer and nut. Tighten with an 8 mm wrench. Press the cable into the three pairs of cable guides.
 
@@ -87,7 +87,7 @@ Thread the tooth washer onto the bolt with its teeth towards the plastic, then t
 
 Insert six female JST-XH connectors into their holes on the component side of the PCB and solder them in place. The table lists each one.
 
-:warning: The JST-XH connectors are keyed and only fit one way. Make sure the key slots face the centre of the PCB, not the edge. Each connector should sit within its rectangular silkscreen outline.
+:warning: The JST-XH connectors are keyed so only fit one way. Make sure the key slots face the centre of the PCB, not the edge. Each connector should sit within its rectangular silkscreen outline.
 
 Starting from the base of the PCB and working clockwise:
 
@@ -163,7 +163,7 @@ For each of the four jacks:
 :warning: Crimping takes practice, and there are plenty of instruction videos online. A good ratchet crimper makes a real difference: you get a solid crimp without deforming the pin. I use an [Engineer SN-01BM ratchet crimper](https://www.amazon.com.au/dp/B019ARWWFY?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1).
 
 3. Mount each jack into its hole in the base enclosure, terminals to the left and the jack body seated in the rectangular recess. Tighten the nut on the outside of the sleeve with small pliers until firm.
-4. Make up two keyed 4-pin JST-XH female connectors, each with two jacks (four pins) wired to it. The order matters because the firmware uses it to recognise each probe. Match the PCB and enclosure markings: from left to right they are PIT (P), Meat 1, Meat 2 and Meat 3. The connector keys face the PCB, and the pins alternate ground and signal. If you're unsure which wire is ground, check with a multimeter.
+4. Make up two keyed 4-pin JST-XH female connectors, each with two jacks (four pins) wired to it. The order matters because the firmware uses it to recognise each probe. Match the PCB and enclosure markings: from left to right they are PIT (Enclosure Label: P), Meat 1 (M1), Meat 2 (M2) and Meat 3 (M3). The connector keys face the PCB, and the pins alternate ground and signal. If you're unsure which wire is ground, check with a multimeter.
 
    a) The first connector takes the PIT and Meat 1 jacks, the left-most pair on the PCB. Orient it with the keys facing the PCB. Insert the PIT ground pin into the left-hand hole first, with the barb facing the latch opening in the connector body. Push it in until it seats and the barb catches. Then insert the PIT signal pin, the Meat 1 ground pin and the Meat 1 signal pin, in that order. Push the connector firmly into the PCB socket.
 
@@ -221,9 +221,9 @@ Turn the joined enclosure over and fit two M3 x 10 mm ultra-thin wafer-head scre
 
 ## 12. Glue magnets into base
 
-Glue the eight 12 x 2 mm (nominal) neodymium magnets into the pockets in the base.
+Glue the 12 x 2 mm (nominal) neodymium magnets into the pockets in the base.
 
-Strong magnets can jump and smear glue across the base shell. Before you start, mask the base with painter's tape or paper, leaving only the magnet pockets exposed.
+Strong magnets can jump and smear glue across the base shell. Before you start, mask the base with painter's tape or paper, leaving only the magnet pockets exposed.  Avoid keeping the magnet stack in your hand as you place the magnets as the stack is a major culprit at pulling magnets out of their pocket!
 
 Put a light coat of adhesive in the bottom of each pocket. Super glue works, but a higher-temperature epoxy is better. Press each magnet in, keeping the polarity the same for all eight. Leave the enclosure undisturbed for 12 hours to cure, then remove the mask.
 
@@ -280,12 +280,12 @@ I have modified an open source 3D print file to print [zip-tie style probe label
 
 
 ## Probe Plug Stops
-The Same Sky Probe jacks are designed for an 11 mm long plug.  Unfortunately, the Maverick ET-732/733 probes have a longer 15 mm plug.  I have found that using the over-length plug uncorrected can lead to connection or insert-detection errors.  To mitigate this, I provide a simple 3D printable ~4mm [plug sleeve stop](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_plug_stop/probe_plug_stop.3mf) that slides over the plugs and limits their insertion length to 11mm max.  The print is simple and quick; consuming negligible filament and prints in just a few minutes.
+The Same Sky Probe jacks are designed for an 11 mm long plug.  Unfortunately, the Maverick ET-732/733 probes have a longer 15 mm plug.  I have found that using the over-length plug may interfere with the tip properly seating, leading to connection or insert-detection errors.  To mitigate this, I provide a simple 3D printable ~4mm [plug sleeve stop](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_plug_stop/probe_plug_stop.3mf) that slides over the plugs and limits their insertion length to 11mm max.  The print is simple and quick; consumes negligible filament and prints in just a few minutes.
 
 ![Probe Plug Stops](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_plug_stops.jpg)
 
 
 ## Probe Spools
-The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage of up to four probes.  Note you may have to drill out the plug openings with a 5mm drill to ensure a smooth insert.
+The cloudSmoker2 is configured to work with specific probes:  Maverick ET-732/733 or compatible clones.  An open-source [3D printable probe spool](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_spools/probe_spools-two_colours.3mf) is provided for handy storage.  These spool holders snap together and the file contains spool components  for four probes.  Note you may have to drill out the probe holder openings with a 5mm drill to ensure a smooth insert.
 
 ![Probe Spool](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_spools_triple.jpg)
