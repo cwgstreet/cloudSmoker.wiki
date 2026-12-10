@@ -53,7 +53,7 @@ The following components are **not supplied by JLCPCB assembly** and must be sou
 
 | Component | Notes | Source |
 |------------|------------|-----|
-| Temperature Probes | Maverick ET-732 / ET-733 **compatible** probes <br> :warning: **temp probes must be based on 1 MΩ (1E06) NTC thermistor, β (25/85) = 4608K** |
+| Temperature Probes | Maverick ET-732 / ET-733 **compatible** probes <br> :warning: **temp probes must be based on 1 MΩ (1E06) NTC thermistor, β (25/85) = 4608K** | [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0)|
 | Probe Input Jacks | Same Sky CP1-2502-ND 2.5mm switched mono panel audio jack <br>(2.5 mm panel / enclosure mounted switched audio jacks) |[Digikey](https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/MJ1-2502/2071259)
 | External Wi-Fi Antenna | TE Connectivity Linx ANT-2.4-LCW-RPS-ND <br> (RP-SMA compatible 2.4 GHz RP-SMA antenna 2dbm minimum)|[Digikey](https://www.digikey.com.au/en/products/detail/te-connectivity-linx/ANT-2-4-LCW-RPS/9607800)
 |Antenna Cable | SparkFun Electronics 1568-18569-ND cable, 150mm <br> (U.Fl to RP-SMA cable, 75 to 150mm)|[Digikey](https://www.digikey.com.au/en/products/detail/sparkfun-electronics/18569/15652895)
@@ -89,6 +89,18 @@ The temperature sensing subsystem consists of:
 - High-impedance probe interfaces
 
 The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ / β(25/85) = 4608K Semitec 105GT-2 thermistor.  
+
+Maverick Brand (now owned by [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0)) Compatible Probes Model Numbers:
+
+|Probe Model| Description|  |
+| --- | ---| ---- |
+|PR-01 | 6 foot food probe| Tested :heavy_check_mark: |
+|PR-002 | 6 foot BBQ (Pit) probe|Tested :heavy_check_mark:|
+|PR-022 |6 foot waterproof hybrid probe|
+PR-025 |6 foot waterproof hybrid probe with handle|
+PR-026 | 3 foot food probe|
+PR-028 | 3 foot smoker probe|
+PR-001 | 6 foot food probe|
 
 :warning: 
 **Do not substitute a lower impedance thermistor, for example, 100kΩ / 10kΩ for the design 1 MΩ thermistor temperature probe!**  Any temperature probe substitution may require a redesign of bias resistors and firmware revisions.
