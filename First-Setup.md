@@ -37,7 +37,7 @@ Keep the write key secret. Anyone who has it can write data to your channel. Eac
 
 Install the ntfy app and subscribe to a topic. The topic name is the only thing that keeps your alerts separate from anyone else's, so use a recognisable prefix followed by a long random string. For example, `cloudSmoker2_` followed by random characters. A name like `cooking-kitchen` is easy to guess. Don't post your topic name publicly.
 
-You don't need an ntfy account. The [ntfy web app](https://ntfy.sh/app) has a random name generator under Subscribe to topic, which is an easy way to get a unique topic. The same page lets you send a test notification to your topic under Publish notification. Use it to check the notification reaches your phone before you connect the device.
+You don't need an ntfy account to use the ntfy mobile app. If you do set up an online ntfy account, The [ntfy web app](https://ntfy.sh/app) has a random name generator under Subscribe to topic, which is an easy way to get a unique topic. The same page lets you send a test notification to your topic under Publish notification. Use it to check the notification reaches your phone before you connect the device.
 
 ## 3. Connect device to WiFi
 
