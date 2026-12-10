@@ -4,19 +4,19 @@ cloudSmoker2 is designed for Maverick ET-732 and ET-733 probes, or clones that m
 
 ## Probe specification
 
-Each probe must be a 1 MΩ NTC thermistor at 25 °C. The bias resistor and the calibration both assume this value. Probes of other values, such as 10 kΩ or 100 kΩ, will read incorrectly.
+Each probe must be a 1 MΩ NTC thermistor at 25 °C. The bias resistor and the calibration both assume this value. Probes of other values, such as 10 kΩ or 100 kΩ, will read incorrectly.  
 
 The jacks accept an 11 mm plug. Maverick probes have a longer 15 mm plug, which can stop the tip seating fully and cause connection or insert-detection errors. Fit the plug stop described in the Probes section of [Assembly](Assembly) before you use a Maverick probe.
 
 ## Temperature ratings
 
-The Maverick ET-731 and ET-732 cable is rated to 300 °C. Clone probes have no confirmed maximum temperature, so don't assume one. Keep probe cables clear of the firebox and direct flame, and keep the cable away from the hottest part of the cooker.
+The Maverick ET-731 and ET-732 cables are rated to 300 °C. Clone probes have no confirmed maximum temperature, so don't assume one. Keep probe cables clear of the firebox and direct flame, and keep the cable away from the hottest part of the cooker.
 
 ## What to buy
 
 Buy Maverick ET-732 or ET-733 probes if you can. Clones can work, but only if they match the specification above. Check the resistance and the plug before you buy, and don't assume a clone has the same temperature rating as the original.
 
-
+Further discussion on compatible probes and buying sources can be found in the [Parts List section](https://github.com/cwgstreet/cloudSmoker/wiki/Parts-List).
 
 ## Labelling probes
 
