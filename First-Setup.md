@@ -33,9 +33,9 @@ Find the channel's write API key in its API Keys settings and copy it. You'll en
 
 Keep the write key secret. Anyone who has it can write data to your channel. Each device needs its own channel, so don't reuse one channel for two devices.
 
-![New Channel](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThingSpeak New Channel Dashboard.png)
+![New Channel](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThingSpeak_New_Channel_Dashboard.png)
 
-![Channel keys](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThingSpeak API Keys Dashboard.png)
+![Channel keys](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThingSpeak_API_Keys_Dashboard.png)
 
 ![Channel Sharing](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/ThinkSpeak_channel_sharing.png)
 
