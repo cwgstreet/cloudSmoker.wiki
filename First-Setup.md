@@ -49,7 +49,7 @@ You don't need an ntfy account to use the ntfy mobile app. If you do set up an o
 
 ## 3. Connect device to WiFi
 
-With no saved network, the device starts a WiFi setup access point when it powers up. Join the `cloudSmoker_set-Up_AP` network from your phone or laptop.
+With no saved network, the device starts a WiFi setup access point when it powers up. Join the `cloudSmoker_setUp_AP` network from your phone or laptop.
 
 Once you're connected to that network:
 
