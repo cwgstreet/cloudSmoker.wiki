@@ -1,4 +1,4 @@
-# Parts List - cloudSmoker2 (Ver2f) 
+# Parts List
 
 From the outset, cloudSmoker2 was designed for JLCPCB PCB fabrication and assembly services. 
 
