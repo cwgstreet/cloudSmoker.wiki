@@ -9,7 +9,7 @@ This page covers a cook from start to finish: setting targets, reading the scree
 3. Check the targets on the launch pad, or enter your own in Settings. See [Targets](#targets) below.
 4. On the launch pad, press to start the cook.
 
-The splash screen shows the targets for the cook, then the launch pad appears on the next encoder move.
+The splash screen shows the targets for the cook. A three-second hint screen then reads "Press Hold for cook options", and the cook screen appears.
 
 On the launch pad, press to start a cook or double-press to go to Settings.
 
@@ -25,9 +25,9 @@ Targets are either entered in Settings or accepted from the defaults. The defaul
 
 **Meat targets.** Each meat probe has its own done target. The default is 203°F. The editor accepts 115 to 220°F, or 46 to 104°C in metric. A target below 145°F shows a warning, because 145°F is the USDA minimum for whole cuts. You can still save a lower target if you need one.
 
-Targets are saved when the cook starts and whenever you change them. Targets and the done flags are kept for the cook. Units are kept between cooks, but the targets and PIT band return to their defaults for each new cook.
+The Meat Temp Target menu lists only the probes that are plugged in when you open it. Plug in a probe before you set its target.
 
-See [Settings Reference](Settings-Reference) for a details on all settings.
+Targets are saved when the cook starts and whenever you change them. Targets and the done flags are kept for the cook. Units are kept between cooks, but the targets and PIT band return to their defaults for each new cook.
 
 ## Screens
 
@@ -43,32 +43,28 @@ The encoder knob is also a press switch with three press types:
 2. Double press
 3. Press hold
 
-The screen usually shows which press types are available. A press hold generally interrupts a cook. In Settings, it backs out to the top-level settings menu.
+The screen usually shows which press types are available. On the cook screen, a press hold opens Cook Options. See [Ending a cook](#ending-a-cook).
 
 ## Alerts
 
-Alerts go to the ntfy topic set in [First Setup](First-Setup). A blank topic turns all phone alerts off. Alerts that come up while the device is offline are sent once it reconnects. The restart alert is the exception, because it isn't sent offline.
+Alerts are sent from the device to the ntfy topic you set in [First Setup](First-Setup). Each alert fires once per event. A blank topic turns all phone alerts off. Alerts that come up while the device is offline are sent once it reconnects, except the restart alert, which isn't sent while offline.
 
-| Alert | When it fires | How often |
+| Alert | When it fires | Notes |
 |:--- |:--- |:--- |
-| Meat done | A meat probe reaches its done target | Once per probe per cook |
-| PIT out of range | PIT stays outside its band for 5 minutes | Once per excursion. Clears when PIT returns inside the band |
-| Cooling warning | A probe that has been at or above 150°F since it was done falls below 150°F | Once per cool-down. Re-arms when the probe rises above 150°F again |
-| Cooling danger | A done probe falls below 140°F | Once per Meat Rest cool-down. Gives the minutes left before the discard alert.  Based on USDA recommendations|
-| Discard | A probe has been below 140°F for two hours | Once per Meat Rest cool-down. Only sent when the clock is set.  Based on USDA recommendations |
-| Probe lost | A probe that gave data earlier in the cook gives no reading for two checks | Once per loss. Re-arms when the probe reads again |
-| Power bank | The estimated charge won't last a 14-hour cook at the current draw | Once per cook, from 10 minutes after the cook starts |
-| Restart during cook | The device restarts with a cook still stored | Once per restart |
+| PIT out of band | PIT stays below the minimum or above the maximum for 5 minutes | One alert per excursion. Clears when PIT returns inside the band. |
+| Meat done | A meat probe reaches its done target | Once per probe per cook. Does not repeat if the probe cools and reaches the target again. |
+| Cooling warning | A probe that has been at or above 150°F since it was done falls below 150°F | Once per cool-down. Re-arms when the probe rises above 150°F again. |
+| Cooling danger | A cut's probe falls to 140°F | Once per cool-down. Gives the minutes left before the discard reminder. |
+| Discard reminder | A probe has been below 140°F for two hours | Once per cool-down. Only sent when the clock is set. Follows USDA guidelines. |
+| Probe lost | A probe that gave data earlier in the cook gives no reading for two checks | Once per loss. Re-arms when the probe reads again. |
+| Power bank | The estimated charge won't last a 14-hour cook at the current draw | Once per cook, checked from 10 minutes after the cook starts. |
+| Restart during cook | The device restarts with a cook still stored | Once per restart. |
 
-Some notes on the cooling alerts:
-
-* Cooling alerts only apply to a probe that has been at or above 150°F after it reached its done target. A cut that never gets that hot gets no cooling alerts.
-* If the clock isn't set, the danger alert says to store or reheat now and discard if in doubt. The discard alert isn't sent, because the two hours can't be timed.
-* Reheating a probe above 141°F clears its cool-down timer, so a later cool-down can alert again.
-
-The PIT alert delay stops false alerts when you open the lid. If the PIT alert keeps firing, check that the pit probe is clear of the firebox and sitting at grate height.
+The 5-minute delay on the PIT alert stops false alerts when you open the lid. If the PIT alert keeps firing, check that the pit probe is clear of the firebox and sitting at grate height.
 
 The device checks for done and cooling about once a minute, so an alert can arrive up to a minute after the event.
+
+A cooling alert only applies to a probe that has been at or above 150°F after it reached its done target. A cut that never gets that hot gets no cooling alerts. If the clock isn't set, the cooling danger alert says to store or reheat now and discard if in doubt, and the discard reminder isn't sent. Reheating a probe above 141°F clears its cool-down timer, so a later cool-down can alert again.
 
 Typical alert text, so you can recognise them:
 
@@ -91,19 +87,27 @@ The device keeps a running estimate of the power bank's remaining charge. It sta
 
 Set the capacity and the current charge in `Settings` > `Power Bank`. The defaults are 10,000 mAh and 100%. Charge resets to 100% after each cook, so enter the current charge before you start a new cook.
 
-When you start a cook, the device checks whether the bank will last 14 hours. If it looks unlikely to, you get one alert. Cooks longer than 14 hours keep running, and the device keeps reporting.
+From 10 minutes after the cook starts, the device checks the estimate on every reading, using the average draw over the last 30 minutes. If the bank would run out before 14 hours at that draw, it sends one alert. The device keeps reporting if the cook runs longer than 14 hours.
 
-If you swap in a new bank during a cook, use Reset charge (see [Ending a cook](#ending-a-cook)). Swapping the bank reboots the device.
+If you swap in a new bank during a cook, select `New bank` in Cook Options. It asks for the capacity and charge, then resets the count. Swapping the bank reboots the device.
+
+If the bank switches off during a cook, turn on Keep Awake in `Settings` > `Keep Awake`. See [Troubleshooting](Troubleshooting#the-device-switches-off-during-a-cook).
 
 ## Ending a cook
 
-Press hold on the cook screen and confirm `End cook`. The device returns to the new cook setup.
+Press hold on the cook screen to open Cook Options, then select `End cook`. The stored cook is cleared, the targets return to their defaults, and the device returns to the splash screen.
 
-`Reset charge` is on the same press-hold menu. It resets the power bank estimate and keeps the targets and done flags, which is useful after swapping banks mid-cook.
+Cook Options also lets you keep cooking, change the power bank or the units, adjust the targets, and change Keep Awake and BLE Serial. Press hold in Cook Options to go back to the cook screen.
+
+The only ways to end a cook are `End cook` in Cook Options, or a press hold on the resume prompt after a power cycle, described below.
 
 ## If the device restarts mid-cook
 
-When the device powers up with a cook still stored, it shows a resume prompt. Press to resume the cook with its targets and done flags. Press hold to restart with new settings.
+If the device powers up with a cook still stored, it shows a resume prompt, with these options:
+
+* **Press** to resume the cook with its targets and done flags.
+* **Press hold** to restart. This clears the stored cook straight away and starts from the defaults. There's no confirmation.
+* **Double press** to open Cook Options. Use this to change the power bank, which the prompt marks as "Bank changed? Dbl-press".
 
 If the device restarts more than 12 hours after the last saved reading, it closes the cook without asking. Otherwise a restart won't lose the cook.
 
@@ -117,6 +121,7 @@ The ThingSpeak dashboard keeps updating during the cook, so you can follow it fr
 <!-- IMAGE: probe pages showing dots at the bottom -->
 <!-- IMAGE: launch pad with default targets shown -->
 <!-- IMAGE: example ntfy alert on phone -->
+<!-- IMAGE: cook hint screen -->
+<!-- IMAGE: Cook Options menu -->
 <!-- IMAGE: resume prompt on power-up -->
 <!-- IMAGE: Settings > Power Bank screen -->
-<!-- IMAGE: End cook confirmation -->
