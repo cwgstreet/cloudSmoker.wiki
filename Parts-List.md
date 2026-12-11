@@ -1,135 +1,122 @@
 # Parts List
 
-From the outset, cloudSmoker2 was designed for JLCPCB PCB fabrication and assembly services. 
+cloudSmoker2 (Ver2f) was designed for JLCPCB fabrication and assembly. Component selection was driven by JLCPCB part availability and by keeping assembly costs down. Where practical, JLCPCB _Basic_ parts were chosen over _Extended_ parts, which carry an assembly surcharge. Where a _preferred extended_ part gives the same performance, it was used in preference to a standard extended part, since JLCPCB waives its extra fee.
 
-Component selection was strongly influenced by JLCPCB part availability and the desire to minimise component assembly costs. Where practical, JLCPCB _**Basic**_ parts were preferred over _**Extended**_ parts to minimise assembly surcharge fees while maintaining the performance required for accurate thermistor measurement, low-power operation and reliable USB-C connectivity.  Note that JLCPCB also has a _**preferred extended**_ component type where they waive the extra assembly fees charged on extended parts so these were selected where possible in preference to _**Extended**_ parts. 
-
-Datasheets are available through JLCPCB by searching on the JLCPCB / LCSC part number (although often in Chinese! :grinning:) or simply perform a general search on the component name.
+Datasheets are available from JLCPCB by searching the JLCPCB or LCSC part number, or by searching the component name. Many are in Chinese.
 
 ---
 
-## PCB Assembly BOM (JLCPCB)
+## PCB assembly BOM (JLCPCB)
 
-The following components are supplied and assembled by JLCPCB.
+JLCPCB supplies and assembles these components. The designators match the schematic and `bom.csv`.
 
-- [ ] TODO: Fix component functions below
-- [X] TODO: Fix Builder Supplied parts table below
+| Function | Component | Part number | JLCPCB part no. | Qty | Designators |
+|:--- |:--- |:--- |:--- |:---:|:--- |
+| Microcontroller | ESP32-C3 Wi-Fi and BLE module | ESP32-C3-WROOM-02U-N4 | C2926676 | 1 | U4 |
+| External ADC | 16-bit ADC | ADS1115IRUGR | C2651328 | 1 | U6 |
+| Power monitor | INA226 current and voltage monitor | INA226AIDGSR | C49851 | 1 | U2 |
+| 3.3 V regulator | Low-noise LDO | TLV76733DGNR | C2873382 | 1 | U1 |
+| USB-C connector | USB-C receptacle | GT-USB-7010ASV | C2988369 | 1 | U3 |
+| ESD protection | USB and I/O ESD array | SRV05-4-P-T7 | C85364 | 2 | U5, U7 |
+| I²C level shifter | N-MOSFET | BSS138 | C7420339 | 2 | Q1, Q2 |
+| Thermistor bias | 120 kΩ 0.1% precision resistor | PTFR0603B120KP9 | C351687 | 4 | PR1 to PR4 |
+| Current shunt | 100 mΩ shunt resistor | RLP25FEER100 | C160587 | 1 | R8 |
+| USB-C CC pull-downs and level-shifter pull-ups | 5.1 kΩ | 0603WAF5101T5E | C23186 | 4 | R5, R7, R18, R20 |
+| Red power LED current limit | 2.2 kΩ | 0603WAF2201T5E | C4190 | 1 | R1 |
+| White power LED current limit | 1 kΩ | 0603WAF1001T5E | C21190 | 1 | R2 |
+| Yellow LED current limit | 100 Ω | 0603WAF1000T5E | C22775 | 1 | R9 |
+| Pull-ups and RC filter | 10 kΩ | 0603WAF1002T5E | C25804 | 9 | R11, R16, R17, R19, R21 to R25 |
+| Signal series protection | 22 Ω | 0603WAF220JT5E | C23345 | 5 | R10, R12 to R15 |
+| INA226 input filter | 10 Ω | 0603WAF100JT5E | C22859 | 2 | R4, R6 |
+| Configuration link | 0 Ω jumper | 0603WAF0000T5E | C21189 | 1 | R3 |
+| Decoupling | 100 nF | CC0603KRX7R9BB104 | C14663 | 3 | C3, C6, C7 |
+| USB VBUS pi filter | 470 nF | CC0603KRX7R9BB474 | C1623 | 2 | C4, C5 |
+| Decoupling | 1 µF | CL10A105KB8NNNC | C15849 | 6 | C1, C9 to C13 |
+| Regulator output | 2.2 µF | CL10A225KO8NNNC | C23630 | 1 | C2 |
+| ESP32 supply | 10 µF | CL21A106KAYNNNE | C15850 | 1 | C8 |
+| Boot and reset | Tactile pushbutton | TS-1187A-B-A-B | C318884 | 2 | SW2, SW3 |
+| Power LEDs and debug LED | Red, white and yellow 0603 LEDs | KT-0603R, 0603 white, FC-1608YXK-585F08 | C2286, C2290, C89811 | 1 each | LED1, LED2, LED3 |
 
-| Function | Component | Part Number | JLCPCB Part No. | Qty |
-|----------|----------|----------|----------|-----:|
-| Microcontroller | ESP32-C3 Wi-Fi / BLE Module | ESP32-C3-WROOM-02U-N4 | C2926676 | 1 |
-| External ADC | ADS1115 16-bit ADC | ADS1115IRUGR | C2651328 | 1 |
-| Power Monitor | INA226 Current / Voltage Monitor | INA226AIDGSR | C49851 | 1 |
-| 3.3 V Regulator | TLV76733 LDO | TLV76733DGNR | C2873382 | 1 |
-| USB-C Connector | USB-C Receptacle | GT-USB-7010ASV | C2988369 | 1 |
-| ESD Protection | USB / I/O ESD Array | SRV05-4-P-T7 | C85364 | 2 |
-| I²C Level Shifter | N-MOSFET | BSS138 | C7420339 | 2 |
-| Thermistor Bias | 120 kΩ 0.1% Resistor | PTFR0603B120KP9 | C351687 | 4 |
-| State of Charge Monitoring| I2C current shunt and power monitor  |TI INA226| C49851 | 1|
-| Current Sense | 100 mΩ Shunt Resistor | RLP25FEER100 | C160587 | 1 |
-| USB-C CC Resistors | 5.1 kΩ Resistor | 0603WAF5101T5E | C23186 | 4 |
-| I²C Pull-Up | 2.2 kΩ Resistor | 0603WAF2201T5E | C4190 | 1 |
-| Logic Pull-Ups/ Low pass filter | 10 kΩ Resistor | 0603WAF1002T5E | C25804 | 9 |
-| LED Current Limit | 1 kΩ Resistor | 0603WAF1001T5E | C21190 | 1 |
-| Series Protection | 22 Ω Resistor | 0603WAF220JT5E | C23345 | 5 |
-| Series Protection | 10 Ω Resistor | 0603WAF100JT5E | C22859 | 2 |
-| Current Sense Interface | 100 Ω Resistor | 0603WAF1000T5E | C22775 | 1 |
-| Configuration Link | 0 Ω Jumper | 0603WAF0000T5E | C21189 | 1 |
-| Decoupling | 100 nF Capacitor | CC0603KRX7R9BB104 | C14663 | 3 |
-| Signal Filtering | 470 nF Capacitor | CC0603KRX7R9BB474 | C1623 | 2 |
-| Decoupling | 1 µF Capacitor | CL10A105KB8NNNC | C15849 | 6 |
-| Bulk Decoupling | 2.2 µF Capacitor | CL10A225KO8NNNC | C23630 | 1 |
-| Bulk Decoupling | 10 µF Capacitor | CL21A106KAYNNNE | C15850 | 1 |
-| User Button | Tactile Pushbutton | TS-1187A-B-A-B | C318884 | 2 |
-| Status LED | Red LED | KT-0603R | C2286 | 1 |
-| Status LED | White LED | 0603 White LED | C2290 | 1 |
-| Status LED | Yellow LED | FC-1608YXK-585F08 | C89811 | 1 |
+**Note on the 10 kΩ resistors.** The design value is 10 kΩ. The board as assembled used 9.1 kΩ for these nine positions, because 10 kΩ stock ran out. The schematic notes this as immaterial: the RC filter moves from 16 Hz to 17 Hz, and the pull-ups are slightly stronger. If you order your own parts, use 10 kΩ.
+
+**Solder jumpers.** JP1 and JP2 are copper solder bridges on the board, one for each power LED. Cut a bridge to disconnect its LED and save power.
 
 ---
 
-## Builder-Supplied Parts
+## Builder-supplied parts
 
-The following components are **not supplied by JLCPCB assembly** and must be sourced separately.
+JLCPCB doesn't supply these, so source them separately.
 
 | Component | Notes | Source |
-|------------|------------|-----|
-| Temperature Probes | Maverick ET-732 / ET-733 **compatible** probes <br> :warning: **temp probes must be based on 1 MΩ (1E06) NTC thermistor, β (25/85) = 4608K** | [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0)|
-| Probe Input Jacks | Same Sky CP1-2502-ND 2.5mm switched mono panel audio jack <br>(2.5 mm panel / enclosure mounted switched audio jacks) |[Digikey](https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/MJ1-2502/2071259)
-| External Wi-Fi Antenna | TE Connectivity Linx ANT-2.4-LCW-RPS-ND <br> (RP-SMA compatible 2.4 GHz RP-SMA antenna 2dbm minimum)|[Digikey](https://www.digikey.com.au/en/products/detail/te-connectivity-linx/ANT-2-4-LCW-RPS/9607800)
-|Antenna Cable | SparkFun Electronics 1568-18569-ND cable, 150mm <br> (U.Fl to RP-SMA cable, 75 to 150mm)|[Digikey](https://www.digikey.com.au/en/products/detail/sparkfun-electronics/18569/15652895)
-| USB Cable | USB-A to USB-C or USB-C to USB-C |
-| Power Source | USB power bank (suggest 5-10,000 mAh) or USB power supply |
-| Enclosure | Custom designed 3D-printed PTEG enclosure |
-| Display |GC9A01 Driver IC 1.28" TFT, 240×240px resolution, RGB Colors: 65K/262K, 4-wire SPI <br> :warning: **3.3-5V compatible with level shifting (Waveshare or fully compatible clone); select carefully as majority of Chinese clones are only 3V3, not 3.3 to 5V compatible!)** | [AliExpress](https://www.aliexpress.com/item/1005012154828592.html?spm=a2g0o.order_list.order_list_main.10.37331802Rh8I5G)
-| Rotary Encoder / Switch | EC11 based module |[AliExpress](https://tinyurl.com/3965aabu)
-| Mounting Hardware | M3 Screws, inserts, spacers, standoffs as required |
-| Carrying Case | EVA padded case 27x12x7cm| [AliExpress](https://www.aliexpress.com/item/1005011785095302.html?spm=a2g0o.order_list.order_list_main.5.420618026lipPj)
+|:--- |:--- |:--- |
+| Temperature probes | Maverick ET-732 or ET-733 compatible. The thermistor must be 1 MΩ (1E06) NTC with β(25/85) = 4608 K. See [Compatible probes](#compatible-probes). | [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0) |
+| Probe input jacks | Same Sky MJ1-2502, 2.5 mm switched panel jack, three terminals. See [Assembly](Assembly#7-prepare-probe-jacks). | [Digikey](https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/MJ1-2502/2071259) |
+| External Wi-Fi antenna | Linx ANT-2.4-LCW-RPS, RP-SMA, 2.4 GHz, 2 dBi minimum. | [Digikey](https://www.digikey.com.au/en/products/detail/te-connectivity-linx/ANT-2-4-LCW-RPS/9607800) |
+| Antenna cable | U.FL to RP-SMA, 150 mm. SparkFun 18569. | [Digikey](https://www.digikey.com.au/en/products/detail/sparkfun-electronics/18569/15652895) |
+| Display | GC9A01 1.28 in round TFT, 240 × 240 px, 65K or 262K colours, 4-wire SPI. Must be 3.3 to 5 V compatible. **Most Chinese clones are 3.3 V only, so check the listing carefully.**  You want one that clearly states 3.3-5V compatible and has eight pins including a Bkl (backlight) pin | [AliExpress](https://www.aliexpress.com/item/1005012154828592.html?spm=a2g0o.order_list.order_list_main.10.37331802Rh8I5G) |
+| Rotary encoder | EC11-based module. | [AliExpress](https://tinyurl.com/3965aabu) |
+| JST-XH connectors | Six female headers, 2.50 mm pitch, soldered to the board. See [Assembly](Assembly#5-solder-jst-xh-headers-onto-pcb). Also housings and crimp contacts for the probe and encoder wiring. | |
+| DuPont housings and contacts | Five-position and four-position female housings and crimp contacts, for the encoder and display wiring. | |
+| Probe wire | 24 AWG silicone-coated, flexible, 40 strands, 1.7 mm OD. | [Amazon](https://www.amazon.com.au/dp/B01LY9OC10?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) |
+| Display gasket | Silicone tubing, 1 mm OD, 0.5 mm ID. | |
+| Heat-set inserts | Eight M3 brass inserts, 5 mm OD × 4 mm long. | |
+| Screws | Four M3 × 4 mm (PCB), two M3 × 4 mm (display clip), two M3 × 10 mm ultra-thin wafer-head (lid). | |
+| Magnets | Eight 12 × 2 mm neodymium. | |
+| Enclosure | Custom 3D-printed PETG enclosure. See [3D Printing](3D-Printing). | |
+| Power source | USB power bank, 10,000 mAh recommended. See [Power Bank](Running-a-Cook#power-bank). A USB power supply also works. | |
+| USB cable | USB-A to USB-C or USB-C to USB-C. | |
+| Carrying case | EVA padded case, 27 × 12 × 7 cm. | [AliExpress](https://www.aliexpress.com/item/1005011785095302.html?spm=a2g0o.order_list.order_list_main.5.420618026lipPj) |
+
+Optional printed parts: probe zip-tie labels, probe plug stops and probe spools. See [Assembly](Assembly#probes).
 
 ---
 
-## Major Functional Blocks
-
-### ESP32-C3 Microcontroller
-
-The ESP32-C3-WROOM-02U provides:
-
-- Wi-Fi connectivity
-- Bluetooth LE connectivity
-- Main application processing
-- Web server functionality
-- Communication with peripheral devices via I²C and SPI
-
-### Thermistor Measurement System
-
-The temperature sensing subsystem consists of:
-
-- ADS1115 16-bit ADC
-- Four 0.1% precision 120 kΩ bias resistors
-- RC input filtering
-- High-impedance probe interfaces
-
-The design is optimised for Maverick ET-732 / ET-733 probes employing the 1 MΩ / β(25/85) = 4608K Semitec 105GT-2 thermistor.  
-
-Maverick Brand (now owned by [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0)) Compatible Probes Model Numbers:
-
-|Probe Model| Description|  |
-| --- | ---| ---- |
-|PR-01 | 6 foot food probe| Tested :heavy_check_mark: |
-|PR-002 | 6 foot BBQ (Pit) probe|Tested :heavy_check_mark:|
-|PR-022 |6 foot waterproof hybrid probe|
-PR-025 |6 foot waterproof hybrid probe with handle|
-PR-026 | 3 foot food probe|
-PR-028 | 3 foot smoker probe|
-PR-001 | 6 foot food probe|
-
+## Compatible probes
 :warning: 
-**Do not substitute a lower impedance thermistor, for example, 100kΩ / 10kΩ for the design 1 MΩ thermistor temperature probe!**  Any temperature probe substitution may require a redesign of bias resistors and firmware revisions.
+cloudSmoker2 is designed for Maverick ET-732 and ET-733 probes, which use the 1 MΩ, β(25/85) = 4608 K Semitec 105GT-2 thermistor. Maverick-brand probes now belong to [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0). These models are compatible:
 
-**Substitution Possibility:** [Stanboil Replacement Meat probes (2), part Z020-72-SR](https://www.amazon.com/Stanbroil-Temperature-Thermometer-Replacement-IVA-WLTHERM/dp/B07RFVDCH8/ref=sr_1_1?dib=eyJ2IjoiMSJ9.ffDlYKP8GbSsrmYjfMhrB4_dGxsKhX07UFusi6icg1YSdBQhCuUa2f0JvEwBkDPfjqPPUIimhBX14Mi4gN4OqQ.F1-G4QpcUxYototltTpqkLDab3AlZ3E0ZWsZahk8tjk&dib_tag=se&keywords=maverick%2Bet-732%2Breplacement%2Bprobes&qid=1785721500&sr=8-1&th=1)
+| Probe model | Description | Tested |
+|:--- |:--- |:---:|
+| PR-01 | 6 ft food probe | Yes |
+| PR-002 | 6 ft BBQ (pit) probe | Yes |
+| PR-022 | 6 ft waterproof hybrid probe | |
+| PR-025 | 6 ft waterproof hybrid probe with handle | |
+| PR-026 | 3 ft food probe | |
+| PR-028 | 3 ft smoker probe | |
 
-Untested with cloudSmoker2, and I could not obtain a datasheet.  However Stanboil customer support confirmed that the probe thermistor properties are R25 = 1 MΩ and Beta (25/85) = 4608K which should be compatible with the Maverick ET-732/733 probes and a drop-in replacement for cloudSmoker2.  If used, it is highly recommended to undertake a thermistor calibration process. 
+**Do not substitute a lower-impedance thermistor**, such as a 100 kΩ or 10 kΩ probe. The bias resistors and firmware assume the 1 MΩ thermistor. A different probe may need new bias resistors and firmware changes.
 
-### Power System
+**Possible substitute.** [Stanbroil replacement meat probes, part Z020-72-SR](https://www.amazon.com/Stanbroil-Temperature-Thermometer-Replacement-IVA-WLTHERM/dp/B07RFVDCH8/ref=sr_1_1?dib=eyJ2IjoiMSJ9.ffDlYKP8GbSsrmYjfMhrB4_dGxsKhX07UFusi6icg1YSdBQhCuUa2f0JvEwBkDPfjqPPUIimhBX14Mi4gN4OqQ.F1-G4QpcUxYototltTpqkLDab3AlZ3E0ZWsZahk8tjk&dib_tag=se&keywords=maverick%2Bet-732%2Breplacement%2Bprobes&qid=1785721500&sr=8-1&th=1). I haven't tested it with cloudSmoker2, and I couldn't obtain a datasheet. Stanbroil customer support confirmed R25 = 1 MΩ and β(25/85) = 4608 K, which should make it a drop-in replacement for the Maverick ET-732 and ET-733. If you use it, run the [calibration](Calibrating-Probes) before you cook.
 
-The power subsystem consists of:
+---
 
-- USB-C 5V power input
-- ESD protection circuitry
-- PI filter for 5V rail stability 
-- TLV76733 low-noise 3.3 V regulator
-- INA226 current and voltage monitor
-- 100 mΩ current shunt resistor
+## Major functional blocks
 
+### ESP32-C3 microcontroller
 
-This arrangement provides both low-noise analogue performance and detailed power monitoring.
+The ESP32-C3-WROOM-02U module provides:
 
-### User Interface
+* Wi-Fi and Bluetooth LE
+* Application processing
+* A Wi-Fi setup portal
+* I²C to the ADC, power monitor and level shifter, SPI to the display, and a UART header for debugging
 
-The board provides:
+### Thermistor measurement
 
-- Display:  GC9A01 1.28" Round TFT 
-- EC11 Rotary Encoder / Switch module
-- Two on-board PCB push buttons for reset / flash
-- Red, white and yellow status LEDs
-- Browser-based Wi-Fi user interface
+* ADS1115 16-bit ADC
+* Four 0.1% 120 kΩ bias resistors
+* RC low-pass filter at 16 Hz
+* High-impedance probe inputs with ESD protection at the jacks
 
+### Power
+
+* USB-C input with a pi filter on VBUS, and ESD protection on the USB data lines
+* TLV76733 3.3 V regulator
+* INA226 monitor measuring the power bank output through a 100 mΩ shunt
+
+### User interface
+
+* GC9A01 round display on SPI, with 3.3 V logic
+* EC11 rotary encoder, mounted off-board in the enclosure
+* Boot and reset buttons on the board
+* Red and white power LEDs, which the solder jumpers can disconnect, and a yellow debug LED
