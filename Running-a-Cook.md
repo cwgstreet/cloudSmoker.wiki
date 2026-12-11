@@ -51,7 +51,7 @@ Alerts go to the ntfy topic set in [First Setup](First-Setup). A blank topic tur
 |:--- |:--- |:--- |
 | Meat done | A meat probe reaches its done target | Once per probe per cook |
 | PIT out of range | PIT stays outside its band for 5 minutes | Once per excursion. Clears when PIT returns inside the band |
-| Cooling warning | A probe that has been at or above 150°F since it was done falls below 150°F | Once per Meat Rest cool-down. Re-arms when the probe rises above 150°F again |
+| Cooling warning | A probe that has been at or above 150°F since it was done falls below 150°F | Once per cool-down. Re-arms when the probe rises above 150°F again |
 | Cooling danger | A done probe falls below 140°F | Once per Meat Rest cool-down. Gives the minutes left before the discard alert.  Based on USDA recommendations|
 | Discard | A probe has been below 140°F for two hours | Once per Meat Rest cool-down. Only sent when the clock is set.  Based on USDA recommendations |
 | Probe lost | A probe that gave data earlier in the cook gives no reading for two checks | Once per loss. Re-arms when the probe reads again |
