@@ -54,8 +54,8 @@ Alerts are sent from the device to the ntfy topic you set in [First Setup](First
 | PIT out of band | PIT stays below the minimum or above the maximum for 5 minutes | One alert per excursion. Clears when PIT returns inside the band. |
 | Meat done | A meat probe reaches its done target | Once per probe per cook. Does not repeat if the probe cools and reaches the target again. |
 | Cooling warning | A probe that has been at or above 150°F since it was done falls below 150°F | Once per cool-down. Re-arms when the probe rises above 150°F again. |
-| Cooling danger | A cut's probe falls to 140°F | Once per cool-down. Gives the minutes left before the discard reminder. |
-| Discard reminder | A probe has been below 140°F for two hours | Once per cool-down. Only sent when the clock is set. Follows USDA guidelines. |
+| Cooling danger | A cut's probe falls to 140°F | Once per (Meat Rest) cool-down. Gives the minutes left before the discard reminder. Follows USDA food safety guidelines.|
+| Discard reminder | A probe has been below 140°F for two hours | Once per (Meat Rest) cool-down. Only sent when the clock is set. Follows USDA food safety guidelines. |
 | Probe lost | A probe that gave data earlier in the cook gives no reading for two checks | Once per loss. Re-arms when the probe reads again. |
 | Power bank | The estimated charge won't last a 14-hour cook at the current draw | Once per cook, checked from 10 minutes after the cook starts. |
 | Restart during cook | The device restarts with a cook still stored | Once per restart. |
