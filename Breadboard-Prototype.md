@@ -13,6 +13,8 @@ I don't have the exact parts available on hand that are on my cloudSmoker2 board
 * 2 audio jacks for two channel thermistors (cloudSmoker2 expands this to four channels)
 * breadboard is completely 3V3 while cloudSmoker2 has dual voltage rails: 3V3 (microcontroller) and 5V (display, ADC, thermistors); logic level shifters are used between the ADC and the 5V-intolerant ESP32 pins.
 
+Once my fabricated and assembled PCB's arrived, I dumped the breadboard and worked off the PCB for the rest of the firmware development and testing.
+
 ## Breadboard pinout
 
 | Component | Pin Function | FireBeetle Pin | Row (from VCC=56) | Side |
