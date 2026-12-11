@@ -61,7 +61,7 @@ JLCPCB doesn't supply these, so source them separately.
 | Display gasket | Silicone tubing, 1 mm OD, 0.5 mm ID. | |
 | Heat-set inserts | Eight M3 brass inserts, 5 mm OD × 4 mm long. | |
 | Screws | Four M3 × 4 mm (PCB), two M3 × 4 mm (display clip), two M3 × 10 mm ultra-thin wafer-head (lid). | |
-| Magnets | Eight 12 × 2 mm neodymium. | |
+| Magnets | Ten 12 × 2 mm neodymium. | |
 | Enclosure | Custom 3D-printed PETG enclosure. See [3D Printing](3D-Printing). | |
 | Power source | USB power bank, 10,000 mAh recommended. See [Power Bank](Running-a-Cook#power-bank). A USB power supply also works. | |
 | USB cable | USB-A to USB-C or USB-C to USB-C. | |
