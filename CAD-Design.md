@@ -69,6 +69,7 @@ The TLV76733 LDO voltage regulator is the only significant heat source, dissipat
 
 
 #### Magnetic Base
+:warning: revise and update for ten 12x2 magnets!  add Sliding disclaimer
 The base enclosure is designed for magnetic attachment which is useful if you have a _**cool**_ metal surface near your smoker setup to affix the device upon; for example, my son uses a Traeger pellet smoker and the pellet hopper does not heat up, making a perfect attachment point for the cloudSmoker2 enclosure. 
 
 Getting the magnets right was surprisingly tricky and highly dependent on your magnet type, size and holding strength.  The neodymium magnets I had on hand were low cost magnets sourced from  AliExpress so probably not the best quality and rather undersized at 6mm diameter x 1.65mm nominal (measured) thickness.  To compensate for smaller / weaker magnets, my design used a magnet array where several closely spaced magnets are a proxy as a larger magnet.  
