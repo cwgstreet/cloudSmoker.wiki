@@ -14,6 +14,7 @@
     * [Calibrating Probes](Calibrating-Probes)
     * [Running a Cook](Running-a-Cook)
     * [Updates](Updates)
+    * [Settings Reference](Settings-Reference)
     * [Troubleshooting](Troubleshooting)
 * [Building a cloudSmoker2](Building-a-cloudSmoker2)
 
