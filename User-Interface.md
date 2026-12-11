@@ -56,7 +56,7 @@ Press hold on any cook page to open the cook options. Turn the encoder to choose
 | Units | Switches between Fahrenheit and Centigrade. |
 | Meat target | Opens the meat target editor. |
 | PIT target | Opens the PIT band editor. |
-| End cook | Ends the cook and returns to the splash screen. The stored cook is cleared, and the targets return to their defaults. |
+| End cook | Ends the cook. The stored cook is cleared and the targets return to their defaults. The device returns to the splash screen. This is the only way to end a cook, apart from a power cycle. |
 
 Options that change temperatures take effect at once. The cook screen then shows the new values.
 
