@@ -45,18 +45,41 @@ The screen usually shows which press types are available. A press hold generally
 
 ## Alerts
 
-Alerts are sent from the device to the ntfy topic you set in [First Setup](First-Setup). Each alert fires once per event.
+Alerts go to the ntfy topic set in [First Setup](First-Setup). A blank topic turns all phone alerts off. Alerts that come up while the device is offline are sent once it reconnects. The restart alert is the exception, because it isn't sent offline.
 
-| Alert | When it fires | Notes |
+| Alert | When it fires | How often |
 |:--- |:--- |:--- |
-| PIT out of band | PIT stays below the minimum or above the maximum for 5 minutes | One alert per excursion. Clears when PIT returns inside the band. |
-| Meat done | A meat probe reaches its done target | Once per probe per cook. Does not repeat if the probe cools and reaches the target again. |
-| Cool Down Warning | A cut's probe falls to 140°F during post-barbeque rest stage | Follows USDA food safety guidelines for cooling cooked meat. |
-| Discard reminder | Two hours after a cut's probe falls below 140°F | Follows USDA food safety guidelines. Discard the cut if you're past the reminder. |
+| Meat done | A meat probe reaches its done target | Once per probe per cook |
+| PIT out of range | PIT stays outside its band for 5 minutes | Once per excursion. Clears when PIT returns inside the band |
+| Cooling warning | A probe that has been at or above 150°F since it was done falls below 150°F | Once per Meat Rest cool-down. Re-arms when the probe rises above 150°F again |
+| Cooling danger | A done probe falls below 140°F | Once per Meat Rest cool-down. Gives the minutes left before the discard alert.  Based on USDA recommendations|
+| Discard | A probe has been below 140°F for two hours | Once per Meat Rest cool-down. Only sent when the clock is set.  Based on USDA recommendations |
+| Probe lost | A probe that gave data earlier in the cook gives no reading for two checks | Once per loss. Re-arms when the probe reads again |
+| Power bank | The estimated charge won't last a 14-hour cook at the current draw | Once per cook, from 10 minutes after the cook starts |
+| Restart during cook | The device restarts with a cook still stored | Once per restart |
 
-The 5-minute delay on the PIT alert stops false alerts when you open the lid. If the PIT alert keeps firing, check that the pit probe is clear of the firebox and sitting at grate height.
+Some notes on the cooling alerts:
 
-The device checks for meat done every minute, so an alert can arrive up to a minute after the probe reaches its target.
+* Cooling alerts only apply to a probe that has been at or above 150°F after it reached its done target. A cut that never gets that hot gets no cooling alerts.
+* If the clock isn't set, the danger alert says to store or reheat now and discard if in doubt. The discard alert isn't sent, because the two hours can't be timed.
+* Reheating a probe above 141°F clears its cool-down timer, so a later cool-down can alert again.
+
+The PIT alert delay stops false alerts when you open the lid. If the PIT alert keeps firing, check that the pit probe is clear of the firebox and sitting at grate height.
+
+The device checks for done and cooling about once a minute, so an alert can arrive up to a minute after the event.
+
+Typical alert text, so you can recognise them:
+
+```
+MEAT1 reached 203F (target 203F)
+PIT out of range: 215F (band 225-250F for 5 min)
+MEAT1 at 149F: approaching danger zone. Act now: wrap, cool, then store or reheat.
+MEAT1 fell below 140F 12 minutes ago. Store or reheat within 108 minutes.
+MEAT1 has been below 140F for over 2 hours. USDA recommends discarding it due to food safety concerns.
+MEAT2 probe lost during cook: no reading for 2 checks. Check the probe and jack.
+Power bank may not last a 14 h cook: estimated 9 h left at 350 mA
+cloudSmoker2 restarted during a cook. Resume prompt is waiting on the device: tap to resume, hold to restart.
+```
 
 A probe that is unplugged is excluded from all alerts and shows NO DATA instead.
 
