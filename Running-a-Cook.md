@@ -27,6 +27,8 @@ Targets are either entered in Settings or accepted from the defaults. The defaul
 
 Targets are saved when the cook starts and whenever you change them. Targets and the done flags are kept for the cook. Units are kept between cooks, but the targets and PIT band return to their defaults for each new cook.
 
+See [Settings Reference](Settings-Reference] for a details on all settings.
+
 ## Screens
 
 The cook screen shows the probes over sequential pages. Turn the encoder to move between them. Dots along the bottom show which page you're on, as on the settings screen.
