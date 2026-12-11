@@ -78,7 +78,13 @@ At sea level water boils at 212 °F. Look up the boiling temperature for your el
 - **Every few cooks:** repeat the boil stage for each probe, and compare with the reference thermometer.
 - **After replacing a probe:** double-press that probe in the menu to clear its old calibration, then run the batch again.
 
+
+![Probe calibration](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_cal_pair.jpg)
+
+
 ---
+
+
 
 ## Optional: serial terminal and advanced logging
 
