@@ -98,7 +98,7 @@ If the device switches off on a hot day, move it and the bank into shade and let
 The alert means the bank's estimated charge won't last a 14-hour cook at the current draw. It's an estimate, not a measurement.
 
 * Check the capacity and charge are correct in `Settings` > `Power Bank`. A wrong capacity gives a wrong estimate.
-* Swapping the bank reboots the device.  If you've changed banks mid-cook, Double Press on startup Resume Cook screen, then select `New Bank` on the Cook Options menu. 
+* Swapping the bank reboots the device.  If you've changed banks mid-cook, Double Press on startup `Resume Cook` screen, then select `New Bank` on the `Cook Options` menu. 
 
 ## Rail Voltage shows "no device"
 
