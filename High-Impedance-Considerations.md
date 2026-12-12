@@ -1,6 +1,6 @@
 # High-Impedance Thermistors (1 MΩ) - Design Considerations 
 
-While the **1 MΩ** thermistor, such as the Semitec 103GT-2 used in Maverick probes, solves high-temperature resolution issues, it introduces specific design challenges. In circuit design, high impedance is a double-edged sword: it saves power but makes the signal incredibly fragile.
+While the **1 MΩ** thermistor, such as the Semitec 105GT-2 used in Maverick probes, solves high-temperature resolution issues, it introduces specific design challenges. In circuit design, high impedance is a double-edged sword: it saves power but makes the signal incredibly fragile.
 
 ---
 
@@ -29,7 +29,7 @@ Most microcontrollers use a **Voltage Divider** connected to an Analog-to-Digita
 ### 4. Limited Low-Temperature Range
 While the $1\text{ M}\Omega$ thermistor is optimized for $225^\circ\text{F}$ ($107^\circ\text{C}$), it performs poorly near freezing ($32^\circ\text{F} / 0^\circ\text{C}$).
 
-* At these lower temperatures, the resistance of a 103GT-2 climbs toward **$3\text{ M}\Omega$ to $5\text{ M}\Omega$**.
+* At these lower temperatures, the resistance of a 105GT-2 climbs toward **$3\text{ M}\Omega$ to $5\text{ M}\Omega$**.
 * The signal becomes so weak that the system may struggle to distinguish between a "very cold" environment and a "probe unplugged" state (open circuit).
 
 ### 5. Parasitic Capacitance (Slow Response Time)
