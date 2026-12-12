@@ -65,7 +65,7 @@ Instead of choosing a narrow target or forcing a compromised control profile lik
 
 Reviewing the target zones:
 * **~300 kΩ** required to center at **50°C**
-* **~120 kΩ** required to center at **70°C**
+* **~120 kΩ** required to center at **72°C**
 * **~50 kΩ** required to center at **95°C**
 
 By landing right on **120 kΩ**, the peak sensitivity is centred perfectly at the core of the brisket stall phase, while leaving more than enough headroom on either side to clean up low-temperature and high-temperature measurements.
