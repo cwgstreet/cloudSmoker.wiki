@@ -1,4 +1,4 @@
-# cloudSmoker_Ver2 Functional Block Diagram
+# cloudSmoker2 Functional Block Diagram
 
 ```mermaid
 graph LR
