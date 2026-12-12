@@ -1,15 +1,13 @@
-[![GPLv3](https://img.shields.io/badge/Firmware-GPLv3-blue?logo=gnu&style=flat-square)](https://www.gnu.org/licenses/gpl-3.0.html)
-[![CC BY-NC-SA 4.0](https://img.shields.io/badge/Hardware-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-[![CC BY-NC-SA 4.0](https://img.shields.io/badge/Enclosure-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-
----
 
 # cloudSmoker2
 
 cloudSmoker2 is a WiFi temperature monitor for low and slow cooks. It reads a pit probe and up to three meat probes, uploads the readings to a ThingSpeak dashboard you can open on any phone or computer, and sends push alerts through ntfy when the pit drifts out of range or a meat probe reaches its target.
 
 This wiki is the detailed documentation for the device. It explains how cloudSmoker2 works and why it's built the way it is, and how to use and build one. The source code, circuit board design and enclosure files are in the [repository](https://github.com/cwgstreet/cloudSmoker), which has its own map of the folders.
+
+
+<!-- Photo: finished device on the smoker. Replace before release. -->
 
 ## Start here
 
@@ -42,5 +40,10 @@ cloudSmoker1 is legacy and is no longer supported. Its original build documentat
 </p>
 
 ## Licences
+[![GPLv3](https://img.shields.io/badge/Firmware-GPLv3-blue?logo=gnu&style=flat-square)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/Hardware-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/Enclosure-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 The firmware is GPLv3. The hardware and enclosure designs are CC BY-NC-SA 4.0. The full details, including third-party credits, are on [Licences and Credits](Licences-and-Credits).
+
+
