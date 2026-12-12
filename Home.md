@@ -3,62 +3,44 @@
 [![CC BY-NC-SA 4.0](https://img.shields.io/badge/Enclosure-CC_BY--NC--SA_4.0-orange?logo=creativecommons&style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 
-:construction: **Under Development**
-
 ---
 
 # cloudSmoker2
 
-**cloudSmoker2** is a WiFi temperature monitor for low and slow cooks. It reads a pit probe and up to three meat probes, syncs them onto a cloud dashboard you can open from any browser or phone, and sends push notifications when the pit temperature drifts out of range or a meat cut reaches its target.
+cloudSmoker2 is a WiFi temperature monitor for low and slow cooks. It reads a pit probe and up to three meat probes, uploads the readings to a ThingSpeak dashboard you can open on any phone or computer, and sends push alerts through ntfy when the pit drifts out of range or a meat probe reaches its target.
 
-<!-- Photo: finished device on the smoker. Replace before release. -->
+This wiki is the detailed documentation for the device. It explains how cloudSmoker2 works and why it's built the way it is, and how to use and build one. The source code, circuit board design and enclosure files are in the [repository](https://github.com/cwgstreet/cloudSmoker), which has its own map of the folders.
 
-It's the successor to cloudSmoker1, which I built in 2022 from off-the-shelf modules cobbled together on veroboard. That first version, featured on [Hackaday](https://hackaday.com/2022/08/09/smoking-meat-finds-natural-home-in-the-cloud/), was a practical "hands-on" project to teach me electronics and coding, yet it turned out to be both reliable and useful for years. The revised cloudSmoker2 keeps that spirit but goes further: upgraded components, layout and features, a professional grade printed circuit board, a custom enclosure, and extensive firmware improvements.
+## Start here
 
-## What's different
+| If you want to | Go to |
+|:--- |:--- |
+| Use a cloudSmoker2 | [Quick Start](Quick-Start), then [Using cloudSmoker2](Using-cloudSmoker2) |
+| Build one, from the board up | [Building a cloudSmoker2](Building-a-cloudSmoker2) |
+| Fix a problem | [Troubleshooting](Troubleshooting) |
+| Understand the hardware | [Hardware Overview](Hardware-Overview) |
+| Understand the firmware | [Firmware Overview](Firmware-Overview) |
+| Change the firmware or publish releases | [Forking and Modifying](Forking-and-Modifying) |
+| See what changed in each release | [Release Notes](Release-Notes) |
 
-#### Key changes
-* Four temperature probes (pit + 3x meat) with probe insert detection and probe-specific calibration.
-* Significantly upgraded electronic components and capability
-* External power bank charge monitoring
-* Reduced size form-factor with custom PCB and 3D printed case
-* Push notifications to your phone to ensure the cook stays on track
-* Secure Over the Air firmware updates
+## How the wiki is organised
 
-#### Detail
-There are four temperature probes now, not two. The pit probe is joined by up to three meat probes, where each meat probe has its own done target and its own alert.  All probes feature insert detection. For higher measurement accuracy, an optional  calibration wizard calculates and persistently stores probe-specific calibration factors.
+The wiki covers two things. The first is the design: the hardware, the board, the enclosure, the firmware and the update system, with the reasons behind each choice and the trade-offs. The second is use: getting started, setting up the device, running a cook, and building a unit yourself.
 
-The electronic components have been significantly upgraded in cloudSmoker2, including  a contemporary microcontroller, high quality and efficient power regulation, a higher resolution 16-bit ADC, a modern USB-C connector, ESD protection, and enhanced user interface display and control.  An external antenna significantly improves WiFi reception.
+The sidebar groups the pages by subject. Getting Started and Using cloudSmoker2 cover the device as a user. The Hardware, Board, Enclosure, Firmware and Software sections cover the design. Developers covers forking and licences.
 
-Similar to before, cloudSmoker2 runs from a commercial USB-C power bank, so there's no on-device battery to charge or maintain. However, new to cloudSmoker2, is circuitry to keep a running estimate of the remaining power bank charge and to notify you if power is forecast to run low.
+## cloudSmoker1 (legacy)
 
-The device form factor has been streamlined, facilitated by surface mount electronics  on a four-layer PCB, designed in KiCad and fabricated and assembled by JLCPCB. The enclosure is 3D printed from a custom FreeCAD model and features a round colour display and a rotary encoder for user controls.  
+cloudSmoker1 was the first generation: a two-probe monitor built on an ESP8266 from off-the-shelf modules, on veroboard. It was written up on [Hackaday](https://hackaday.com/2022/08/09/smoking-meat-finds-natural-home-in-the-cloud/) in 2022 and ran reliably for several years.
 
-To ensure the cook stays on track, the system sends push notifications to your phone covering a variety of situations, say if pit temperatures drift or once the meat reaches its target.
-
-Updating firmware to the latest version is easy with cloudSmoker2 giving you the option to pull secure Over the Air (OTA) firmware updates, when available.
-
-
-## What it doesn't do
-
-It doesn't control the blower and it doesn't run PID. cloudSmoker2 makes it easy to watch a long cook; it doesn't run it. 
-
-The device is designed to be cooker-agnostic, making it a reliable companion for a variety of smokers and BBQ setups.
-
-
-## Where to start
-
-If you're here to build or use one, go to **Getting Started**. If you want to know why the board, the probes and the enclosure look the way they do, the **Hardware** and **Enclosure** sections explain the design decisions and the trade-offs. 
-
-If you plan to fork the project, read **Forking and Modifying** before you change the signing key or the update address.
-
-## Licences
-
-The firmware is GPLv3. The hardware and enclosure designs are CC BY-NC-SA 4.0.
-<br>
+cloudSmoker1 is legacy and is no longer supported. Its original build documentation is in the legacy section of the sidebar. cloudSmoker2 is a different design on different hardware, so cloudSmoker1 parts and firmware don't work with it.
 
 <p align="center">
   <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/brisket-with-logo-border.jpg">
   <br>
   <b>The original cloudSmoker1 build</b>
 </p>
+
+## Licences
+
+The firmware is GPLv3. The hardware and enclosure designs are CC BY-NC-SA 4.0. The full details, including third-party credits, are on [Licences and Credits](Licences-and-Credits).
