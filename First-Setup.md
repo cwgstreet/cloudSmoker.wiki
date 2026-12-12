@@ -29,7 +29,7 @@ Create a **cloudSmoker2** channel in your MathWorks account and add eight fields
 
 The [ThingSpeak Dashboard](ThingSpeak-Dashboard) page covers how to build the dashboard charts and tiles from these fields.
 
-Find the channel's write API key in its API Keys settings and copy it. You'll enter it in Step 3. Note the channel ID as well. You'll need it for some dashboard visualisations and for the device setup.
+Find the channel's write API key in its API Keys settings and copy it. You'll enter it in Step 3. Note the channel ID as well. The MATLAB charts on the dashboard need it, as does the notification link that opens your channel when you tap an alert. Uploads from the device use the write key, not the channel ID.
 
 Keep the write key secret. Anyone who has it can write data to your channel. Each device needs its own channel, so don't reuse one channel for two devices.
 
