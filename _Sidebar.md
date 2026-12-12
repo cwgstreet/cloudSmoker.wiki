@@ -2,8 +2,6 @@
 
 ### cloudSmoker2 Wiki
 
-**Under Development**
-
 * [Home](Home)
 
 ### Getting Started
@@ -57,6 +55,8 @@
 ### Enclosure
 * [CAD Design](CAD-Design)
 * [3D Printing](3D-Printing)
+
+### Making Your CloudSmoker
 * [Assembly](Assembly)
 
 ### Bring-up and Testing
