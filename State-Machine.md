@@ -56,7 +56,7 @@ The `getTemp → txTemp → Sleep` sequence is automatic. It is not driven by en
 
 Settings has been greatly expanded in cloudSmoker2.
 
-The settings menu is entered from the launch pad using a double tap. It contains ten selectable entries, including Back. The encoder scrolls through the menu; a single tap selects an item. A Hold from the main settings menu returns to the splash screen.
+The settings menu is entered from the launch pad using a double tap. It contains eleven selectable entries, including Back. The encoder scrolls through the menu; a single tap selects an item. A Hold from the main settings menu returns to the splash screen.
 
 
 ```mermaid
