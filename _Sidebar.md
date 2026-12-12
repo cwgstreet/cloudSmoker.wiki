@@ -58,8 +58,6 @@
 
 ### Making Your CloudSmoker
 * [Assembly](Assembly)
-
-### Bring-up and Testing
 * [PCB Bring-Up](PCB-Bring-Up)
 * [Testing](Testing)
 
