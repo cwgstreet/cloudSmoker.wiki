@@ -2,7 +2,7 @@
 
 ## Overview
 
-<img align="right" width="350"  src="https://github.com/cwgstreet/cloudSmoker/blob/8a35bdf7d8cb45599fa66301b9d69fc0da21d485/Images/cloudSmoker2_top_enclosure_multi-colour_print.jpg">
+<img align="right" width="350"  src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/8a35bdf7d8cb45599fa66301b9d69fc0da21d485/Images/cloudSmoker2_top_enclosure_multi-colour_print.jpg">
 
 
 The cloudSmoker2 custom enclosure is designed to be 3D printed using the tools I have available:

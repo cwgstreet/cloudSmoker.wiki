@@ -1,4 +1,4 @@
- <img align="right" src="https://github.com/cwgstreet/cloudSmoker/blob/f71f9560538a947003fb284fc71c3b8596f17a33/Images/CloudSmoker2%20graphic%20shadow.png" width="200">
+ <img align="right" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/f71f9560538a947003fb284fc71c3b8596f17a33/Images/CloudSmoker2%20graphic%20shadow.png" width="200">
 
 
 

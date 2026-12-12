@@ -67,7 +67,7 @@ Only one command can be held at a time. The USB and BLE links share the same hel
 | `cookEnd` | Clear the stored cook flag. Charge count and targets are unchanged | `DEBUG_COOK_CMDS` |
 | `cookAge <hours>` | Move the stored last checkpoint back, to test the stale-cook path | `DEBUG_COOK_CMDS` |
 | `updatetest` | Dry run of a signed update: fetch, verify and hash, without staging | `DEBUG_COOK_CMDS` |
-| `updatecommit` | Gate test: a version 100 release, with commit set, must be refused as not newer. See [OTA Firmware Updates](https://github.com/cwgstreet/cloudSmoker/wiki/V2-OTA) | `DEBUG_COOK_CMDS` |
+| `updatecommit` | Gate test: a version 100 release, with commit set, must be refused as not newer. See [Pull-Update Design](Pull-Update-Design) | `DEBUG_COOK_CMDS` |
 | `updateinstall` | Stage the signed update for the next boot. Reset the board afterwards | `DEBUG_COOK_CMDS` |
 | `otapw` | Print the stored OTA password over USB only. Used with the OTA upload | `DEBUG_OTA` |
 

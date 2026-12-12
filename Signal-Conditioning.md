@@ -1,6 +1,6 @@
 # RC Filter: Optimised 16Hz Low-Pass Filter
 
-<img align="right" height="150" src="https://github.com/cwgstreet/cloudSmoker/blob/e302c4cffa8bb0895230cad69e6e75134fb9bc5d/Images/RC-filter.jpg">
+<img align="right" height="150" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/e302c4cffa8bb0895230cad69e6e75134fb9bc5d/Images/RC-filter.jpg">
 
 The combination of the high thermistor impedance (R25 = 1M ohm) and long 6ft cables on the temperature probes acts like an antenna and makes EMI signal degradation into an issue that must be mitigated.  The cloudSmoker1 unit successfully implemented a 16 Hz low pass filter adjacent to the ADC to minimise external noise (ie most likely mains hum at ~50 Hz). 
 

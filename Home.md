@@ -60,5 +60,5 @@ The firmware is GPLv3. The hardware and enclosure designs are CC BY-NC-SA 4.0.
 <p align="center">
   <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/brisket-with-logo-border.jpg">
   <br>
-  <b>V1 cloudSmoker (V2 under development) :warning: replace with updated pic</b>
+  <b>The original cloudSmoker1 build</b>
 </p>

@@ -5,5 +5,5 @@ The complete set of KiCad project files (schematic, board, etc.) are available w
 
 
 
-![](https://github.com/cwgstreet/cloudSmoker/blob/db76db1643581f1724fdc11a911d3fde6c896173/Images/cloudSmoker2_ver2f.svg)
+![](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/db76db1643581f1724fdc11a911d3fde6c896173/Images/cloudSmoker2_ver2f.svg)
 
