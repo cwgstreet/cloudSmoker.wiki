@@ -24,7 +24,7 @@ Unlike modern Prusa, Bamboo and other mainstream multi-filament printers, my old
 
 The following section documents the convoluted process to achieve multi-colour prints with a single nozzle 3D printer like the Prusa Mk3S+.
 
-:warning: **Disclaimer:  _AI used to summarise and document the multi-colour print workflow (based on an earlier, non-AI, project workflow I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_**
+:warning:  _AI used to summarise and document the multi-colour print workflow (based on an earlier, non-AI, project workflow I had done - see [here](https://www.printables.com/model/805868-rugged-wera-screwdriver-set-case))_
 
 
 ### cloudSmoker2 Top Enclosure Logo
