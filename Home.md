@@ -34,9 +34,9 @@ cloudSmoker1 was the first generation: a two-probe monitor built on an ESP8266 f
 cloudSmoker1 is legacy and is no longer supported. Its original build documentation is in the legacy section of the sidebar. cloudSmoker2 is a different design on different hardware, so cloudSmoker1 parts and firmware don't work with it.
 
 <p align="center">
-  <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/Smoked Brisket and CloudSmoker2 Device.png.jpg">
+  <img width="700" src="https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/Cook%20Images/Smoked_Brisket_and_CloudSmoker2_Device.png">
   <br>
-  <b>The original cloudSmoker1 build</b>
+  <b>cloudSmoker2 in action</b>
 </p>
 
 ## Licences
