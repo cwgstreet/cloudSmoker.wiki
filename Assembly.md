@@ -283,7 +283,7 @@ I have modified an open source 3D print file to print [zip-tie style probe label
 
 The Same Sky probe jacks are designed for an 11 mm long plug. The Maverick ET-732/733 probes have a longer 15 mm plug, and I have found that the over-length plug can stop the tip seating properly, causing connection or insert-detection errors. To fix this, I provide a simple 3D printable ~4 mm [plug sleeve stop](https://github.com/cwgstreet/cloudSmoker/blob/main/Enclosure/print_files/probe_plug_stop/probe_plug_stop.3mf). It slides over the plug and limits insertion to 11 mm. It prints in a few minutes.
 
-![Probe plug stops](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_plug_stops.jpg)
+![Probe plug stops](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_stops.jpg)
 
 ### Probe Spools
 
