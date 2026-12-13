@@ -99,6 +99,10 @@ Nothing reaches the live calibration until you press on the review screen. Store
 
 Hold returns you to the Calibrate menu from any batch screen. Points already stored in that run are kept.
 
+![Probe calibration](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/probe_cal_pair.jpg)
+
+
+
 ---
 
 ## Single-probe calibration
