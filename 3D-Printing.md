@@ -1,4 +1,4 @@
-# 3D Printing
+# 3D Printing Settings
 
 ## Overview
 
@@ -14,7 +14,7 @@ My printer, although now superseded by various newer models, prints reliably and
 
 Print quality and accuracy matter to me so I do pay attention to my slicer settings.  
 
-Print files and settings are available both in the [cloudSmoker2 repository](https://github.com/cwgstreet/cloudSmoker/tree/main/Enclosure) and will also be shared through the Prusa Printables website once the project is complete.
+Print files and settings are available both in the [cloudSmoker2 repository as *.3mf files](https://github.com/cwgstreet/cloudSmoker/tree/main/Enclosure) and will also be shared through the Prusa Printables website once the project is complete.
 
 
 
