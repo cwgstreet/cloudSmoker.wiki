@@ -54,7 +54,7 @@
 
 ### Enclosure
 * [CAD Design](CAD-Design)
-* [3D Printing](3D-Printing)
+* [3D Printing Tips](3D-Printing)
 
 ### Making Your CloudSmoker
 * [Assembly](Assembly)
