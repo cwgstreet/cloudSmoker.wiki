@@ -223,11 +223,11 @@ Turn the joined enclosure over and fit two M3 x 10 mm ultra-thin wafer-head scre
 
 Glue the eight 12 x 2 mm (nominal) neodymium magnets into the pockets in the base.
 
-Strong magnets can jump and smear glue across the base shell. Before you start, mask the base with painter's tape or paper, leaving only the magnet pockets exposed. Don't hold the magnets in a stack in your hand while you place them. Stacked magnets pull each other out of their pockets.
+Strong magnets can jump and smear glue across the base shell. Before you start, use the provided [magnet_mask](https://github.com/cwgstreet/cloudSmoker/tree/main/Enclosure/print_files/magnet_mask) or mask the base with painter's tape or paper, leaving only the magnet pockets exposed. Don't hold the magnets in a stack in your hand while you place them. Stacked magnets pull each other out of their pockets.
 
 Put a light coat of adhesive in the bottom of each pocket. Super glue works, but a higher-temperature epoxy is better. Press each magnet in, keeping the polarity the same for all eight. Leave the enclosure undisturbed for 12 hours to cure, then remove the mask.
 
-![Magnets glued into base](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/glue_magnets.jpg)
+![Magnets glued into base](https://raw.githubusercontent.com/cwgstreet/cloudSmoker/main/Images/magnet_glue_mask.jpg)
 
 ---
 
