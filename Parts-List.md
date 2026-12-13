@@ -49,7 +49,7 @@ JLCPCB doesn't supply these, so source them separately.
 
 | Component | Notes | Source |
 |:--- |:--- |:--- |
-| Temperature probes | Maverick ET-732 or ET-733 compatible. The thermistor must be 1 MΩ (1E06) NTC with β(25/85) = 4608 K. See [Compatible probes](#compatible-probes). | [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0) |
+| Temperature probes | Maverick ET-732 or ET-733 compatible. The thermistor must be 1 MΩ (1E06) NTC with β(25/85) = 4608 K. See [Compatible probes](#compatible-probes). | [Kitchen Supply USA](https://kitchensupply.com/products/maverick-replacement-probes?srsltid=AY6E960INwnhdyqif7BbmyhLjBTvzzFyER3D5xigCUoob6ied73zTvq0) [EBay](https://www.ebay.com.au/itm/292266222202)|
 | Probe input jacks | Same Sky MJ1-2502, 2.5 mm switched panel jack, three terminals. See [Assembly](Assembly#7-prepare-probe-jacks). | [Digikey](https://www.digikey.com.au/en/products/detail/same-sky-formerly-cui-devices/MJ1-2502/2071259) |
 | External Wi-Fi antenna | Linx ANT-2.4-LCW-RPS, RP-SMA, 2.4 GHz, 2 dBi minimum. | [Digikey](https://www.digikey.com.au/en/products/detail/te-connectivity-linx/ANT-2-4-LCW-RPS/9607800) |
 | Antenna cable | U.FL to RP-SMA, 150 mm. SparkFun 18569. | [Digikey](https://www.digikey.com.au/en/products/detail/sparkfun-electronics/18569/15652895) |
@@ -86,7 +86,7 @@ cloudSmoker2 is designed for Maverick ET-732 and ET-733 probes, which use the 1 
 
 **Do not substitute a lower-impedance thermistor**, such as a 100 kΩ or 10 kΩ probe. The bias resistors and firmware assume the 1 MΩ thermistor. A different probe may need new bias resistors and firmware changes.
 
-**Possible substitute.** [Stanbroil replacement meat probes, part Z020-72-SR](https://www.amazon.com/Stanbroil-Temperature-Thermometer-Replacement-IVA-WLTHERM/dp/B07RFVDCH8/ref=sr_1_1?dib=eyJ2IjoiMSJ9.ffDlYKP8GbSsrmYjfMhrB4_dGxsKhX07UFusi6icg1YSdBQhCuUa2f0JvEwBkDPfjqPPUIimhBX14Mi4gN4OqQ.F1-G4QpcUxYototltTpqkLDab3AlZ3E0ZWsZahk8tjk&dib_tag=se&keywords=maverick%2Bet-732%2Breplacement%2Bprobes&qid=1785721500&sr=8-1&th=1). I haven't tested it with cloudSmoker2, and I couldn't obtain a datasheet. Stanbroil customer support confirmed R25 = 1 MΩ and β(25/85) = 4608 K, which should make it a drop-in replacement for the Maverick ET-732 and ET-733. If you use it, run the [calibration](Calibrating-Probes) before you cook.
+**Possible substitute.** [Stanbroil replacement meat probes, part Z020-72-SR](https://www.amazon.com/Stanbroil-Temperature-Thermometer-Replacement-IVA-WLTHERM/dp/B07RFVDCH8/ref=sr_1_1?dib=eyJ2IjoiMSJ9.ffDlYKP8GbSsrmYjfMhrB4_dGxsKhX07UFusi6icg1YSdBQhCuUa2f0JvEwBkDPfjqPPUIimhBX14Mi4gN4OqQ.F1-G4QpcUxYototltTpqkLDab3AlZ3E0ZWsZahk8tjk&dib_tag=se&keywords=maverick%2Bet-732%2Breplacement%2Bprobes&qid=1785721500&sr=8-1&th=1). Sold on Amazon USA not Amazon AU.  I haven't tested it with cloudSmoker2, and I couldn't obtain a datasheet. Stanbroil customer support confirmed R25 = 1 MΩ and β(25/85) = 4608 K, which should make it a drop-in replacement for the Maverick ET-732 and ET-733. If you use it, run the [calibration](Calibrating-Probes) before you cook.
 
 ---
 
