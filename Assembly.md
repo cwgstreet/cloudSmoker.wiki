@@ -52,7 +52,7 @@ I find a purpose-made [M3 tip for Hakko FX888D-compatible irons](https://core-el
 
 ## 3. Mount round display
 
-:warning: **Caution:** The GC9A01 TFT display is fragile and breaks if bent or handled roughly.
+:warning: **Caution:** The GC9A01 TFT display is fragile and breaks if bent even slightly.  I broke four displays, not even realising I had damaged them!
 
 You'll need the GC9A01 round display, the display capture clip, 1 mm OD / 0.5 mm ID silicone tubing (used as a gasket) and two M3 x 4 mm screws.
 
