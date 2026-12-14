@@ -65,6 +65,7 @@ The PIT alert only fires after PIT stays outside its band for five minutes, whic
 3. **Setup network.** The device starts `cloudSmoker_setUp_AP` when it can't join a saved network at power-up. If the network doesn't appear, check the device has finished starting up.
 4. **Portal timeout.** The setup portal stays open for three minutes, or until you press hold. If it closes before you finish, reopen it from `Settings` > `Connectivity`.
 5. **Offline operation.** The device keeps measuring when it's offline. Alerts and uploads resume after it reconnects.
+6. **The setup page doesn't open.** If your phone joins `cloudSmoker_setUp_AP` but gets no IP address (the Wi-Fi settings show only a MAC address), the setup page won't load. Forget the network on the phone and join again. The Wi-Fi settings should then show an address beginning `192.168.4.`.
 
 ## The device restarted during a cook
 
