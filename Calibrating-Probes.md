@@ -1,4 +1,4 @@
-# cloudSmoker2: Start-Up Guide
+# Calibrating Probes
 
 This guide takes you from first power-on to a calibrated set of probes. Do the calibration before a cook, because calibration settings cannot be changed during a cook.
 
