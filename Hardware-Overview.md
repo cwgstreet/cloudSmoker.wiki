@@ -1,6 +1,6 @@
 # Hardware Overview
 
-My initial project version, cloudsmoker1, was basically a grab bag of readily available and low costs hardware modules from AliExpress: a MCU development board, an ADC breakout board, various connectors, LCD and a rotary encoder module - all wired together on VeroBoard and thrown into a generic data logger enclosure.   Despite this crude and unsophisticated construction, cloudSmoker1 worked reliably for years.
+My initial project version, cloudSmoker1, was basically a grab bag of readily available and low costs hardware modules from AliExpress: a MCU development board, an ADC breakout board, various connectors, LCD and a rotary encoder module - all wired together on VeroBoard and thrown into a generic data logger enclosure.   Despite this crude and unsophisticated construction, cloudSmoker1 worked reliably for years.
 
 So why revisit the project?  My grown son had picked up the meat smoking hobby, purchasing a larger pellet smoker where he could simultaneously smoke multiple cuts of meat.  He wanted an expanded temperature monitoring system to allow him to monitor several cuts of meat during the same cook where my two channel (pit and meat) cloudSmoker1 monitor was insufficient for his needs. 
 
