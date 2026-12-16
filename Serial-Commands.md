@@ -1,4 +1,4 @@
-# cloudSmoker2 Serial Commands
+# Serial Commands
 
 The device accepts typed commands over USB serial and over BLE Serial. This can be helpful for a power user or when debugging. Both use the same command handler, so a command does the same thing whichever link it arrives on. Commands are case-sensitive, except probe names, which can be typed in any case.
 

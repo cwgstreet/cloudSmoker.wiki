@@ -12,12 +12,7 @@ Having always admired the Japanese artisan practice of **Kodawari (こだわり)
 
 Rather than just detailing my final design (the _**what**_), the intent of the wiki's Hardware Section is to document the _**why**_ behind my choices on hardware selection, design and optimisation. 
 
-It's organised into the following sections
-* Power
-* Microcontroller  
-* Analog Measurement (Thermistors / ADC)
-* UI and Peripherals 
-
+See [**sidebar**](_sidebar) for wiki organisation.
 
 
  
