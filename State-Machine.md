@@ -43,7 +43,7 @@ flowchart TD
 ### Main-state notes
 
 - **splashScreen:** Displays the saved setpoints for Meat1 probe (only) and Pit min/max. Following a normal boot, encoder movement opens the launch pad. After a cook is restored, the splash screen is shown briefly before temperature acquisition resumes.
-- **launchPad:** A single tap starts a new cook; a double tap opens settings.
+- **launchPad:** A single press starts a new cook; a double press opens settings.
 - **getTemp:** Reads PIT and MEAT1–MEAT3, calculates temperatures and performs the cook monitoring checks.
 - **txTemp:** Transmits the current data to ThingSpeak.
 - **Sleep:** Blanks the display between transmissions. Temperature acquisition continues at the configured transmission interval.
@@ -56,7 +56,7 @@ The `getTemp → txTemp → Sleep` sequence is automatic. It is not driven by en
 
 Settings has been greatly expanded in cloudSmoker2.
 
-The settings menu is entered from the launch pad using a double tap. It contains eleven selectable entries, including Back. The encoder scrolls through the menu; a single tap selects an item. A Hold from the main settings menu returns to the splash screen.
+The settings menu is entered from the launch pad using a double press. It contains eleven selectable entries, including Back. The encoder scrolls through the menu; a single press selects an item. A Hold from the main settings menu returns to the splash screen.
 
 
 ```mermaid
@@ -79,7 +79,7 @@ flowchart TD
     M -->|4: Calibration| CAL[calProbeMenu]
     CAL -->|Select probe| ICE[calWaitIce]
     CAL -->|Back or Hold| M
-    CAL -->|Double tap probe:<br/>reset calibration| CAL
+    CAL -->|Double press probe:<br/>reset calibration| CAL
 
     M -->|6: Power bank| BM[bankMenu]
     BM -->|Capacity<br/>or Charge| EB[editBank]
@@ -119,7 +119,7 @@ flowchart TD
 | Meat temperature | `meatTempMenu`, `editMeatTarget` | Select a present meat probe and edit its done-temperature target.  Targets cannot be added to unplugged probes.|
 | Pit temperature | `pitTempMenu`, `editPitLimit` | Edit PIT minimum or maximum temperature |
 | Units | `setTempUnits` | Toggle between °F and °C.  Note program internally runs in °F and converts to °C for output if °C units selected|
-| Calibration | `calProbeMenu` and calibration states | Wizard to calibrate and NVS store individual probe calibration coefficients; double tap resets its calibration |
+| Calibration | `calProbeMenu` and calibration states | Wizard to calibrate and NVS store individual probe calibration coefficients; double press resets its calibration |
 | Rail status | `railStatus` | Display live INA226 measured rail voltage and stored calibration rail voltage.  Measured INA226 5V rail voltage has precedence for Steinhart-Hart temperature measurements. |
 | Power bank | `bankMenu`, `editBank` | Set power bank battery capacity and starting charge; critical for accurate Power Bank remaining charge monitoring. |
 | BLE | `bleMenu` | Enable or disable BLE serial; default is BLE disabled for power savings.  Note BLE is only used debugging purposes to allow connection to mobile device through BLE Serial app |
@@ -145,7 +145,7 @@ flowchart TD
     M[changeSettings] -->|Select Calibration| PM[calProbeMenu]
 
     PM -->|Select PIT / MEAT1 / MEAT2 / MEAT3| ICE[calWaitIce]
-    PM -->|Double tap selected probe| RESET[Reset probe calibration to identity]
+    PM -->|Double press selected probe| RESET[Reset probe calibration to identity]
     RESET --> PM
     PM -->|Back or Hold| M
 
@@ -179,7 +179,7 @@ flowchart TD
 3. The boiling-point stage allows the user to set the local boiling reference temperature with the encoder, then captures a stable ten-reading window using the same settling criterion.
 4. The result stage calculates the linear gain and offset from the two measured points.
 5. A valid result can be saved with a single tap. Hold cancels without saving.
-6. A double tap on a probe in the probe-selection menu resets that probe's calibration to identity (gain 1, offset 0).
+6. A double press on a probe in the probe-selection menu resets that probe's calibration to identity (gain 1, offset 0).
 
 A Hold cancels the calibration workflow at each capture/result stage. The ice and boiling capture stages also have timeout returns.
 

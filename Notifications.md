@@ -49,7 +49,7 @@ MEAT1 fell below 140F 12 minutes ago. Store or reheat within 108 minutes.
 MEAT1 has been below 140F for over 2 hours. USDA recommends discarding it due to food safety concerns.
 MEAT2 probe lost during cook: no reading for 2 checks. Check the probe and jack.
 Power bank may not last a 14 h cook: estimated 9 h left at 350 mA
-cloudSmoker2 restarted during a cook. Resume prompt is waiting on the device: tap to resume, hold to restart.
+cloudSmoker2 restarted during a cook. Resume prompt is waiting on the device: press to resume, hold to restart.
 ```
 
 ## Delivery and retries

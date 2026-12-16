@@ -34,7 +34,7 @@ After the restart, the device checks that the new firmware starts properly. If i
 | Clock not set | The device doesn't have the time from the network yet. | Wait for it to connect, then check again. |
 | Update failed | A download, signature or file check failed. Nothing was installed. | Check again later. If it keeps failing, see [Troubleshooting](Troubleshooting). |
 
-Tap or hold to return to Settings from any result.
+press or hold to return to Settings from any result.
 
 ## Versions
 
