@@ -25,7 +25,7 @@ This gets a cloudSmoker2 reading temperatures, providing data to the cloud dashb
 
 7. **Tell the device about the power bank.** Go to Settings > Power Bank and enter the capacity and the current charge.
 
-8. **Start a cook.** Set the pit minimum and maximum and a target for each meat probe. The defaults are 225 to 250 °F for the pit and 203 °F for meat. Rotate the encoder to move between screens. Hold to confirm a change.
+8. **Start a cook.** Set the pit minimum and maximum and a target for each meat probe. The defaults are 225 to 250 °F for the pit and 203 °F for meat. Rotate the encoder to move between screens. Press to confirm a change.
 
 9. **End the cook.** press hold on the cook screen to open Cook Options, then select `End cook`. This clears the stored cook and returns the device to the splash screen.
 
